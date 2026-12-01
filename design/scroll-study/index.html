@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nova Wallet — JE Labs</title>
+<style>
+:root{--paper:#faf9f6;--ink:#181818;--soft:#62615e;--accent:#ad321b;--edge:clamp(20px,6vw,104px);--header:64px}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:calc(var(--header) + 24px)}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.55 Geist,"Helvetica Neue",Arial,sans-serif}
+a{color:inherit;text-underline-offset:5px}
+a:hover,a:focus-visible{color:var(--accent)}
+header{height:var(--header);position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;padding:0 var(--edge);background:var(--paper);border-bottom:1px solid #d9d7d2}
+.wordmark{font-size:24px;font-weight:700;letter-spacing:-1.8px;text-decoration:none}
+.meta,figcaption{font-size:14px;color:var(--soft)}
+.cover{background:var(--paper);position:sticky;top:var(--header);height:calc(93svh - var(--header));min-height:440px;display:grid;align-items:center;grid-template-columns:40% 60%;padding:32px var(--edge) 64px}
+.cover h1{font-size:clamp(68px,9vw,152px);line-height:.89;font-weight:600;letter-spacing:-.06em;margin:20px 0 28px}
+.cover h1 span{display:block}
+.cover p{margin:0}
+.cover img{width:100%;max-height:64svh;object-fit:contain;mix-blend-mode:multiply}
+.cover footer{position:absolute;bottom:20px;left:var(--edge);right:var(--edge);display:flex;align-items:center;justify-content:space-between}
+.story{position:relative;background:var(--paper);border-top:1px solid var(--ink);display:grid;grid-template-columns:30% 1fr;gap:8%;padding:0 var(--edge)}
+aside{position:sticky;top:calc(var(--header) + 48px);height:fit-content;margin:48px 0}
+aside strong,h2{font-size:18px}
+nav{display:grid;justify-items:start;gap:12px;margin-top:24px}
+nav a{color:var(--soft);text-decoration:none}
+nav a[aria-current]{color:var(--accent);text-decoration:underline}
+section{min-height:76svh;padding:clamp(64px,10vh,112px) 0;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}
+section+section{border-top:1px solid #ccc9c2}
+h2{margin:0 0 32px;font-weight:600}
+blockquote{font-size:clamp(30px,3.7vw,62px);letter-spacing:-.045em;line-height:1.13;margin:0 0 32px;max-width:23ch}
+.byline{margin:0}.byline strong{display:block}
+.metric{font-size:clamp(84px,10vw,160px);line-height:.9;letter-spacing:-.085em}
+.metric small{font-size:16px;letter-spacing:0;color:var(--accent);white-space:nowrap}
+figure{margin:32px 0 0;width:100%}
+.row{display:grid;grid-template-columns:100px 1fr 44px;align-items:center;gap:16px;margin:12px 0}
+.row b{text-align:right;font-variant-numeric:tabular-nums}
+.bar{height:8px;background:#dedcd6}.bar i{display:block;height:100%;width:var(--share);background:var(--soft)}
+.row:first-child i{background:var(--accent)}
+figcaption{margin-top:24px}
+details{width:100%;border-bottom:1px solid #ccc9c2;padding:20px 0}
+summary{cursor:pointer;font-size:clamp(20px,2.2vw,36px);letter-spacing:-.035em}
+details p{max-width:50ch;margin:12px 0 0}
+.end{margin-top:48px}
+@media(max-width:760px){:root{--header:56px}.cover{position:relative;top:auto;height:auto;min-height:84svh;grid-template-columns:1fr;gap:12px;padding:48px var(--edge) 72px}.cover h1 span{display:inline}.cover h1{font-size:clamp(54px,12vw,84px);margin:12px 0}.cover img{max-height:40svh}.story{display:block}aside{background:var(--paper);z-index:2;top:var(--header);margin:0;padding:12px 0;border-bottom:1px solid #d9d7d2}aside strong{display:none}nav{display:flex;gap:16px;flex-wrap:wrap;margin:0;font-size:14px}section{scroll-margin-top:56px;min-height:64svh}.row{grid-template-columns:86px 1fr 40px;gap:8px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.cover{position:relative;top:auto}}
+</style>
+<header id="top"><a class="wordmark" href="#cover">JE Labs</a><span class="meta">Product profiles &nbsp;/&nbsp; Finance</span></header>
+<main id="cover">
+<div class="cover">
+<div><p class="meta">Finance &nbsp;/&nbsp; Nova Labs</p><h1><span>Nova</span> Wallet</h1><p>A digital wallet for transfers and payments.</p></div>
+<img src="wallet-print.png" width="1536" height="1024" style="height:auto" alt="Ink illustration of a wallet and an unfurling receipt">
+<footer><a href="#discussion">Read the field notes ↓</a><span class="meta">Demo edition</span></footer>
+</div>
+<div class="story">
+<aside><strong>Nova Wallet</strong><nav aria-label="Profile sections"><a href="#discussion">Field notes</a><a href="#mindshare">Mindshare</a><a href="#opportunities">Opportunities</a></nav></aside>
+<div>
+<section id="discussion"><h2>Field notes</h2><blockquote>“I could see the fee before I sent the transfer. Picking the right network was the part I had to double-check.”</blockquote><p class="byline"><strong>Luna Chen</strong><span class="meta">Tutorial creator · Illustrative platform opinion</span></p></section>
+<section id="mindshare"><h2>Finance mindshare</h2><div class="metric">45% <small>+5 pp this week</small></div><figure aria-label="Share of X discussions across three finance products"><div class="row"><span>Nova Wallet</span><div class="bar"><i style="--share:45%"></i></div><b>45%</b></div><div class="row"><span>AtlasPay</span><div class="bar"><i style="--share:35%"></i></div><b>35%</b></div><div class="row"><span>YieldScope</span><div class="bar"><i style="--share:20%"></i></div><b>20%</b></div><figcaption>Nova Wallet accounted for 900 of 2,000 qualifying X discussions across these three products. Nov 24–30, 2026 · Demo data.</figcaption></figure></section>
+<section id="opportunities"><h2>Opportunities</h2><details open><summary>Community Sprint</summary><p>Two weeks · $500 per ambassador</p><p class="meta">Deliver two posts, host one community event and refer ten eligible new users. Reward is subject to review.</p></details><details><summary>YouTube tutorial challenge</summary><p>$1,000 shared pool · Settlement pending</p><p class="meta">Luna’s tutorial received 5,000 of 10,000 qualifying views. Estimated reward: $500. Simulated future snapshot, Dec 31, 2026.</p></details><a class="end" href="#cover">Back to cover ↑</a></section>
+</div></div></main>
+<script>
+const sectionLinks = [...document.querySelectorAll('nav a')];
+const sections = sectionLinks.map(link => document.querySelector(link.hash));
+function markSection() {
+  const readingLine = window.innerHeight * 0.5;
+  const current = sections.filter(section => section.getBoundingClientRect().top <= readingLine).pop();
+  sectionLinks.forEach((link, index) => {
+    if (sections[index] === current) link.setAttribute('aria-current', 'location');
+    else link.removeAttribute('aria-current');
+  });
+}
+window.addEventListener('scroll', markSection, {passive:true});
+window.addEventListener('resize', markSection);
+markSection();
+</script>
+</html>
