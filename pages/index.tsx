@@ -35,9 +35,9 @@ export default function Discover() {
   return (
     <div className={`page-content ${styles.page}`}>
       <Head>
-        <title>Discover · Marketing Tools Demo</title>
+        <title>Product Discovery · Marketing Tools Demo</title>
       </Head>
-      <PageHeader title="Discover" action={
+      <PageHeader title="Product Discovery" action={
         <span className="date-chip"><CalendarDays size={14} />{period}</span>
       } />
       <div className={styles.toolbar}>

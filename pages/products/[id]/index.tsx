@@ -1,3 +1,4 @@
+import Head from "next/head";
 import Link from "next/link";
 import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
@@ -5,7 +6,7 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
-  Check,
+  Star,
   MessageSquare,
   NotebookPen,
   Info,
@@ -20,11 +21,14 @@ import {
   share,
   total,
   peers,
-  snapshot,
+
   type Note,
 } from "../../../lib/data";
 import { useSession } from "../../../components/Session";
-import { Programs } from "../../../components/Programs";
+import { AmbassadorList, ContentChallenge } from "../../../components/OpportunityListings";
+import { SnapshotLabel } from "../../../components/Programs";
+import layout from "../../../styles/Discover.module.css";
+import styles from "../../../styles/ProductDetail.module.css";
 import { MindshareChart } from "../../../components/Charts";
 import {
   Avatar,
@@ -33,7 +37,6 @@ import {
   EmptyState,
   PanelHeader,
   ProductMark,
-  StatTile,
   TabBar,
 } from "../../../components/UI";
 
@@ -61,8 +64,8 @@ export default function ProductPage({ id }: { id: string }) {
   const router = useRouter();
   const productNotes = notes.filter((note) => note.product === id);
   const authors = Array.from(new Set(productNotes.map((note) => note.author)));
-  const opportunityCount =
-    plans.filter((plan) => plan.product === id).length +
+  const productPlans = plans.filter((plan) => plan.product === id);
+  const opportunityCount = productPlans.length +
     (id === "nova-wallet" ? 1 : 0);
   const [active, setActive] = useState("overview");
   const [source, setSource] = useState("all");
@@ -151,60 +154,20 @@ export default function ProductPage({ id }: { id: string }) {
     ) : undefined;
 
   return (
-    <article className="page-content product-detail-page">
+    <article className={`page-content ${layout.page} ${styles.page}`}>
+      <Head><title>{product.name} · Product Discovery</title></Head>
       <Link href="/" className="back-link">
-        <ArrowLeft size={16} />
-        Discover products
+        <ArrowLeft size={15} /> Product Discovery
       </Link>
-      <header className="detail-hero">
-        <div className="detail-identity">
-          <ProductMark id={id} size={64} previewName={product.name} />
-          <div>
-            <div className="detail-badges">
-              <Badge tone="neutral">{product.field}</Badge>
-              <span className="muted">by {product.brand}</span>
-            </div>
-            <h1>{product.name}</h1>
-            <p>{product.summary}</p>
-          </div>
+      <header className={styles.header}>
+        <ProductMark id={id} size={60} previewName={product.name} />
+        <div>
+          <p className={styles.meta}>{product.brand} · {product.field}</p>
+          <h1>{product.name}</h1>
+          <p>{product.summary}</p>
         </div>
-        <div className="heading-action">{writeAction}</div>
+        {writeAction}
       </header>
-      <div className="stats-grid product-detail-stats">
-        <StatTile
-          label="Weekly Mindshare"
-          value={percentage(share(product))}
-          detail={
-            <span
-              className={
-                product.change > 0
-                  ? "positive"
-                  : product.change < 0
-                    ? "negative"
-                    : "muted"
-              }
-            >
-              {product.change > 0 ? "+" : ""}
-              {product.change} pp vs last week
-            </span>
-          }
-        />
-        <StatTile
-          label="Valid X discussions"
-          value={product.count.toLocaleString("en-US")}
-          detail={`of ${total(product).toLocaleString("en-US")} across 3 ${product.field} products`}
-        />
-        <StatTile
-          label="Previous week share"
-          value={percentage(share(product) - product.change)}
-          detail="Nov 17–23 · Same comparison set"
-        />
-        <StatTile
-          label="Community recommendations"
-          value={product.votes.toLocaleString("en-US")}
-          detail="Illustrative product recommendations"
-        />
-      </div>
       <TabBar
         tabs={[
           { value: "overview", label: "Overview" },
@@ -228,159 +191,61 @@ export default function ProductPage({ id }: { id: string }) {
       {active === "overview" && (
         <section
           id="overview"
-          className="two-column section-gap product-overview"
+          className={layout.columns}
           aria-label="Product overview"
         >
-          <div className="card-list">
-            <section className="panel">
-              <PanelHeader
-                title={`About ${product.name}`}
-                description="A closer look at the product and what it does."
-              />
-              <p>{product.summary}</p>
-              <div className="feature-grid">
-                {product.features.map((feature) => (
-                  <div className="product-feature" key={feature}>
-                    <Check size={16} aria-hidden="true" />
-                    <span>{feature}</span>
-                  </div>
-                ))}
-              </div>
-              <dl className="detail-facts">
-                <div>
-                  <dt>Field</dt>
-                  <dd>{product.field}</dd>
-                </div>
-                <div>
-                  <dt>Brand</dt>
-                  <dd>{product.brand}</dd>
-                </div>
-                <div>
-                  <dt>Released</dt>
-                  <dd>{dateLabel(`${product.date}T00:00:00Z`)}</dd>
-                </div>
-                <div>
-                  <dt>Demo website</dt>
-                  <dd>
-                    {product.id}.example{" "}
-                    <span className="muted">(fictional, not linked)</span>
-                  </dd>
-                </div>
+          <div>
+            <section className={styles.section}>
+              <h2>Product details</h2>
+              <dl className={styles.facts}>
+                <div><dt>Features</dt><dd>{product.features.join(" · ")}</dd></div>
+                <div><dt>Released</dt><dd>{dateLabel(`${product.date}T00:00:00Z`)}</dd></div>
+                <div><dt>Demo website</dt><dd>{id}.example <small>(fictional)</small></dd></div>
               </dl>
             </section>
-            <section className="panel">
-              <PanelHeader
-                title="Product perspectives"
-                description="Specific observations, with source and relationship disclosed."
-                action={
-                  <button
-                    type="button"
-                    className="btn btn-secondary"
-                    onClick={() => changeTab("discussion")}
-                  >
-                    All discussion
-                    <ArrowRight size={15} />
-                  </button>
-                }
-              />
-              <div className="card-list">
-                {productNotes.slice(0, 2).map((note) => (
-                  <Link
-                    key={note.id}
-                    href={`/products/${id}#note-${note.id}`}
-                    scroll={false}
-                    onClick={() => openNote(note.id)}
-                    className="note-preview"
-                  >
-                    <div className="note-meta">
-                      <Avatar id={note.author} size={32} />
-                      <strong>{findCreator(note.author).name}</strong>
-                      <Badge
-                        tone={note.source === "External X" ? "blue" : "green"}
-                      >
-                        {note.source === "External X"
-                          ? "External X · Mock"
-                          : "Platform opinion"}
-                      </Badge>
-                    </div>
-                    <p>“{note.text}”</p>
-                    <div className="note-preview-footer">
-                      <span className="muted">
-                        Relationship: {note.relationship}
-                      </span>
-                      <ArrowUpRight size={16} aria-hidden="true" />
-                    </div>
-                  </Link>
-                ))}
-                {!productNotes.length && (
-                  <EmptyState
-                    title="No viewpoints yet"
-                    description="There are no preset perspectives for this demo product."
-                  />
-                )}
-              </div>
+            <section className={styles.section}>
+              <PanelHeader title="Viewpoints" action={
+                productNotes.length > 0 && <button className="text-link" onClick={() => changeTab("discussion")}>
+                  All discussion <ArrowRight size={15} />
+                </button>
+              } />
+              {productNotes.slice(0, 2).map((note) => (
+                <div className={styles.viewpoint} key={note.id}>
+                  <blockquote><Link href={`/products/${id}#note-${note.id}`} scroll={false}
+                    onClick={() => openNote(note.id)}>“{note.text}”</Link></blockquote>
+                  <div className={layout.byline}>
+                    <Link href={`/creators/${note.author}`}>
+                      <Avatar id={note.author} size={24} />{findCreator(note.author).name}
+                    </Link>
+                    <span>{note.source === "External X" ? "External X · Mock" : note.source}</span>
+                    <span>{note.relationship}</span>
+                  </div>
+                </div>
+              ))}
+              {!productNotes.length && <p className={styles.meta}>No viewpoints yet.</p>}
             </section>
           </div>
-          <aside className="card-list">
-            <section className="panel sidebar-panel">
-              <PanelHeader
-                title="Compare in this field"
-                description={`Weekly discussion share · ${period}`}
-              />
-              <div className="card-list">
-                {peers(product)
-                  .filter((peer) => peer.id !== id)
-                  .map((peer) => (
-                    <Link
-                      className="related-product"
-                      href={`/products/${peer.id}`}
-                      key={peer.id}
-                    >
-                      <ProductMark id={peer.id} size={36} />
-                      <span>
-                        <strong>{peer.name}</strong>
-                        <small className="muted">
-                          {percentage(share(peer))} Mindshare
-                        </small>
-                      </span>
-                      <ArrowUpRight size={16} aria-hidden="true" />
-                    </Link>
-                  ))}
+          <aside className={layout.rail}>
+            <section className={styles.section}>
+              <h2>Weekly Mindshare</h2>
+              <p className={styles.meta}>{period}</p>
+              <div className={styles.share}>
+                <strong>{percentage(share(product))}</strong>
+                <span>{product.change > 0 ? "+" : ""}{product.change} pp vs last week</span>
               </div>
-              <button
-                type="button"
-                className="btn btn-secondary full-width section-gap"
-                onClick={() => changeTab("mindshare")}
-              >
-                Compare 7-day trends
-                <ArrowRight size={15} />
+              <p className={styles.meta}>{product.count.toLocaleString("en-US")} of {total(product).toLocaleString("en-US")} valid X discussions across the three {product.field} products.</p>
+              <h3 className={styles.peerHeading}>Also in {product.field}</h3>
+              {peers(product).filter((peer) => peer.id !== id).map((peer) => (
+                <Link key={peer.id} className={layout.voice} href={`/products/${peer.id}`}>
+                  <ProductMark id={peer.id} size={28} /><strong>{peer.name}</strong>
+                  <span>{percentage(share(peer))}</span><ArrowUpRight size={14} />
+                </Link>
+              ))}
+              <button className={layout.more} onClick={() => changeTab("mindshare")}>
+                Compare trends <ArrowRight size={15} />
               </button>
             </section>
-            <section className="panel sidebar-panel">
-              <PanelHeader title="Work with this product" />
-              <p className="muted">
-                {opportunityCount
-                  ? `${opportunityCount} preset opportunities across content rewards and community collaboration.`
-                  : "No preset collaboration opportunities for this product."}
-              </p>
-              {opportunityCount > 0 && (
-                <button
-                  type="button"
-                  className="btn btn-secondary"
-                  onClick={() => changeTab("opportunities")}
-                >
-                  View opportunities
-                  <ArrowRight size={15} />
-                </button>
-              )}
-            </section>
-            <div className="demo-notice">
-              <Info size={17} aria-hidden="true" />
-              <p>
-                Fictional product, people and discussions. These examples are
-                not endorsements or live metrics.
-              </p>
-            </div>
+            <div className={styles.picks}><Star size={15} />{product.votes.toLocaleString("en-US")} community picks</div>
           </aside>
         </section>
       )}
@@ -388,13 +253,11 @@ export default function ProductPage({ id }: { id: string }) {
       {active === "discussion" && (
         <section
           id="discussion"
-          className="panel section-gap"
+          className={styles.panel}
           aria-label="Product discussion"
         >
           <PanelHeader
-            title="Discussion & viewpoints"
-            description="Source tells you where a perspective appears. Relationship tells you whether it is linked to a collaboration."
-            action={writeAction}
+            title="Viewpoints"
           />
           <div className="toolbar discussion-toolbar">
             <label className="filter-label">
@@ -521,56 +384,39 @@ export default function ProductPage({ id }: { id: string }) {
       {active === "mindshare" && (
         <section
           id="mindshare"
-          className="panel section-gap"
+          className={styles.panel}
           aria-label="Product Mindshare"
         >
           <PanelHeader
             title={`${product.field} Mindshare`}
-            description="A common percentage scale and fixed date window make all three products directly comparable."
-            action={<Badge tone="neutral">7-day demo snapshot</Badge>}
+            description={`Weekly share · ${product.count.toLocaleString("en-US")} of ${total(product).toLocaleString("en-US")} valid X discussions · ${percentage(share(product))}`}
           />
           <MindshareChart product={product} />
-          <div className="demo-notice">
-            <Info size={18} aria-hidden="true" />
-            <p>
-              Weekly share = {product.count.toLocaleString("en-US")} /{" "}
-              {total(product).toLocaleString("en-US")} valid X discussions ={" "}
-              <strong>{percentage(share(product))}</strong>. The change is
-              measured in percentage points, not percent growth. Content views
-              and rewards are excluded from this denominator.
-            </p>
-          </div>
         </section>
       )}
 
       {active === "opportunities" && (
         <section
           id="opportunities"
-          className="panel section-gap"
+          className={styles.panel}
           aria-label="Product opportunities"
         >
-          <PanelHeader
-            title="Collaboration opportunities"
-            description="Short-term Content Rewards and longer-term Community plans are different types of collaboration."
-          />
+          <PanelHeader title="Opportunities" action={opportunityCount > 0 && <SnapshotLabel />} />
           {opportunityCount > 0 ? (
             <>
-              <div className="card-list">
-                <Programs product={id} />
-              </div>
-              {id === "nova-wallet" && (
-                <p className="muted section-gap">
-                  YouTube challenge: Dec 17–30 · USD{" "}
-                  {snapshot.campaignPoolUsd.toLocaleString("en-US")} shared pool
-                  · {snapshot.campaignResultLabel}. No submission, review,
-                  settlement or payment is performed.
-                </p>
-              )}
+              {id === "nova-wallet" && <section className={styles.programGroup}>
+                <h3>Content Rewards</h3>
+                <ContentChallenge />
+              </section>}
+              {productPlans.length > 0 && <section className={styles.programGroup}>
+                <h3>Ambassador Programs</h3>
+                <AmbassadorList items={productPlans} />
+              </section>}
             </>
           ) : (
             <EmptyState
-              title="No preset opportunities"
-              description="This demo product has a basic profile without a collaboration sample."
+              title="No opportunities yet"
+              description="Browse ambassador programs for other products."
               action={
                 <Link className="btn btn-secondary" href="/opportunities/ambassador-programs">
                   Explore ambassador programs
