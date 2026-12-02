@@ -27,7 +27,7 @@
 ## 身份与业务操作
 
 - 身份菜单仅有 Visitor、Luna Chen、Nova Labs。Discover、Creators 和 Opportunities 对所有身份开放。
-- Visitor 隐藏个人工作区。Luna 仅显示 My Hub，Nova Labs 仅显示 My products。直接访问无权专属页或在专属页切换到无权身份时回到 Discover。公共页切换身份时保留当前页面。品牌产品链接到共用产品详情。写观点和填写报名表仅限 Luna，失去权限时回到 Discover。
+- 三种身份的侧栏和手机抽屉都显示 My Hub 与 My products。仅 Luna 能查看 My Hub 内容，仅 Nova Labs 能查看 My products 内容。其他身份进入时显示原页切换提示。已在自己的工作区时，切换到无权身份会回到 Discover。公共页切换身份时保留当前页面。品牌产品链接到共用产品详情。写观点和填写报名表仅限 Luna，失去权限时回到 Discover。
 - 只有 Luna 保存 Nova 大使申请会新增业务记录。按用户 ID 与计划 ID 在前端内存中去重，列表、计划详情与 My Hub 同步显示待审核。切换身份保留，刷新清空。按钮使用 Save application，说明仅保存于当前会话，不发送给品牌。历史合作、履约和奖励单独读取。
 - 观点编辑器允许临时输入，发布禁用，离开丢弃。UGC 作品、审核和奖励均只读。项目无需认证、业务 API、数据库、持久化存储或支付。
 

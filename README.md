@@ -44,7 +44,7 @@ The production build generates `out/` for static hosting. Vercel can use the Nex
 
 ## Demo boundaries
 
-The only writable business state is Luna’s in-memory Nova ambassador application, deduplicated by user and plan. It is never sent, reviewed or accepted and earns no reward. Luna sees My Hub, Nova Labs sees My products, and visitors see neither workspace entry. Unauthorized workspace URLs and identity changes that lose access return to Discover. Switching identity on a public page preserves the current page.
+The only writable business state is Luna’s in-memory Nova ambassador application, deduplicated by user and plan. It is never sent, reviewed or accepted and earns no reward. Every identity sees My Hub and My products in the navigation. Opening either workspace as another identity shows a switch prompt. Luna can view My Hub and Nova Labs can view My products. Switching away from the owner while viewing their workspace returns to Discover. Switching identity on a public page preserves the current page.
 
 Viewpoint editing accepts temporary text but submission stays disabled and leaving discards it. UGC uploads, reviews, settlement and payment are not implemented. `MOCK-*` references describe fictional examples, not real social posts, videos or endorsements.
 

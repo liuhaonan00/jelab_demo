@@ -1,6 +1,6 @@
 import Head from "next/head";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, ChevronDown, Gift, Handshake } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, Gift, Handshake, LockKeyhole } from "lucide-react";
 import { MindshareChart } from "../components/Charts";
 import { useSession } from "../components/Session";
 import { Avatar, PageHeader, ProductMark, ViewpointDate } from "../components/UI";
@@ -109,12 +109,22 @@ function BrandProduct({ product }: { product: Product }) {
 }
 
 export default function MyProducts() {
-  const { role } = useSession();
+  const { role, switchRole } = useSession();
   return (
     <div className={`page-content ${layout.page}`}>
       <Head><title>My products · Marketing Tools</title></Head>
       <PageHeader title="My products" />
-      {getBrandProducts(role).map((product) => <BrandProduct key={product.id} product={product} />)}
+      {role === "nova-labs" ? (
+        getBrandProducts(role).map((product) => <BrandProduct key={product.id} product={product} />)
+      ) : (
+        <section className={`panel ${styles.accessNotice}`}>
+          <h2><LockKeyhole size={18} aria-hidden="true" />Brand accounts only</h2>
+          <p>Switch to Nova Labs to see who’s discussing its products and explore its collaborations.</p>
+          <button type="button" className="btn btn-primary" onClick={() => switchRole("nova-labs")}>
+            Switch to Nova Labs <ArrowRight size={15} aria-hidden="true" />
+          </button>
+        </section>
+      )}
     </div>
   );
 }
