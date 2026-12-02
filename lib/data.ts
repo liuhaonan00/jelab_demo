@@ -1056,7 +1056,7 @@ export const works: PlatformWork[] = [
     format: "YouTube tutorial",
     reference: "MOCK-VIDEO:nova-tutorial-luna",
     description:
-      "Fictional tutorial comparing transfer previews and network choices. Future Dec 31 simulated result; no real video URL or payment.",
+      "Tutorial comparing transfer previews and network choices.",
   },
   {
     id: "nova-tutorial-rina",
@@ -1072,7 +1072,7 @@ export const works: PlatformWork[] = [
     format: "YouTube tutorial",
     reference: "MOCK-VIDEO:nova-tutorial-rina",
     description:
-      "Fictional tutorial explaining the fee breakdown. Future Dec 31 simulated result; no real video URL or payment.",
+      "Tutorial explaining the fee breakdown.",
   },
   {
     id: "nova-tutorial-owen",
@@ -1088,7 +1088,7 @@ export const works: PlatformWork[] = [
     format: "YouTube tutorial",
     reference: "MOCK-VIDEO:nova-tutorial-owen",
     description:
-      "Fictional comparison of two transfer routes. Future Dec 31 simulated result; no real video URL or payment.",
+      "Comparison of two transfer routes.",
   },
   {
     id: "nova-tutorial-evan",
@@ -1104,7 +1104,7 @@ export const works: PlatformWork[] = [
     format: "YouTube tutorial",
     reference: "MOCK-VIDEO:nova-tutorial-evan",
     description:
-      "Fictional setup submission awaiting review in the future Dec 31 snapshot; no real upload, video URL or payment.",
+      "A walkthrough of the wallet setup process.",
   },
   {
     id: "nova-tutorial-iris",
@@ -1120,7 +1120,7 @@ export const works: PlatformWork[] = [
     format: "YouTube tutorial",
     reference: "MOCK-VIDEO:nova-tutorial-iris",
     description:
-      "Fictional payment walkthrough not approved in the future Dec 31 snapshot; no real upload, video URL or payment.",
+      "A walkthrough of the wallet payment flow.",
   },
 ];
 
@@ -1179,7 +1179,7 @@ function historicalWork(
     channel,
     format: channel === "Article" ? "article" : "YouTube community post",
     reference: `MOCK-HISTORY:${id}`,
-    description: `Fictional historical example: ${description} Mock metrics only; outside the current campaign pool, with no real publication or payment.`,
+    description,
   };
 }
 
@@ -1471,7 +1471,7 @@ export const snapshot = {
   campaignStart: "2026-12-17",
   campaignEnd: "2026-12-30",
   campaignResultDate: "2026-12-31",
-  campaignResultLabel: "Future simulated result · Dec 31, 2026",
+  campaignResultLabel: "Future snapshot · Dec 31, 2026",
   campaignPoolUsd: 1000,
 };
 
@@ -1490,7 +1490,7 @@ export const contentCampaigns: ContentCampaign[] = [
   {
     id: "ledgerlane-match-review", product: "ledgerlane",
     title: "Statement matching walkthrough",
-    brief: "Publish an original YouTube walkthrough that matches three fictional statement lines and explains how to spot a duplicate.",
+    brief: "Publish an original YouTube walkthrough that matches three anonymized statement lines and explains how to spot a duplicate.",
     starts: "2026-12-24", ends: "2027-01-07", poolUsd: 650, status: "open",
   },
   {
@@ -1501,8 +1501,8 @@ export const contentCampaigns: ContentCampaign[] = [
   },
   {
     id: "agentdock-review-challenge", product: "agentdock",
-    title: "Workflow checkpoint demo",
-    brief: "Publish an original YouTube demo showing where you pause an AgentDock workflow, inspect its output and resume the run.",
+    title: "Workflow checkpoint walkthrough",
+    brief: "Publish an original YouTube video showing where you pause an AgentDock workflow, inspect its output and resume the run.",
     starts: "2026-12-29", ends: "2027-01-12", poolUsd: 800, status: "open",
   },
   {

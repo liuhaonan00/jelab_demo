@@ -59,7 +59,7 @@ function BrandProduct({ product }: { product: Product }) {
                   “{note.text}” <ArrowUpRight size={14} aria-hidden="true" />
                 </Link>
                 <dl className={styles.disclosures}>
-                  <div><dt>Source</dt><dd>{note.source === "External X" ? "X · Mock" : note.source}</dd></div>
+                  <div><dt>Source</dt><dd>{note.source}</dd></div>
                   <div><dt>Relationship</dt><dd>{note.relationship}</dd></div>
                 </dl>
               </article>
@@ -80,7 +80,7 @@ function BrandProduct({ product }: { product: Product }) {
               <span>{product.change > 0 ? "+" : ""}{product.change} pp from {previousShare(product)}% last week</span>
             </div>
             <p className={styles.scope}>
-              {product.count.toLocaleString("en-US")} of {total(product).toLocaleString("en-US")} valid X discussions across the {peers(product).length} demo {product.field} products.
+              {product.count.toLocaleString("en-US")} of {total(product).toLocaleString("en-US")} valid X discussions across the {peers(product).length} benchmark {product.field} products.
             </p>
             <details className={styles.trends}>
               <summary>7-day trends <ChevronDown size={15} /></summary>
@@ -90,7 +90,7 @@ function BrandProduct({ product }: { product: Product }) {
           </section>}
           <section className={styles.programs}>
             <h3>Product opportunities</h3>
-            <p className={styles.meta}>Future demo snapshot · {dateFormat.format(new Date(snapshot.campaignResultDate))}</p>
+            <p className={styles.meta}>Future snapshot · {dateFormat.format(new Date(snapshot.campaignResultDate))}</p>
             {productPlans.map((plan) => (
               <Link key={plan.id} href={`/opportunities/${plan.id}`}>
                 <Handshake size={17} aria-hidden="true" />
@@ -115,14 +115,14 @@ export default function MyProducts() {
   const { role, switchRole } = useSession();
   return (
     <div className={`page-content ${layout.page}`}>
-      <Head><title>My products · Marketing Tools Demo</title></Head>
+      <Head><title>My products · Marketing Tools</title></Head>
       <PageHeader title="My products" />
       {role === "nova-labs" ? (
         getBrandProducts(role).map((product) => <BrandProduct key={product.id} product={product} />)
       ) : (
         <section className={`panel ${styles.accessNotice}`}>
           <h2><LockKeyhole size={18} aria-hidden="true" />Brand accounts only</h2>
-          <p>Switch to the Nova Labs demo identity to see who’s discussing its products and explore its collaborations.</p>
+          <p>Switch to Nova Labs to see who’s discussing its products and explore its collaborations.</p>
           <button type="button" className="btn btn-primary" onClick={() => switchRole("nova-labs")}>
             Switch to Nova Labs <ArrowRight size={15} aria-hidden="true" />
           </button>

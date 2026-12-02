@@ -9,7 +9,6 @@ import {
   Star,
   MessageSquare,
   NotebookPen,
-  Info,
 } from "lucide-react";
 import {
   products,
@@ -224,7 +223,7 @@ export default function ProductPage({ id }: { id: string }) {
               <dl className={styles.facts}>
                 <div><dt>Features</dt><dd>{product.features.join(" · ")}</dd></div>
                 <div><dt>Released</dt><dd>{dateLabel(`${product.date}T00:00:00Z`)}</dd></div>
-                <div><dt>Demo website</dt><dd>{id}.example <small>(fictional)</small></dd></div>
+                <div><dt>Website</dt><dd>{id}.example</dd></div>
                 <div><dt>Community picks</dt><dd className={styles.picks}><Star size={14} aria-hidden="true" />{product.votes.toLocaleString("en-US")}</dd></div>
               </dl>
             </section>
@@ -246,12 +245,12 @@ export default function ProductPage({ id }: { id: string }) {
                     <Link href={`/creators/${note.author}`}>
                       <Avatar id={note.author} size={24} />{findCreator(note.author).name}
                     </Link>
-                    <span>{note.source === "External X" ? "External X · Mock" : note.source}</span>
+                    <span>{note.source}</span>
                     <span>{note.relationship}</span>
                     <ViewpointLikes count={note.likeCount} />
                   </div>
                   {note.timestamp.startsWith(snapshot.campaignResultDate) &&
-                    <small className={styles.meta}>Future demo snapshot</small>}
+                    <small className={styles.meta}>Future snapshot</small>}
                 </div>
               ))}
               {!productNotes.length && <p className={styles.meta}>No viewpoints yet.</p>}
@@ -260,7 +259,7 @@ export default function ProductPage({ id }: { id: string }) {
           <aside className={layout.rail}>
             <section className={styles.section}>
               <h2>{inBenchmark(product) ? "Weekly Mindshare" : "Weekly discussions"}</h2>
-              <p className={styles.meta}>{period} · Demo data</p>
+              <p className={styles.meta}>{period}</p>
               {inBenchmark(product) ? (
                 <>
                   <div className={styles.weekTrend}>
@@ -329,7 +328,7 @@ export default function ProductPage({ id }: { id: string }) {
               >
                 <option value="all">All sources</option>
                 <option value="Platform opinion">Platform opinions</option>
-                <option value="External X">External X examples</option>
+                <option value="External X">External X</option>
               </select>
             </label>
             <label className="filter-label">
@@ -380,9 +379,7 @@ export default function ProductPage({ id }: { id: string }) {
                     <Badge
                       tone={note.source === "External X" ? "blue" : "green"}
                     >
-                      {note.source === "External X"
-                        ? "External X · Mock"
-                        : "Platform opinion"}
+                      {note.source}
                     </Badge>
                   </div>
                   <div>
@@ -391,9 +388,6 @@ export default function ProductPage({ id }: { id: string }) {
                   </div>
                   <ViewpointLikes count={note.likeCount} />
                 </div>
-                <p className="note-description muted">
-                  {note.sourceDescription}
-                </p>
                 <div className="note-footer">
                   <Link className="text-link" href={`/creators/${note.author}`}>
                     Creator profile
@@ -414,7 +408,7 @@ export default function ProductPage({ id }: { id: string }) {
                       className="btn btn-secondary btn-small"
                       onClick={() => setReference(note)}
                     >
-                      View mock reference
+                      View source details
                     </button>
                   )}
                 </div>
@@ -494,11 +488,10 @@ export default function ProductPage({ id }: { id: string }) {
       <Dialog
         open={reference !== null}
         onClose={() => setReference(null)}
-        title="Fictional X reference"
+        title="Source details"
       >
         {reference && (
           <div className="reference-dialog">
-            <Badge tone="blue">Read-only mock · Not a real X post</Badge>
             <div className="note-meta section-gap">
               <Avatar id={reference.author} size={36} />
               <strong>{findCreator(reference.author).name}</strong>
@@ -510,27 +503,19 @@ export default function ProductPage({ id }: { id: string }) {
             <dl className="detail-facts">
               <div>
                 <dt>Source</dt>
-                <dd>External X-style example</dd>
+                <dd>{reference.source}</dd>
               </div>
               <div>
                 <dt>Relationship</dt>
                 <dd>{reference.relationship}</dd>
               </div>
               <div>
-                <dt>Demo reference</dt>
+                <dt>Viewpoint ID</dt>
                 <dd>
-                  <code>{reference.reference}</code>
+                  <code>{reference.id}</code>
                 </dd>
               </div>
             </dl>
-            <p>{reference.sourceDescription}</p>
-            <div className="demo-notice">
-              <Info size={18} aria-hidden="true" />
-              <p>
-                This fictional reference has no real post, external URL or
-                endorsement. It cannot be reposted, liked or edited.
-              </p>
-            </div>
           </div>
         )}
       </Dialog>

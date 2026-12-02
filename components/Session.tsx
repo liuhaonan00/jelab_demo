@@ -53,11 +53,11 @@ const personalRoutes: Record<string, Role> = {
   "/products/[id]/write": "luna-chen",
   "/opportunities/[id]/apply": "luna-chen",
 };
-function BrandLink({ onClick }: { onClick?: () => void }) {
+function BrandLink({ onClick, sidebar = true }: { onClick?: () => void; sidebar?: boolean }) {
   return (
-    <Link href="/" className="brand-wordmark" aria-label="Marketing Tools Demo home" onClick={onClick}>
+    <Link href="/" className="brand-wordmark" aria-label={sidebar ? "Marketing Tools Demo home" : "Marketing Tools home"} onClick={onClick}>
       <img src="/favicon.svg" width={30} height={30} alt="" />
-      <span>Marketing Tools <small>Demo</small></span>
+      <span>Marketing Tools{sidebar && <small>Demo</small>}</span>
     </Link>
   );
 }
@@ -231,7 +231,7 @@ export function Shell({ children }: { children: ReactNode }) {
       <div className="app-frame">
         <header className="app-topbar">
           <div className="topbar-left">
-            <div className="mobile-brand"><BrandLink /></div>
+            <div className="mobile-brand"><BrandLink sidebar={false} /></div>
             <span className="breadcrumb-root">Workspace</span>
             <span className="breadcrumb-slash">/</span>
             <strong>{title}</strong>
@@ -263,9 +263,9 @@ export function Shell({ children }: { children: ReactNode }) {
                 <div
                   className="identity-menu"
                   role="menu"
-                  aria-label="Switch demo identity"
+                  aria-label="Switch identity"
                 >
-                  <div className="menu-label">SWITCH DEMO IDENTITY</div>
+                  <div className="menu-label">SWITCH IDENTITY</div>
                   {identities.map((item) => (
                     <button
                       key={item.id}
@@ -289,10 +289,7 @@ export function Shell({ children }: { children: ReactNode }) {
         <PageContent>
           {allowed && children}
         </PageContent>
-        <footer className="app-footer">
-          <span>Marketing Tools Demo · Product discovery, connected.</span>
-          <span>All names, scores and rewards are demo examples.</span>
-        </footer>
+        <footer className="app-footer">Marketing Tools · Product discovery, connected.</footer>
       </div>
     </Context.Provider>
   );

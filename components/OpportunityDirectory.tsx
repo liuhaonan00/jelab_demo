@@ -21,7 +21,7 @@ export function OpportunityDirectory({ section, children }: {
   const [field, setField] = useState("All fields");
   return (
     <div className={`page-content ${layout.page}`}>
-      <Head><title>{section.label} · Marketing Tools Demo</title></Head>
+      <Head><title>{section.label} · Marketing Tools</title></Head>
       <PageHeader title={section.label} action={role === "luna-chen" &&
         <Link className="btn btn-secondary" href="/hub">My Hub <ArrowRight size={16} /></Link>
       } />
@@ -30,7 +30,7 @@ export function OpportunityDirectory({ section, children }: {
       </nav>
       <div className={styles.directory}>
         <div className={styles.header}>
-          <span className={styles.snapshot}><CalendarDays size={14} />Future demo snapshot · {snapshotDate}</span>
+          <span className={styles.snapshot}><CalendarDays size={14} />Future snapshot · {snapshotDate}</span>
           <select className="filter-select" aria-label="Filter opportunities by field"
             value={field} onChange={(event) => setField(event.target.value)}>
             <option>All fields</option>

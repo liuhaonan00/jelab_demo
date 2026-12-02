@@ -30,7 +30,7 @@ export default function Creators() {
 
   return (
     <div className={`page-content ${layout.page}`}>
-      <Head><title>Creators · Marketing Tools Demo</title></Head>
+      <Head><title>Creators · Marketing Tools</title></Head>
       <PageHeader title="Creators" action={
         <span className="date-chip"><CalendarDays size={14} />Dec 1, 2026</span>
       } />
@@ -58,7 +58,7 @@ export default function Creators() {
           <details className={styles.guide}>
             <summary>About these metrics <ChevronDown size={15} /></summary>
             <dl>
-              <dt>Field influence</dt><dd>A demo score out of 100 for creators in the same field.</dd>
+              <dt>Field influence</dt><dd>A score out of 100 for creators in the same field.</dd>
               <dt>Smart Followers</dt><dd>Followers who belong to the Inner Circle in this creator’s field.</dd>
               <dt>Inner Circle</dt><dd>Marks a core voice in this field. Both platform and external creators can carry this label.</dd>
               <dt>Creator type</dt><dd>Platform creators have joined the JE Labs creator platform. External creators appear here through their public product discussions.</dd>
@@ -102,7 +102,7 @@ export default function Creators() {
                             <ArrowUpRight size={14} aria-hidden="true" />
                           </Link>
                           <p>
-                            <span><span className="sr-only">Source: </span>{note.source === "External X" ? "External X · Mock" : note.source}</span>
+                            <span><span className="sr-only">Source: </span>{note.source}</span>
                             <span><span className="sr-only">Relationship: </span>{note.relationship}</span>
                           </p>
                         </div>
@@ -125,7 +125,6 @@ export default function Creators() {
             action={<button type="button" className="btn btn-secondary" onClick={resetFilters}>Clear filters</button>}
           />
         )}
-        <p className={styles.footnote}>Demo snapshot · Fictional creators and metrics.</p>
       </section>
     </div>
   );

@@ -43,7 +43,7 @@ function Thumbnail({
           <img
             className="art-preview"
             src={`${base}.webp`}
-            alt={`Demo illustration of ${previewName}`}
+            alt={`Illustration of ${previewName}`}
           />
         )}
       </Dialog>
@@ -70,10 +70,9 @@ export function Badge({
 }
 export function ViewpointLikes({ count }: { count: number }) {
   return (
-    <small className="viewpoint-likes" title="Simulated likes on this viewpoint in JE Labs">
+    <small className="viewpoint-likes">
       <Heart size={14} strokeWidth={1.7} aria-hidden="true" />
       {count.toLocaleString("en-US")} {count === 1 ? "like" : "likes"}
-      <span className="sr-only"> in the JE Labs demo</span>
     </small>
   );
 }

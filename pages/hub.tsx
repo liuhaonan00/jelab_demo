@@ -70,7 +70,7 @@ export default function Hub() {
           <section className={hub.section}>
             <h2>Works &amp; rewards</h2>
             <p className={hub.date}><CalendarDays size={14} aria-hidden="true" />
-              Future demo snapshot · <time dateTime={snapshot.campaignResultDate}>{new Date(snapshot.campaignResultDate).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}</time>
+              Future snapshot · <time dateTime={snapshot.campaignResultDate}>{new Date(snapshot.campaignResultDate).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}</time>
             </p>
             <WorkRecords items={ownWorks} showProduct />
             <p className={hub.note}>Nova’s tutorial challenge accounts for {money(estimatedContentReward)} in estimated rewards from its {money(CAMPAIGN_POOL)} shared pool. Settlement is pending.</p>
@@ -130,9 +130,6 @@ export default function Hub() {
                           <dt>Relevant work / experience</dt>
                           <dd>{application.work || "Not provided (optional)"}</dd>
                         </dl>
-                        <p className="page-footnote">
-                          Read-only simulated application.
-                        </p>
                       </details>
                     </article>
                   );

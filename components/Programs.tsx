@@ -5,8 +5,6 @@ import {
   CalendarDays,
   Clock3,
   FileText,
-  Info,
-  Play,
 } from "lucide-react";
 import {
   campaignId,
@@ -38,21 +36,6 @@ export function SnapshotLabel() {
   );
 }
 
-export function SnapshotNotice() {
-  return (
-    <div className="notice snapshot-notice">
-      <Info size={18} aria-hidden="true" />
-      <div>
-        <strong>Future demo snapshot · {SNAPSHOT_DATE}</strong>
-        <p>
-          Preloaded, fictional results — not a current or live status. No
-          submissions, reviews, settlements or payments are processed.
-        </p>
-      </div>
-    </div>
-  );
-}
-
 export function usePlanState(plan: Plan) {
   const { role, applications } = useSession();
   const application = applications.find(
@@ -69,7 +52,7 @@ export function usePlanState(plan: Plan) {
     status: historical
       ? "Historical · accepted"
       : application
-        ? "Simulated · pending review"
+        ? "Pending review"
         : "",
   };
 }
@@ -115,7 +98,7 @@ export function PlanEntry({ plan }: { plan: Plan }) {
         <Badge>
           {plan.product === "orbit"
             ? "Read-only historical plan"
-            : "Simulated applications available"}
+            : "Applications open"}
         </Badge>
       )}
       <div className="card-footer">
@@ -185,7 +168,7 @@ export function Programs({ product }: { product?: string }) {
       {!hasCampaign && !available.length && (
         <EmptyState
           title="No programs yet"
-          description="There are no demo opportunities for this product."
+          description="This product has no active opportunities."
         />
       )}
     </div>
@@ -317,9 +300,7 @@ export function WorkRecords({
             </div>
             <p>{selected.description}</p>
             <dl className="detail-list">
-              <dt>Example reference</dt>
-              <dd>{selected.reference}</dd>
-              <dt>Stable work ID</dt>
+              <dt>Work ID</dt>
               <dd>{selected.id}</dd>
               <dt>
                 {selected.campaignId
@@ -340,21 +321,10 @@ export function WorkRecords({
             </dl>
             {!selected.campaignId && (
               <p className="page-footnote">
-                Historical example metrics are outside the current campaign’s
+                Historical works are outside the current campaign’s
                 qualifying view total and shared reward pool.
               </p>
             )}
-            <div className="notice">
-              <Play size={18} aria-hidden="true" />
-              <div>
-                <strong>Read-only example reference</strong>
-                <p>
-                  This fictional reference explains the preloaded work. It is
-                  not a verified external publication, playable video or
-                  endorsement. No upload, review or payout is available.
-                </p>
-              </div>
-            </div>
             {selected.campaignId && (
               <Link
                 className="btn btn-secondary"

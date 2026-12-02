@@ -272,11 +272,11 @@ export function MindshareChart({
         </div>
       )}
       <p className="chart-scope muted">
-        Fixed demo snapshot · Valid X discussions across these three{" "}
+        Valid X discussions across these three{" "}
         {product.field} products only, not all of X.{" "}
         {compact
           ? ""
-          : "Prior week: Nov 17–23. Snapshot: Dec 1, 2026, 12:00 Beijing. No live data."}
+          : "Prior week: Nov 17–23. Snapshot: Dec 1, 2026, 12:00 Beijing."}
       </p>
     </figure>
   );

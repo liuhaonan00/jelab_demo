@@ -40,7 +40,7 @@ export default function Discover() {
   return (
     <div className={`page-content ${styles.page}`}>
       <Head>
-        <title>Product Discovery · Marketing Tools Demo</title>
+        <title>Product Discovery · Marketing Tools</title>
       </Head>
       <PageHeader title="Product Discovery" action={
         <span className="date-chip"><CalendarDays size={14} />{period}</span>
@@ -91,7 +91,7 @@ export default function Discover() {
                         <Link href={`/creators/${note.author}`}>
                           <Avatar id={note.author} size={22} />{findCreator(note.author).name}
                         </Link>
-                        <span>{note.source === "External X" ? "External X · Mock" : note.source}</span>
+                        <span>{note.source}</span>
                         <span>{note.relationship}</span>
                       </div>
                     </div>
@@ -122,7 +122,7 @@ export default function Discover() {
               ))}
             </div>
             <p className={styles.caption}>
-              {total(byShare[0]).toLocaleString("en-US")} valid X discussions across {byShare.length} benchmark products in {field}. {period} · Demo data.
+              {total(byShare[0]).toLocaleString("en-US")} valid X discussions across {byShare.length} benchmark products in {field}. {period}.
             </p>
             <details className={styles.trends}>
               <summary>7-day trends <ChevronDown size={15} /></summary>

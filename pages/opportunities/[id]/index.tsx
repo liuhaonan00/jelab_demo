@@ -38,7 +38,7 @@ function ActivityHeading({ product, title }: { product: Product; title: string }
       </div>
       <small className={styles.snapshot}>
         <CalendarDays size={14} aria-hidden="true" />
-        Future demo snapshot · <time dateTime={snapshot.campaignResultDate}>{new Date(snapshot.campaignResultDate).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}</time>
+        Future snapshot · <time dateTime={snapshot.campaignResultDate}>{new Date(snapshot.campaignResultDate).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}</time>
       </small>
     </header>
   );
@@ -88,7 +88,7 @@ function PlanDetail({ plan }: { plan: Plan }) {
               {status ? (
                 <>
                   <Badge tone={historical ? "green" : "amber"}>{status}</Badge>
-                  <p>{historical ? "View your accepted cycle and recorded tasks in My Hub." : "Your simulated application is awaiting review for this session."}</p>
+                  <p>{historical ? "View your accepted cycle and recorded tasks in My Hub." : "Your application is saved for this session."}</p>
                   <Link className="btn btn-secondary" href="/hub">View in My Hub <ArrowRight size={15} /></Link>
                 </>
               ) : plan.product === "orbit" ? (
@@ -96,12 +96,12 @@ function PlanDetail({ plan }: { plan: Plan }) {
               ) : canApply ? (
                 <>
                   <p>Tell {product.brand} why this plan fits and how much time you can commit.</p>
-                  <Link className="btn btn-primary" href={`/opportunities/${plan.id}/apply`}>Simulate application <ArrowRight size={15} /></Link>
+                  <Link className="btn btn-primary" href={`/opportunities/${plan.id}/apply`}>Start application <ArrowRight size={15} /></Link>
                 </>
               ) : (
-                <p>Switch to <strong>Luna Chen</strong> in the identity menu to try a simulated application.</p>
+                <p>Switch to <strong>Luna Chen</strong> in the identity menu to start an application.</p>
               )}
-              {plan.product !== "orbit" && <p className={styles.footnote}>Demo applications are kept when you switch identities and cleared on refresh. This demo does not process reviews or payouts.</p>}
+              {plan.product !== "orbit" && <p className={styles.footnote}>Applications are saved for this session and cleared on refresh.</p>}
             </section>
           </aside>
         </div>
@@ -138,7 +138,7 @@ function Campaign({ campaign }: { campaign: ContentCampaign }) {
               <div className={styles.amount}>{money(campaign.poolUsd)}</div>
               <Badge tone={open ? "green" : "amber"}>{open ? "Open" : "Closed · pending settlement"}</Badge>
               <p>{open ? "Approved videos share the pool in proportion to qualifying views after the challenge closes." : `Each approved work’s estimate equals its qualifying views divided by ${eligibleViews.toLocaleString("en-US")}, multiplied by the shared pool.`}</p>
-              <p className={styles.footnote}>{open ? "Read-only demo brief. Results are available after the campaign window." : "Read-only estimates as of 12:00 Beijing time. All rewards are unpaid."}</p>
+              <p className={styles.footnote}>{open ? "Results are available after the campaign window." : "Read-only estimates as of 12:00 Beijing time. All rewards are unpaid."}</p>
             </section>
           </aside>
         </div>

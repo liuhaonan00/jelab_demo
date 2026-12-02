@@ -9,7 +9,7 @@ import {
 } from "lucide-react";
 import { plans, findProduct, money } from "../../../lib/data";
 import { useSession } from "../../../components/Session";
-import { SnapshotNotice, usePlanState } from "../../../components/Programs";
+import { SnapshotLabel, usePlanState } from "../../../components/Programs";
 import {
   Badge,
   PageHeader,
@@ -83,11 +83,11 @@ export default function Apply({ id }: { id: string }) {
         }
         description={
           application
-            ? "Your simulated application is pending review. It has not been sent to the brand."
+            ? "You can find this application in My Hub."
             : "Tell Nova Labs what you can bring to this community."
         }
       />
-      <SnapshotNotice />
+      <SnapshotLabel />
       <div className="apply-layout section-gap">
         <div>
           {application ? (
@@ -103,18 +103,16 @@ export default function Apply({ id }: { id: string }) {
               >
                 <CheckCircle2 size={28} aria-hidden="true" />
                 <div>
-                  <strong>Simulated application saved</strong>
+                  <strong>Saved for this session</strong>
                   <p>
-                    Pending review — no real application was sent, and you have
-                    not been accepted. No reward has been earned.
+                    The brand has not received this application.
                   </p>
                 </div>
               </div>
               <div className="section-gap">
-                <Badge tone="amber">Simulated · pending review</Badge>
+                <Badge tone="amber">Pending review</Badge>
                 <p>
-                  You can review the saved details in My Hub. Switching
-                  identities preserves this application; refreshing clears it.
+                  Switching identities keeps your application. Refreshing clears it.
                 </p>
               </div>
               <dl className="detail-list">
@@ -223,15 +221,14 @@ export default function Apply({ id }: { id: string }) {
               <div className="notice section-gap">
                 <Info size={18} aria-hidden="true" />
                 <div>
-                  <strong>Simulate application — nothing is sent</strong>
+                  <strong>Session only</strong>
                   <p>
-                    Saved only in this browser session. No review, acceptance,
-                    recruitment or payment is triggered.
+                    Saving keeps the application in My Hub until you refresh. It is not sent to Nova Labs.
                   </p>
                 </div>
               </div>
               <button className="btn btn-primary" type="submit">
-                Simulate application
+                Save application
                 <ArrowRight size={16} aria-hidden="true" />
               </button>
             </form>
@@ -239,7 +236,7 @@ export default function Apply({ id }: { id: string }) {
             <div className="panel">
               <PanelHeader
                 title="Application unavailable"
-                description="Only Luna Chen can simulate a new Nova application. Historical accepted plans cannot be applied to again."
+                description="Switch to Luna Chen to start a Nova application. Historical accepted plans cannot be applied to again."
               />
               <Link className="btn btn-secondary" href={"/opportunities/" + id}>
                 View plan

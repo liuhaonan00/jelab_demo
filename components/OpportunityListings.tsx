@@ -12,16 +12,16 @@ function AmbassadorRow({ plan }: { plan: Plan }) {
   const { application, cooperation } = usePlanState(plan);
   const historical = plan.product === "orbit";
   let status = "View plan";
-  let statusDetail = "Luna can simulate an application";
+  let statusDetail = "Available to Luna Chen";
   if (historical) {
     status = cooperation ? "Previously accepted" : "Historical plan";
     statusDetail = cooperation?.rewardStatus ?? "Read-only collaboration";
   } else if (application) {
     status = "Pending review";
-    statusDetail = "Simulated application";
+    statusDetail = "Saved this session";
   } else if (role === "luna-chen") {
     status = "Open to apply";
-    statusDetail = "Simulated application";
+    statusDetail = "Available this session";
   }
   return (
     <li>

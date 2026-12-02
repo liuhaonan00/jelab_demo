@@ -6,7 +6,6 @@ import {
   ArrowLeft,
   ArrowUpRight,
   BriefcaseBusiness,
-  Info,
   MessageSquare,
 } from "lucide-react";
 import {
@@ -27,7 +26,6 @@ import {
 } from "../../lib/data";
 import {
   Avatar,
-  Badge,
   Dialog,
   InnerCircleBadge,
   ProductMark,
@@ -169,12 +167,12 @@ export default function Profile({ id }: { id: string }) {
                 <blockquote>“{note.text}”</blockquote>
                 <div className={styles.byline}>
                   <time dateTime={note.timestamp}>{dateLabel(note.timestamp)}</time>
-                  <span><span className="sr-only">Source: </span>{note.source === "External X" ? "External X · Mock" : note.source}</span>
+                  <span><span className="sr-only">Source: </span>{note.source}</span>
                   <span><span className="sr-only">Relationship: </span>{note.relationship}</span>
                   <ViewpointLikes count={note.likeCount} />
                 </div>
                 {note.timestamp.startsWith(snapshot.campaignResultDate) &&
-                  <small className={detail.meta}>Future demo snapshot</small>}
+                  <small className={detail.meta}>Future snapshot</small>}
               </Link>
             ))}
             {!creatorNotes.length && <p className={styles.empty}>No product viewpoints on record.</p>}
@@ -182,7 +180,7 @@ export default function Profile({ id }: { id: string }) {
           <aside className={layout.rail}>
             <section className={styles.section} aria-labelledby="influence-title">
               <h2 id="influence-title">External influence</h2>
-              <p className={detail.meta}>Demo snapshot · Dec 1, 2026</p>
+              <p className={detail.meta}>Snapshot · Dec 1, 2026</p>
               <h3 className={styles.scoreLabel}>Field influence</h3>
               <div className={detail.share}><strong>{creator.score}</strong><span>/ 100</span></div>
               <p className={detail.meta}>Ranked #{rank} of {fieldCreators.length} in {creator.field}</p>
@@ -195,7 +193,7 @@ export default function Profile({ id }: { id: string }) {
               </div>
               <div className={styles.influenceGroup}>
                 <h3>Recent activity</h3>
-                <p className={detail.meta}>Nov 1–30, 2026 · Demo activity</p>
+                <p className={detail.meta}>Nov 1–30, 2026</p>
                 <dl className={styles.platformMetrics}>
                   {platformMetrics.map(({ platform, unit, value }) => (
                     <div key={platform}>
@@ -327,11 +325,10 @@ export default function Profile({ id }: { id: string }) {
       <Dialog
         open={reference !== null}
         onClose={() => setReference(null)}
-        title="Example work reference"
+        title="Work details"
       >
         {reference && (
           <div className="reference-dialog">
-            <Badge tone="neutral">Read-only fictional work</Badge>
             <h3>{reference.title}</h3>
             <p>{reference.description}</p>
             <dl className="detail-facts">
@@ -356,9 +353,9 @@ export default function Profile({ id }: { id: string }) {
                 <dd>{reference.channel}</dd>
               </div>
               <div>
-                <dt>Demo reference</dt>
+                <dt>Work ID</dt>
                 <dd>
-                  <code>{reference.reference}</code>
+                  <code>{reference.id}</code>
                 </dd>
               </div>
               <div>
@@ -372,14 +369,6 @@ export default function Profile({ id }: { id: string }) {
                 {money(reference.reward)} · Pending settlement.
               </p>
             )}
-            <div className="demo-notice">
-              <Info size={18} aria-hidden="true" />
-              <p>
-                This is a preset example, not a real publication. There is no
-                original article or video URL, and no submission or payment is
-                performed.
-              </p>
-            </div>
           </div>
         )}
       </Dialog>

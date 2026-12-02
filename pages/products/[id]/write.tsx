@@ -27,7 +27,7 @@ export default function Write({ id }: { id: string }) {
       </Link>
       <PageHeader
         title="Write a viewpoint"
-        description="Share a specific product observation. This editor is a temporary demo draft."
+        description="Share a specific product observation."
         action={<Badge tone="neutral">Draft only</Badge>}
       />
       <form
@@ -70,10 +70,9 @@ export default function Write({ id }: { id: string }) {
         <div className="demo-notice" id="draft-boundary">
           <Info size={18} aria-hidden="true" />
           <div>
-            <strong>Demo temporarily unavailable</strong>
+            <strong>Publishing unavailable</strong>
             <p>
-              You can type here, but submission is disabled. Nothing is
-              published or saved. Leaving this page discards your draft.
+              Leaving this page discards your draft.
             </p>
           </div>
         </div>
@@ -85,7 +84,7 @@ export default function Write({ id }: { id: string }) {
             Discard & return
           </Link>
           <button type="submit" className="btn btn-primary" disabled>
-            Demo temporarily unavailable
+            Publish viewpoint
           </button>
         </div>
       </form>
