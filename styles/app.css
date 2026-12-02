@@ -889,6 +889,14 @@ strong,
   background: #faf3e7;
   color: #a58a54;
 }
+.inner-circle-badge {
+  color: #634485;
+  background: #f3edf8;
+  gap: 4px;
+  font-size: 11px;
+  line-height: 1.4;
+  font-weight: 550;
+}
 .badge-purple {
   background: #f1eef7;
   color: #8b79a7;

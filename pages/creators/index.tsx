@@ -1,22 +1,12 @@
-import { useState } from "react";
+import Head from "next/head";
 import Link from "next/link";
-import {
-  ArrowUpRight,
-  Search,
-  Users,
-  ShieldCheck,
-  CircleCheck,
-} from "lucide-react";
-import { creators, fields, type Field } from "../../lib/data";
-import {
-  Avatar,
-  Badge,
-  EmptyState,
-  PageHeader,
-  PanelHeader,
-  StatTile,
-  TabBar,
-} from "../../components/UI";
+import { useState } from "react";
+import { ArrowUpRight, CalendarDays, ChevronDown } from "lucide-react";
+import { creators, findProduct, notes, type Field } from "../../lib/data";
+import { FieldPicker, Search } from "../../components/IndexTools";
+import { Avatar, EmptyState, InnerCircleBadge, PageHeader } from "../../components/UI";
+import layout from "../../styles/Discover.module.css";
+import styles from "../../styles/Creators.module.css";
 
 const count = (value: number) => value.toLocaleString("en-US");
 
@@ -39,179 +29,104 @@ export default function Creators() {
   }
 
   return (
-    <div className="page-content">
-      <PageHeader
-        title="Creators"
-        eyebrow="People & perspectives"
-        description="Find the voices shaping products in your field. External influence and platform contributions stay separate."
-      />
-      <TabBar
-        tabs={fields.map((value) => ({
-          value,
-          label: value,
-          count: creators.filter((creator) => creator.field === value).length,
-        }))}
-        value={field}
-        onChange={(value) => setField(value as Field)}
-        label="Creator field"
-      />
-      <div className="stats-grid section-gap creator-index-stats">
-        <StatTile
-          label="Field voices"
-          value={ranked.length}
-          detail={field}
-          icon={<Users size={16} />}
-        />
-        <StatTile
-          label="Inner Circle"
-          value={ranked.filter((creator) => creator.inner).length}
-          detail="Core voices in this field"
-          icon={<ShieldCheck size={16} />}
-        />
-        <StatTile
-          label="Joined JE Labs"
-          value={ranked.filter((creator) => creator.joined).length}
-          detail="With a platform profile"
-          icon={<CircleCheck size={16} />}
-        />
+    <div className={`page-content ${layout.page}`}>
+      <Head><title>Creators · Marketing Tools Demo</title></Head>
+      <PageHeader title="Creators" action={
+        <span className="date-chip"><CalendarDays size={14} />Dec 1, 2026</span>
+      } />
+      <div className={layout.toolbar}>
+        <FieldPicker value={field} onChange={setField} label="Creator field" />
+        <div className={layout.controls}>
+          <Search what="creators" value={query} onChange={setQuery} />
+          <select className="filter-select" aria-label="Creator type"
+            value={status} onChange={(event) => setStatus(event.target.value)}>
+            <option value="all">All creators</option>
+            <option value="joined">Platform creators</option>
+            <option value="external">External creators</option>
+          </select>
+        </div>
       </div>
-      <div className="two-column section-gap creator-directory-layout">
-        <section className="panel">
-          <PanelHeader
-            title={`${field} creators`}
-            description={`Ranked by illustrative external field influence · ${visible.length} of ${ranked.length} shown`}
+
+      <section className={styles.directory} aria-labelledby="directory-heading">
+        <header className={styles.header}>
+          <div>
+            <h2 id="directory-heading">
+              {field} creators <span aria-live="polite">{visible.length} of {ranked.length}</span>
+            </h2>
+            <p>Ranked by external influence within {field}.</p>
+          </div>
+          <details className={styles.guide}>
+            <summary>About these metrics <ChevronDown size={15} /></summary>
+            <dl>
+              <dt>Field influence</dt><dd>A demo score out of 100 for creators in the same field.</dd>
+              <dt>Smart Followers</dt><dd>External followers with accounts relevant to the field.</dd>
+              <dt>Inner Circle</dt><dd>Marks a core voice in this field. Both platform and external creators can carry this label.</dd>
+              <dt>Creator type</dt><dd>Platform creators have joined the JE Labs creator platform. External creators appear here through their public product discussions.</dd>
+            </dl>
+          </details>
+        </header>
+
+        {visible.length > 0 ? (
+          <table className={styles.table}>
+            <caption className="sr-only">Creator rankings within {field}</caption>
+            <thead>
+              <tr>
+                <th scope="col">Rank</th><th scope="col">Creator</th>
+                <th scope="col">Field influence</th><th scope="col">Smart Followers</th>
+                <th scope="col">Creator type</th>
+              </tr>
+            </thead>
+            <tbody>
+              {visible.map((creator) => {
+                const note = notes.find((item) =>
+                  item.author === creator.id && findProduct(item.product).field === field
+                );
+                return (
+                  <tr key={creator.id}>
+                    <td className={styles.rank}>{String(ranked.indexOf(creator) + 1).padStart(2, "0")}</td>
+                    <td className={styles.identity}>
+                      <Link href={`/creators/${creator.id}`} className={styles.person}>
+                        <Avatar id={creator.id} size={44} />
+                        <span>
+                          <span className={styles.nameLine}>
+                            <strong>{creator.name}</strong>
+                            {creator.inner && <InnerCircleBadge />}
+                          </span>
+                          <small>{count(creator.followers)} followers</small>
+                        </span>
+                      </Link>
+                      {note && (
+                        <div className={styles.viewpoint}>
+                          <Link href={`/products/${note.product}#note-${note.id}`}>
+                            {findProduct(note.product).name} · {note.topic}
+                            <ArrowUpRight size={14} aria-hidden="true" />
+                          </Link>
+                          <p>
+                            <span><span className="sr-only">Source: </span>{note.source === "External X" ? "External X · Mock" : note.source}</span>
+                            <span><span className="sr-only">Relationship: </span>{note.relationship}</span>
+                          </p>
+                        </div>
+                      )}
+                    </td>
+                    <td className={styles.metric} data-label="Field influence">
+                      <strong className={styles.score}>{creator.score}</strong><small> / 100</small>
+                    </td>
+                    <td className={styles.metric} data-label="Smart Followers">{count(creator.smart)}</td>
+                    <td className={styles.membership} data-label="Creator type">
+                      {creator.joined ? "Platform creator" : "External creator"}
+                    </td>
+                  </tr>
+                );
+              })}
+            </tbody>
+          </table>
+        ) : (
+          <EmptyState title="No matching creators" description={`Try another name or creator type in ${field}.`}
+            action={<button type="button" className="btn btn-secondary" onClick={resetFilters}>Clear filters</button>}
           />
-          <div className="toolbar">
-            <label className="search-control">
-              <Search size={17} aria-hidden="true" />
-              <input
-                type="search"
-                aria-label="Search creators"
-                placeholder="Search creators…"
-                value={query}
-                onChange={(event) => setQuery(event.target.value)}
-              />
-            </label>
-            <select
-              className="filter-select"
-              aria-label="JE Labs membership"
-              value={status}
-              onChange={(event) => setStatus(event.target.value)}
-            >
-              <option value="all">All membership</option>
-              <option value="joined">Joined JE Labs</option>
-              <option value="external">Not joined</option>
-            </select>
-          </div>
-          <div className="data-table creator-directory">
-            <div className="table-row creator-table-head" aria-hidden="true">
-              <span>Rank</span>
-              <span>Creator</span>
-              <span>Field score</span>
-              <span>Smart Followers</span>
-              <span>Inner Circle</span>
-              <span>Membership</span>
-              <span />
-            </div>
-            {visible.map((creator) => (
-              <Link
-                className="table-row creator-table-row"
-                key={creator.id}
-                href={`/creators/${creator.id}`}
-                aria-label={`${creator.name}, rank ${ranked.indexOf(creator) + 1}, ${creator.score} out of 100 in ${field}`}
-              >
-                <span className="rank">
-                  {String(ranked.indexOf(creator) + 1).padStart(2, "0")}
-                </span>
-                <span className="creator-identity">
-                  <Avatar id={creator.id} size={40} />
-                  <span>
-                    <strong>{creator.name}</strong>
-                    <small className="muted">
-                      {count(creator.followers)} followers
-                    </small>
-                  </span>
-                </span>
-                <span className="creator-score" data-label="Field score">
-                  <strong>{creator.score}</strong>
-                  <small className="muted"> / 100</small>
-                </span>
-                <span className="creator-smart" data-label="Smart Followers">
-                  {count(creator.smart)}
-                </span>
-                <span data-label="Inner Circle">
-                  {creator.inner ? (
-                    <Badge tone="purple">Inner Circle</Badge>
-                  ) : (
-                    <span className="muted">—</span>
-                  )}
-                </span>
-                <span data-label="Membership">
-                  <Badge tone={creator.joined ? "green" : "neutral"}>
-                    {creator.joined ? "Joined" : "Not joined"}
-                  </Badge>
-                </span>
-                <ArrowUpRight
-                  className="row-arrow"
-                  size={17}
-                  aria-hidden="true"
-                />
-              </Link>
-            ))}
-          </div>
-          {!visible.length && (
-            <EmptyState
-              title="No matching creators"
-              description="Try another name or membership filter."
-              action={
-                <button
-                  type="button"
-                  className="btn btn-secondary"
-                  onClick={resetFilters}
-                >
-                  Clear filters
-                </button>
-              }
-            />
-          )}
-        </section>
-        <aside className="panel sidebar-panel creator-methodology">
-          <PanelHeader title="Read the signals" />
-          <div className="definition-list">
-            <div>
-              <h3>Field influence</h3>
-              <p>
-                A demo score out of 100, ranked only within the selected field.
-                It is not a platform contribution score.
-              </p>
-            </div>
-            <div>
-              <h3>Smart Followers</h3>
-              <p>
-                Relevant field accounts among the creator’s external followers.
-              </p>
-            </div>
-            <div>
-              <h3>Inner Circle</h3>
-              <p>
-                An illustrative marker for a core voice in the field, not a paid
-                badge or endorsement.
-              </p>
-            </div>
-            <div>
-              <h3>Joined JE Labs</h3>
-              <p>
-                Platform membership. Visit a profile to see qualified works,
-                product collaborations and recorded tasks.
-              </p>
-            </div>
-          </div>
-          <p className="muted">
-            Fictional people and metrics · Dec 1, 2026 snapshot. No live account
-            data.
-          </p>
-        </aside>
-      </div>
+        )}
+        <p className={styles.footnote}>Demo snapshot · Fictional creators and metrics.</p>
+      </section>
     </div>
   );
 }

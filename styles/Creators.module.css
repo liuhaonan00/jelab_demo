@@ -1,0 +1,101 @@
+.directory {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding-inline: var(--inset);
+}
+.header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px 20px;
+  padding-block: 20px;
+}
+.header h2 { font-size: 18px; }
+.header h2 span {
+  margin-left: 8px;
+  color: var(--secondary);
+  font-size: 12px;
+  letter-spacing: normal;
+  font-weight: 450;
+}
+.header p, .footnote, .guide dd, .person small, .viewpoint p, .table small {
+  font-size: 12px;
+  color: var(--secondary);
+}
+.header p { margin-top: 4px; }
+.guide summary, .viewpoint a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 13px;
+  color: var(--accent-dark);
+  cursor: pointer;
+}
+.guide summary { list-style: none; }
+.guide summary::-webkit-details-marker { display: none; }
+.guide[open] svg { transform: rotate(180deg); }
+.guide[open] { flex-basis: 100%; }
+.guide dl {
+  margin: 12px 0 0;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 6px 16px;
+}
+.guide dt { font-size: 13px; font-weight: 550; }
+.guide dd { margin: 0; }
+.table { border-collapse: collapse; width: 100%; }
+.table th, .table td { text-align: left; border-top: 1px solid var(--line); }
+.table th { padding: 10px 12px; font-size: 12px; font-weight: 500; color: var(--secondary); }
+.table td { padding: 20px 12px; }
+.table th:first-child, .table td:first-child { padding-left: 0; }
+.table th:last-child, .table td:last-child { padding-right: 0; }
+.rank { width: 5ch; font-size: 13px; color: var(--secondary); }
+.rank, .metric { font-variant-numeric: tabular-nums; }
+.identity { width: 48%; }
+.person { display: inline-flex; align-items: center; gap: 12px; }
+.nameLine { display: flex; align-items: center; flex-wrap: wrap; gap: 3px 8px; }
+.person strong { display: block; font-size: 17px; font-weight: 600; }
+.person small { display: block; }
+.viewpoint { margin: 8px 0 0 56px; }
+.viewpoint a { font-weight: 550; }
+.viewpoint p { display: flex; flex-wrap: wrap; gap: 3px 10px; margin-top: 2px; }
+.viewpoint p > span + span { border-left: 1px solid #ccd5cf; padding-left: 10px; }
+.person:hover strong, .viewpoint a:hover, .guide summary:hover { text-decoration: underline; text-underline-offset: 3px; }
+.guide summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.score { font-size: 20px; font-weight: 550; color: var(--accent-dark); }
+.membership { font-size: 13px; }
+.footnote { border-top: 1px solid var(--line); padding-block: 14px; }
+
+@media (max-width: 920px) {
+  .table, .table tbody { display: block; }
+  .table thead { position: absolute; clip-path: inset(50%); width: 1px; height: 1px; overflow: hidden; }
+  .table tbody tr {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    align-items: start;
+    gap: 12px 6px;
+    border-top: 1px solid var(--line);
+    padding-block: 16px;
+    position: relative;
+  }
+  .table td { border: 0; padding: 0; }
+  .table .identity { grid-column: 1 / -1; width: auto; padding-right: 24px; }
+  .rank { position: absolute; top: 20px; right: 0; width: auto; }
+  .table [data-label]::before {
+    content: attr(data-label);
+    display: block;
+    font-size: 11px;
+    color: var(--secondary);
+    margin-bottom: 2px;
+  }
+  .metric, .membership { font-size: 13px; }
+  .score { font-size: 16px; }
+}
+@media (max-width: 600px) {
+  .header { padding-block: 15px; }
+  .viewpoint { margin-left: 0; }
+  .guide dl { grid-template-columns: 1fr; gap: 2px; }
+  .guide dd + dt { margin-top: 6px; }
+}

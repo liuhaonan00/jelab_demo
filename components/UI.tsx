@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowUpRight, Expand, SearchX, X } from "lucide-react";
+import { ArrowUpRight, Expand, Orbit, SearchX, X } from "lucide-react";
 
 type ThumbnailProps = {
   id: string;
@@ -68,6 +68,15 @@ export function Badge({
 }) {
   return <span className={`badge badge-${tone}`}>{children}</span>;
 }
+export function InnerCircleBadge() {
+  return (
+    <span className="badge inner-circle-badge" title="Core voice in this field">
+      <Orbit size={14} aria-hidden="true" />
+      Inner Circle
+    </span>
+  );
+}
+
 export function PageHeader({
   title,
   description,

@@ -27,6 +27,7 @@ import {
   Badge,
   Dialog,
   EmptyState,
+  InnerCircleBadge,
   PanelHeader,
   ProductMark,
   ProgressBar,
@@ -82,9 +83,9 @@ export default function Profile({ id }: { id: string }) {
             <div className="detail-badges">
               <Badge tone="neutral">{creator.field}</Badge>
               <Badge tone={creator.joined ? "green" : "neutral"}>
-                {creator.joined ? "Joined JE Labs" : "External creator"}
+                {creator.joined ? "Platform creator" : "External creator"}
               </Badge>
-              {creator.inner && <Badge tone="purple">Inner Circle</Badge>}
+              {creator.inner && <InnerCircleBadge />}
             </div>
             <h1>{creator.name}</h1>
             <p className="muted">
@@ -138,8 +139,8 @@ export default function Profile({ id }: { id: string }) {
           />
           <StatTile
             label="Inner Circle"
-            value={creator.inner ? "Member" : "Not a member"}
-            detail="Core voice marker, not paid membership"
+            value={creator.inner ? "Core voice" : "—"}
+            detail={`Core voices in ${creator.field}`}
           />
         </div>
         <p className="muted metric-explanation">

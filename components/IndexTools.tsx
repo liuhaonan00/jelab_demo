@@ -10,12 +10,14 @@ const icons = { Productivity: Layers3, AI: Sparkles, Finance: Landmark };
 export function FieldPicker({
   value,
   onChange,
+  label = "Product field",
 }: {
+  label?: string;
   value: Field;
   onChange: (field: Field) => void;
 }) {
   return (
-    <div className="field-picker" aria-label="Product field">
+    <div className="field-picker" role="group" aria-label={label}>
       {fields.map((field) => {
         const Icon = icons[field];
         return (

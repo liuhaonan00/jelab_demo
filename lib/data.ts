@@ -267,6 +267,7 @@ export const creators = [
 export const findCreator = (id: string) => creators.find((c) => c.id === id)!;
 export type Note = {
   id: string;
+  topic: string;
   product: string;
   author: string;
   text: string;
@@ -279,6 +280,7 @@ export type Note = {
 export const notes: Note[] = [
   {
     id: "transfer-preview",
+    topic: "Transfer previews",
     product: "nova-wallet",
     author: "luna-chen",
     source: "Platform opinion",
@@ -291,6 +293,7 @@ export const notes: Note[] = [
   },
   {
     id: "route-fees",
+    topic: "Comparing network fees",
     product: "nova-wallet",
     author: "rina-shah",
     source: "External X",
@@ -303,6 +306,7 @@ export const notes: Note[] = [
   },
   {
     id: "tutorial-takeaways",
+    topic: "Network choices in tutorials",
     product: "nova-wallet",
     author: "luna-chen",
     source: "Platform opinion",
@@ -315,6 +319,7 @@ export const notes: Note[] = [
   },
   {
     id: "weekly-rollover",
+    topic: "Weekly planning",
     product: "orbit",
     author: "luna-chen",
     source: "Platform opinion",
@@ -327,6 +332,7 @@ export const notes: Note[] = [
   },
   {
     id: "handoff-context",
+    topic: "Keeping handoff notes",
     product: "flowdesk",
     author: "evan-reed",
     source: "Platform opinion",
@@ -339,6 +345,7 @@ export const notes: Note[] = [
   },
   {
     id: "shared-tasks",
+    topic: "Shared task deadlines",
     product: "tasknest",
     author: "maya-stone",
     source: "External X",
@@ -351,6 +358,7 @@ export const notes: Note[] = [
   },
   {
     id: "revision-view",
+    topic: "Comparing prompt revisions",
     product: "promptforge",
     author: "iris-park",
     source: "Platform opinion",
@@ -363,6 +371,7 @@ export const notes: Note[] = [
   },
   {
     id: "paused-run",
+    topic: "Tracing paused runs",
     product: "agentdock",
     author: "theo-lin",
     source: "External X",
@@ -375,6 +384,7 @@ export const notes: Note[] = [
   },
   {
     id: "source-excerpt",
+    topic: "Citing source excerpts",
     product: "synthnote",
     author: "zoe-kim",
     source: "Platform opinion",
@@ -387,6 +397,7 @@ export const notes: Note[] = [
   },
   {
     id: "invoice-currencies",
+    topic: "Invoices by currency",
     product: "atlaspay",
     author: "alex-morgan",
     source: "External X",
@@ -399,6 +410,7 @@ export const notes: Note[] = [
   },
   {
     id: "payout-schedule",
+    topic: "Comparing payout schedules",
     product: "yieldscope",
     author: "owen-cole",
     source: "Platform opinion",
