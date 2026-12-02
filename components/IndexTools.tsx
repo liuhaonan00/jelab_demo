@@ -1,4 +1,12 @@
+import {
+  Search as SearchIcon,
+  X,
+  Layers3,
+  Sparkles,
+  Landmark,
+} from "lucide-react";
 import { fields, type Field } from "../lib/data";
+const icons = { Productivity: Layers3, AI: Sparkles, Finance: Landmark };
 export function FieldPicker({
   value,
   onChange,
@@ -7,16 +15,21 @@ export function FieldPicker({
   onChange: (field: Field) => void;
 }) {
   return (
-    <div className="field-picker" aria-label="Field">
-      {fields.map((field) => (
-        <button
-          key={field}
-          aria-pressed={value === field}
-          onClick={() => onChange(field)}
-        >
-          {field}
-        </button>
-      ))}
+    <div className="field-picker" aria-label="Product field">
+      {fields.map((field) => {
+        const Icon = icons[field];
+        return (
+          <button
+            key={field}
+            className={value === field ? "selected" : ""}
+            aria-pressed={value === field}
+            onClick={() => onChange(field)}
+          >
+            <Icon size={15} strokeWidth={1.7} />
+            {field}
+          </button>
+        );
+      })}
     </div>
   );
 }
@@ -26,17 +39,24 @@ export function Search({
   what,
 }: {
   value: string;
-  onChange: (q: string) => void;
+  onChange: (query: string) => void;
   what: string;
 }) {
   return (
-    <input
-      className="search"
-      type="search"
-      aria-label={"Search " + what}
-      placeholder={"Search " + what}
-      value={value}
-      onChange={(e) => onChange(e.target.value)}
-    />
+    <div className="search-control">
+      <SearchIcon size={16} strokeWidth={1.7} />
+      <input
+        type="search"
+        aria-label={`Search ${what}`}
+        placeholder={`Search ${what}...`}
+        value={value}
+        onChange={(event) => onChange(event.target.value)}
+      />
+      {value && (
+        <button aria-label="Clear search" onClick={() => onChange("")}>
+          <X size={14} />
+        </button>
+      )}
+    </div>
   );
 }
