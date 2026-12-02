@@ -452,6 +452,28 @@ strong,
 .app-main {
   min-height: calc(100vh - 140px);
 }
+@media (prefers-reduced-motion: no-preference) {
+  .app-main[data-motion="leave"] {
+    opacity: 0.65;
+    transition: opacity 100ms ease-out;
+  }
+  .app-main[data-motion^="enter"] {
+    animation: page-enter 350ms ease-out 100ms backwards;
+  }
+  .app-main[data-motion="enter-anchor"] {
+    --page-enter-offset: 0px;
+  }
+}
+@keyframes page-enter {
+  from {
+    opacity: 0;
+    transform: translateY(var(--page-enter-offset, 4px));
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
 .app-footer {
   display: flex;
   justify-content: space-between;

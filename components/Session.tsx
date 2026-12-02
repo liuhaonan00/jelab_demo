@@ -23,6 +23,7 @@ import {
 import { ambassadorPrograms, contentRewards, OpportunityLinks } from "./OpportunityNavigation";
 import { campaignId } from "../lib/data";
 import { Avatar } from "./UI";
+import { PageContent } from "./PageContent";
 
 export type Role = "visitor" | "luna-chen" | "nova-labs";
 export type Application = {
@@ -287,9 +288,9 @@ export function Shell({ children }: { children: ReactNode }) {
             </div>
           </div>
         </header>
-        <main id="main" className="app-main">
+        <PageContent>
           {allowed && children}
-        </main>
+        </PageContent>
         <footer className="app-footer">
           <span>Marketing Tools Demo · Product discovery, connected.</span>
           <span>All names, scores and rewards are demo examples.</span>

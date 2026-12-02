@@ -116,7 +116,7 @@ export default function ProductPage({ id }: { id: string }) {
     const frame = window.requestAnimationFrame(() => {
       const target = document.getElementById(`note-${pendingNote}`);
       if (target) {
-        target.scrollIntoView({ block: "start", behavior: "auto" });
+        target.scrollIntoView({ block: "start", behavior: "instant" });
         target.focus({ preventScroll: true });
         setPendingNote(null);
       }
