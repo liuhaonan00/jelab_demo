@@ -1,0 +1,124 @@
+.page {
+  --inset: clamp(18px, 2vw, 32px);
+  --secondary: #586962;
+}
+
+.page :global(.page-heading h1) { margin: 0; }
+.toolbar, .columns {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.toolbar, .controls, .byline, .byline a, .more, .trends summary, .meta {
+  display: flex;
+  align-items: center;
+}
+.toolbar {
+  justify-content: space-between;
+  flex-wrap: wrap;
+  padding: 10px var(--inset);
+  gap: 10px 16px;
+  margin-bottom: 20px;
+}
+.toolbar :global(.field-picker) { background: none; gap: 6px; padding: 0; }
+.toolbar :global(.field-picker button) {
+  border-radius: 0;
+  height: 38px;
+  border-bottom: 2px solid transparent;
+  padding: 0 8px;
+  color: var(--secondary);
+  font-size: 13px;
+}
+.toolbar :global(.field-picker button[aria-pressed="true"]) {
+  color: var(--accent-dark);
+  border-color: var(--accent);
+  box-shadow: none;
+}
+.controls { gap: 8px; min-width: 0; }
+.controls :global(.filter-select), .controls :global(.search-control) { height: 38px; font-size: 12px; }
+.controls input { font-size: 12px; }
+.columns {
+  display: grid;
+  grid-template-columns: minmax(0, 1.8fr) minmax(280px, 1fr);
+}
+.columns > * { min-width: 0; padding-inline: var(--inset); }
+.rail { border-left: 1px solid var(--line); }
+.heading {
+  display: flex;
+  align-items: center;
+  min-height: 68px;
+  border-bottom: 1px solid var(--line);
+  font-size: 18px;
+}
+.list { list-style: none; padding: 0; margin: 0; }
+.entry { padding-block: 25px; }
+.entry + .entry, .railSection + .railSection { border-top: 1px solid var(--line); }
+.product {
+  display: grid;
+  grid-template-columns: 2ch auto minmax(0, 1fr) auto;
+  align-items: start;
+  gap: 14px;
+}
+.product h3 { font-size: 19px; }
+.product p, .caption { color: var(--secondary); }
+.product p { margin-top: 4px; font-size: 14px; }
+.rank, .meta, .byline, .caption, .voice span { font-size: 12px; }
+.rank, .meta, .byline, .voice span { color: var(--secondary); }
+.rank, .voice span, .shares strong { font-variant-numeric: tabular-nums; }
+.rank, .arrow { margin-block-start: 4px; }
+.arrow, .more, .trends summary { color: var(--accent); }
+.meta { gap: 5px; margin-top: 9px; }
+.perspective {
+  margin: 18px 0 0 calc(2ch + 82px);
+  padding-left: 14px;
+  border-left: 2px solid var(--accent);
+}
+.perspective blockquote { font-size: 16px; line-height: 1.5; max-width: 55ch; }
+.byline { margin-top: 10px; flex-wrap: wrap; gap: 5px 10px; }
+.byline a { gap: 6px; font-weight: 550; color: var(--ink); }
+.byline > span { border-left: 1px solid #ccd5cf; padding-left: 10px; }
+.product:hover h3, .perspective a:hover, .shares a:hover, .voice:hover strong, .more:hover, .trends summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  color: var(--accent-dark);
+}
+.railSection { padding-block: 20px; }
+.railSection h3 { font-size: 15px; }
+.shares { display: grid; gap: 12px; margin: 17px 0; }
+.shares a {
+  display: grid;
+  grid-template-columns: minmax(9ch, auto) 1fr 4ch;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+}
+.shares strong { text-align: right; font-weight: 550; }
+.track { height: 6px; background: var(--accent-soft); border-radius: 3px; }
+.track > span { display: block; height: 100%; border-radius: inherit; background: var(--accent); }
+.more, .trends summary { width: fit-content; gap: 7px; margin-top: 13px; font-size: 13px; font-weight: 550; }
+.trends summary { cursor: pointer; list-style: none; }
+.trends summary::-webkit-details-marker { display: none; }
+.trends[open] summary svg { transform: rotate(180deg); }
+.railSection h3 + .caption { margin: 4px 0 8px; }
+.voice { display: flex; align-items: center; gap: 10px; padding-block: 7px; }
+.voice strong { font-weight: 550; font-size: 13px; }
+.voice span { margin-left: auto; }
+
+@media (max-width: 960px) {
+  .columns { grid-template-columns: minmax(0, 1fr); }
+  .rail { border-left: 0; border-top: 1px solid var(--line); }
+}
+@media (max-width: 600px) {
+  .page { --inset: 14px; }
+  .toolbar { padding: 6px var(--inset) 12px; gap: 8px; margin-bottom: 14px; }
+  .controls { width: 100%; }
+  .controls :global(.filter-select) { padding-right: 6px; }
+  .heading { min-height: 51px; font-size: 17px; }
+  .entry { padding-block: 19px; }
+  .product { gap: 8px; }
+  .product :global(.product-mark) { width: 40px; height: 40px; }
+  .product h3 { font-size: 17px; }
+  .product p { font-size: 13px; }
+  .perspective { margin-left: 0; }
+  .perspective blockquote { font-size: 15px; }
+}
