@@ -11,6 +11,7 @@ import {
 } from "lucide-react";
 import {
   creators,
+  novemberActivityWeeks,
   findCreator,
   findProduct,
   notes,
@@ -35,6 +36,7 @@ import {
   ViewpointLikes,
 } from "../../components/UI";
 
+import { PlatformIcon } from "../../components/PlatformIcon";
 import { ViewpointSort } from "../../components/IndexTools";
 import layout from "../../styles/Discover.module.css";
 import detail from "../../styles/ProductDetail.module.css";
@@ -69,6 +71,15 @@ export default function Profile({ id }: { id: string }) {
   const activeTab = fragment === "platform-contributions" || fragment.startsWith("work-")
     ? "platform-contributions" : "product-viewpoints";
   const creator = findCreator(id);
+  const { xImpressions, youtubeViews, tiktokViews, weeklyXInnerCircleInteractions } = creator.novemberActivity;
+  const platformMetrics = [
+    { platform: "X", unit: "Impressions", value: xImpressions },
+    { platform: "YouTube", unit: "Views", value: youtubeViews },
+    { platform: "TikTok", unit: "Views", value: tiktokViews },
+  ] as const;
+  const totalInteractions = weeklyXInnerCircleInteractions.reduce((sum, value) => sum + value, 0);
+  const peakInteractions = Math.max(1, ...weeklyXInnerCircleInteractions);
+  const smartShare = creator.followers ? (100 * creator.smart / creator.followers).toFixed(1) + "%" : "—";
   const fieldCreators = creators.filter((other) => other.field === creator.field);
   const rank = fieldCreators.filter((other) => other.score > creator.score).length + 1;
   const qualifiedWorks = getCreatorWorks(id);
@@ -164,11 +175,44 @@ export default function Profile({ id }: { id: string }) {
               <h3 className={styles.scoreLabel}>Field influence</h3>
               <div className={detail.share}><strong>{creator.score}</strong><span>/ 100</span></div>
               <p className={detail.meta}>Ranked #{rank} of {fieldCreators.length} in {creator.field}</p>
-              <dl className={styles.metrics}>
-                <div><dt>Total followers</dt><dd>{count(creator.followers)}</dd></div>
-                <div><dt>Smart Followers</dt><dd>{count(creator.smart)}</dd></div>
-              </dl>
-              <p className={detail.meta}>Smart Followers are audience accounts relevant to {creator.field}.</p>
+              <div className={styles.influenceGroup}>
+                <h3>Audience</h3>
+                <dl className={styles.metrics}>
+                  <div><dt>Total followers</dt><dd>{count(creator.followers)}</dd></div>
+                  <div><dt>Smart Followers</dt><dd>{count(creator.smart)} <small>({smartShare})</small></dd></div>
+                </dl>
+              </div>
+              <div className={styles.influenceGroup}>
+                <h3>Recent activity</h3>
+                <p className={detail.meta}>Nov 1–30, 2026 · Demo activity</p>
+                <dl className={styles.platformMetrics}>
+                  {platformMetrics.map(({ platform, unit, value }) => (
+                    <div key={platform}>
+                      <dt><PlatformIcon platform={platform} /> {unit}</dt>
+                      <dd>{count(value)}</dd>
+                    </div>
+                  ))}
+                </dl>
+                <figure className={styles.activityChart}>
+                  <figcaption>
+                    <PlatformIcon platform="X" /> Inner Circle interactions
+                    <strong>{count(totalInteractions)}</strong>
+                  </figcaption>
+                  <dl>
+                    {novemberActivityWeeks.map((days, index) => (
+                      <div key={days}>
+                        <dt><span className="sr-only">November </span>{days}</dt>
+                        <dd>
+                          <span className={styles.bar} style={{ height: `${100 * weeklyXInnerCircleInteractions[index] / peakInteractions}%` }}>
+                            <span>{count(weeklyXInnerCircleInteractions[index])}</span>
+                          </span>
+                        </dd>
+                      </div>
+                    ))}
+                  </dl>
+                </figure>
+                <p className={detail.meta}>Weekly replies, quotes and reposts by Inner Circle accounts in {creator.field}.</p>
+              </div>
             </section>
           </aside>
         </div>

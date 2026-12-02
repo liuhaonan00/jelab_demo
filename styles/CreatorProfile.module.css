@@ -33,9 +33,36 @@
 .byline > span { border-left: 1px solid var(--line); padding-left: 9px; }
 .note:hover strong, .workTitle:hover, a.productLine:hover { color: var(--accent-dark); text-decoration: underline; text-underline-offset: 3px; }
 .scoreLabel { margin-top: 22px; font-size: 13px; }
-.metrics { margin: 16px 0 8px; border-top: 1px solid var(--line); }
+.influenceGroup { margin-top: 18px; border-top: 1px solid var(--line); padding-top: 15px; }
+.influenceGroup h3 { font-size: 14px; margin-bottom: 3px; }
+.metrics { margin: 10px 0 8px; }
+.metrics small { font-size: 12px; font-weight: 450; color: var(--secondary); }
 .metrics > div { display: flex; justify-content: space-between; gap: 8px; margin-top: 12px; font-size: 13px; }
 .metrics dd { margin: 0; font-weight: 550; font-variant-numeric: tabular-nums; }
+.platformMetrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 16px 0;
+  gap: 8px;
+}
+.platformMetrics dt { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; font-size: 12px; color: var(--secondary); }
+.platformMetrics dd { margin: 4px 0 0; font-size: 15px; font-weight: 550; font-variant-numeric: tabular-nums; }
+.activityChart { margin: 16px 0 10px; border-top: 1px solid var(--line); padding-top: 14px; font-size: 12px; }
+.activityChart figcaption { display: flex; align-items: center; gap: 6px; font-weight: 550; }
+.activityChart figcaption strong { margin-left: auto; font-variant-numeric: tabular-nums; }
+.activityChart dl {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  padding-top: 24px;
+  margin: 0;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.activityChart dl > div { display: flex; flex-direction: column-reverse; }
+.activityChart dt { border-top: 1px solid var(--line); padding-top: 4px; font-size: 11px; color: var(--secondary); }
+.activityChart dd { display: flex; align-items: flex-end; justify-content: center; height: 52px; margin: 0; }
+.bar { position: relative; width: 46%; max-width: 32px; background: var(--accent); border-radius: 3px 3px 0 0; }
+.bar > span { position: absolute; bottom: 100%; left: 50%; transform: translateX(-50%); color: var(--secondary); font-size: 11px; }
 .tabPanel { scroll-margin-top: 150px; }
 .work { scroll-margin-top: 90px; }
 .workHeading { margin: 8px 0 4px; }

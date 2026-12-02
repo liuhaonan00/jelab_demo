@@ -181,6 +181,13 @@ export function dailyCounts(p: Product) {
       delta * (1 - index),
   );
 }
+export const novemberActivityWeeks = ["1–7", "8–14", "15–21", "22–28", "29–30"] as const;
+type NovemberActivity = {
+  xImpressions: number;
+  youtubeViews: number;
+  tiktokViews: number;
+  weeklyXInnerCircleInteractions: [number, number, number, number, number];
+};
 export type Creator = {
   id: string;
   name: string;
@@ -193,6 +200,7 @@ export type Creator = {
   works: number;
   partners: number;
   tasks: string;
+  novemberActivity: NovemberActivity;
 };
 function creator(
   name: string,
@@ -205,6 +213,7 @@ function creator(
   works: number,
   partners: number,
   tasks: string,
+  novemberActivity: NovemberActivity,
 ): Creator {
   return {
     id: name.toLowerCase().replaceAll(" ", "-"),
@@ -218,6 +227,7 @@ function creator(
     works,
     partners,
     tasks,
+    novemberActivity,
   };
 }
 export const creators = [
@@ -232,6 +242,10 @@ export const creators = [
     4,
     2,
     "10 / 12",
+    {
+      xImpressions: 286400, youtubeViews: 92400, tiktokViews: 63500,
+      weeklyXInnerCircleInteractions: [24, 32, 47, 38, 10],
+    },
   ),
   creator(
     "Evan Reed",
@@ -244,6 +258,10 @@ export const creators = [
     3,
     2,
     "4 / 6",
+    {
+      xImpressions: 168200, youtubeViews: 47300, tiktokViews: 72100,
+      weeklyXInnerCircleInteractions: [18, 23, 20, 27, 7],
+    },
   ),
   creator(
     "Maya Stone",
@@ -256,13 +274,53 @@ export const creators = [
     0,
     0,
     "—",
+    {
+      xImpressions: 96500, youtubeViews: 18400, tiktokViews: 51300,
+      weeklyXInnerCircleInteractions: [11, 9, 17, 13, 4],
+    },
   ),
-  creator("Iris Park", "AI", 94, true, true, 146000, 2900, 3, 2, "6 / 8"),
-  creator("Theo Lin", "AI", 88, true, false, 91000, 1600, 0, 0, "—"),
-  creator("Zoe Kim", "AI", 82, false, true, 68000, 880, 6, 3, "12 / 12"),
-  creator("Rina Shah", "Finance", 93, true, true, 135000, 2200, 5, 2, "8 / 10"),
-  creator("Alex Morgan", "Finance", 89, true, false, 96000, 1750, 0, 0, "—"),
-  creator("Owen Cole", "Finance", 80, false, true, 51000, 760, 2, 1, "2 / 4"),
+  creator(
+    "Iris Park", "AI", 94, true, true, 146000, 2900, 3, 2, "6 / 8",
+    {
+      xImpressions: 413800, youtubeViews: 168000, tiktokViews: 94100,
+      weeklyXInnerCircleInteractions: [43, 54, 48, 61, 16],
+    },
+  ),
+  creator(
+    "Theo Lin", "AI", 88, true, false, 91000, 1600, 0, 0, "—",
+    {
+      xImpressions: 224600, youtubeViews: 69500, tiktokViews: 31700,
+      weeklyXInnerCircleInteractions: [19, 24, 35, 26, 9],
+    },
+  ),
+  creator(
+    "Zoe Kim", "AI", 82, false, true, 68000, 880, 6, 3, "12 / 12",
+    {
+      xImpressions: 151900, youtubeViews: 48200, tiktokViews: 106300,
+      weeklyXInnerCircleInteractions: [12, 21, 17, 23, 6],
+    },
+  ),
+  creator(
+    "Rina Shah", "Finance", 93, true, true, 135000, 2200, 5, 2, "8 / 10",
+    {
+      xImpressions: 338100, youtubeViews: 137800, tiktokViews: 63000,
+      weeklyXInnerCircleInteractions: [32, 44, 52, 41, 12],
+    },
+  ),
+  creator(
+    "Alex Morgan", "Finance", 89, true, false, 96000, 1750, 0, 0, "—",
+    {
+      xImpressions: 207400, youtubeViews: 83600, tiktokViews: 36700,
+      weeklyXInnerCircleInteractions: [22, 18, 35, 28, 8],
+    },
+  ),
+  creator(
+    "Owen Cole", "Finance", 80, false, true, 51000, 760, 2, 1, "2 / 4",
+    {
+      xImpressions: 89400, youtubeViews: 28300, tiktokViews: 47600,
+      weeklyXInnerCircleInteractions: [8, 14, 10, 9, 3],
+    },
+  ),
 ];
 export const findCreator = (id: string) => creators.find((c) => c.id === id)!;
 export type Note = {

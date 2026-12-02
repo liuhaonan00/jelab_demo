@@ -59,7 +59,7 @@ export default function Creators() {
             <summary>About these metrics <ChevronDown size={15} /></summary>
             <dl>
               <dt>Field influence</dt><dd>A demo score out of 100 for creators in the same field.</dd>
-              <dt>Smart Followers</dt><dd>External followers with accounts relevant to the field.</dd>
+              <dt>Smart Followers</dt><dd>Followers who belong to the Inner Circle in this creator’s field.</dd>
               <dt>Inner Circle</dt><dd>Marks a core voice in this field. Both platform and external creators can carry this label.</dd>
               <dt>Creator type</dt><dd>Platform creators have joined the JE Labs creator platform. External creators appear here through their public product discussions.</dd>
             </dl>
