@@ -5,7 +5,7 @@ import {
   Sparkles,
   Landmark,
 } from "lucide-react";
-import { fields, type Field } from "../lib/data";
+import { fields, type Field, type ViewpointOrder } from "../lib/data";
 const icons = { Productivity: Layers3, AI: Sparkles, Finance: Landmark };
 export function FieldPicker({
   value,
@@ -35,6 +35,22 @@ export function FieldPicker({
     </div>
   );
 }
+export function ViewpointSort({ value, onChange }: {
+  value: ViewpointOrder;
+  onChange: (order: ViewpointOrder) => void;
+}) {
+  return (
+    <label className="filter-label">
+      Sort by
+      <select className="filter-select" value={value}
+        onChange={(event) => onChange(event.target.value as ViewpointOrder)}>
+        <option value="latest">Latest first</option>
+        <option value="likes">Most liked</option>
+      </select>
+    </label>
+  );
+}
+
 export function Search({
   value,
   onChange,

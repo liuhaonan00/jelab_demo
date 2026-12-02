@@ -267,6 +267,7 @@ export const creators = [
 export const findCreator = (id: string) => creators.find((c) => c.id === id)!;
 export type Note = {
   id: string;
+  likeCount: number;
   topic: string;
   product: string;
   author: string;
@@ -277,9 +278,19 @@ export type Note = {
   reference: string;
   sourceDescription: string;
 };
+export type ViewpointOrder = "latest" | "likes";
+
+export function sortViewpoints(items: readonly Note[], order: ViewpointOrder = "latest") {
+  return [...items].sort((a, b) => {
+    if (order === "likes" && a.likeCount !== b.likeCount) return b.likeCount - a.likeCount;
+    return Date.parse(b.timestamp) - Date.parse(a.timestamp);
+  });
+}
+
 export const notes: Note[] = [
   {
     id: "transfer-preview",
+    likeCount: 24,
     topic: "Transfer previews",
     product: "nova-wallet",
     author: "luna-chen",
@@ -293,6 +304,7 @@ export const notes: Note[] = [
   },
   {
     id: "route-fees",
+    likeCount: 18,
     topic: "Comparing network fees",
     product: "nova-wallet",
     author: "rina-shah",
@@ -306,6 +318,7 @@ export const notes: Note[] = [
   },
   {
     id: "tutorial-takeaways",
+    likeCount: 37,
     topic: "Network choices in tutorials",
     product: "nova-wallet",
     author: "luna-chen",
@@ -319,6 +332,7 @@ export const notes: Note[] = [
   },
   {
     id: "weekly-rollover",
+    likeCount: 42,
     topic: "Weekly planning",
     product: "orbit",
     author: "luna-chen",
@@ -332,6 +346,7 @@ export const notes: Note[] = [
   },
   {
     id: "handoff-context",
+    likeCount: 16,
     topic: "Keeping handoff notes",
     product: "flowdesk",
     author: "evan-reed",
@@ -345,6 +360,7 @@ export const notes: Note[] = [
   },
   {
     id: "shared-tasks",
+    likeCount: 9,
     topic: "Shared task deadlines",
     product: "tasknest",
     author: "maya-stone",
@@ -358,6 +374,7 @@ export const notes: Note[] = [
   },
   {
     id: "revision-view",
+    likeCount: 31,
     topic: "Comparing prompt revisions",
     product: "promptforge",
     author: "iris-park",
@@ -371,6 +388,7 @@ export const notes: Note[] = [
   },
   {
     id: "paused-run",
+    likeCount: 12,
     topic: "Tracing paused runs",
     product: "agentdock",
     author: "theo-lin",
@@ -384,6 +402,7 @@ export const notes: Note[] = [
   },
   {
     id: "source-excerpt",
+    likeCount: 21,
     topic: "Citing source excerpts",
     product: "synthnote",
     author: "zoe-kim",
@@ -397,6 +416,7 @@ export const notes: Note[] = [
   },
   {
     id: "invoice-currencies",
+    likeCount: 8,
     topic: "Invoices by currency",
     product: "atlaspay",
     author: "alex-morgan",
@@ -410,6 +430,7 @@ export const notes: Note[] = [
   },
   {
     id: "payout-schedule",
+    likeCount: 14,
     topic: "Comparing payout schedules",
     product: "yieldscope",
     author: "owen-cole",

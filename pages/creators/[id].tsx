@@ -20,6 +20,8 @@ import {
   plans,
   money,
   snapshot,
+  sortViewpoints,
+  type ViewpointOrder,
   type PlatformWork,
 } from "../../lib/data";
 import {
@@ -30,8 +32,10 @@ import {
   ProductMark,
   ProgressBar,
   TabBar,
+  ViewpointLikes,
 } from "../../components/UI";
 
+import { ViewpointSort } from "../../components/IndexTools";
 import layout from "../../styles/Discover.module.css";
 import detail from "../../styles/ProductDetail.module.css";
 import directory from "../../styles/Creators.module.css";
@@ -69,7 +73,8 @@ export default function Profile({ id }: { id: string }) {
   const rank = fieldCreators.filter((other) => other.score > creator.score).length + 1;
   const qualifiedWorks = getCreatorWorks(id);
   const partnerProducts = getCreatorProducts(id);
-  const creatorNotes = notes.filter((note) => note.author === id);
+  const [order, setOrder] = useState<ViewpointOrder>("latest");
+  const creatorNotes = sortViewpoints(notes.filter((note) => note.author === id), order);
   const cooperations = historicalCooperations.filter(
     (record) => record.userId === id,
   );
@@ -127,7 +132,10 @@ export default function Profile({ id }: { id: string }) {
         hidden={activeTab !== "product-viewpoints"} className={styles.tabPanel}>
         <div className={layout.columns}>
           <section className={styles.section} aria-labelledby="viewpoints-title">
-            <h2 id="viewpoints-title">Viewpoints <span>{creatorNotes.length}</span></h2>
+            <div className={styles.viewpointsHeader}>
+              <h2 id="viewpoints-title">Viewpoints <span>{creatorNotes.length}</span></h2>
+              <ViewpointSort value={order} onChange={setOrder} />
+            </div>
             {creatorNotes.map((note) => (
               <Link className={styles.note} key={note.id}
                 href={`/products/${note.product}#note-${note.id}`} scroll={false}>
@@ -141,6 +149,7 @@ export default function Profile({ id }: { id: string }) {
                   <time dateTime={note.timestamp}>{dateLabel(note.timestamp)}</time>
                   <span><span className="sr-only">Source: </span>{note.source === "External X" ? "External X · Mock" : note.source}</span>
                   <span><span className="sr-only">Relationship: </span>{note.relationship}</span>
+                  <ViewpointLikes count={note.likeCount} />
                 </div>
                 {note.timestamp.startsWith(snapshot.campaignResultDate) &&
                   <small className={detail.meta}>Future demo snapshot</small>}

@@ -154,6 +154,16 @@
   justify-content: flex-start;
   gap: 12px 22px;
 }
+.viewpoint-likes {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  margin-inline-start: auto;
+  color: var(--secondary);
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
 .note-disclosures > div {
   display: flex;
   align-items: center;

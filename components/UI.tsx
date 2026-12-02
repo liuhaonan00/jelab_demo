@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowUpRight, Expand, Orbit, SearchX, X, type LucideIcon } from "lucide-react";
+import { ArrowUpRight, Expand, Heart, Orbit, SearchX, X, type LucideIcon } from "lucide-react";
 
 type ThumbnailProps = {
   id: string;
@@ -68,6 +68,16 @@ export function Badge({
 }) {
   return <span className={`badge badge-${tone}`}>{children}</span>;
 }
+export function ViewpointLikes({ count }: { count: number }) {
+  return (
+    <small className="viewpoint-likes" title="Simulated likes on this viewpoint in JE Labs">
+      <Heart size={14} strokeWidth={1.7} aria-hidden="true" />
+      {count.toLocaleString("en-US")} {count === 1 ? "like" : "likes"}
+      <span className="sr-only"> in the JE Labs demo</span>
+    </small>
+  );
+}
+
 export function InnerCircleBadge() {
   return (
     <span className="badge inner-circle-badge" title="Core voice in this field">

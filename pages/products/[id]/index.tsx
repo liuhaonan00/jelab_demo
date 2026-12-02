@@ -21,10 +21,13 @@ import {
   share,
   total,
   peers,
-
+  snapshot,
+  sortViewpoints,
+  type ViewpointOrder,
   type Note,
 } from "../../../lib/data";
 import { useSession } from "../../../components/Session";
+import { ViewpointSort } from "../../../components/IndexTools";
 import { AmbassadorList, ContentChallenge } from "../../../components/OpportunityListings";
 import { SnapshotLabel } from "../../../components/Programs";
 import layout from "../../../styles/Discover.module.css";
@@ -38,6 +41,7 @@ import {
   PanelHeader,
   ProductMark,
   TabBar,
+  ViewpointLikes,
 } from "../../../components/UI";
 
 export const getStaticPaths = () => ({
@@ -70,6 +74,7 @@ export default function ProductPage({ id }: { id: string }) {
   const [active, setActive] = useState("overview");
   const [source, setSource] = useState("all");
   const [author, setAuthor] = useState("all");
+  const [order, setOrder] = useState<ViewpointOrder>("latest");
   const [reference, setReference] = useState<Note | null>(null);
   const [pendingNote, setPendingNote] = useState<string | null>(null);
   const [highlightedNote, setHighlightedNote] = useState<string | null>(null);
@@ -209,7 +214,7 @@ export default function ProductPage({ id }: { id: string }) {
                   All discussion <ArrowRight size={15} />
                 </button>
               } />
-              {productNotes.slice(0, 2).map((note) => (
+              {sortViewpoints(productNotes).slice(0, 2).map((note) => (
                 <div className={styles.viewpoint} key={note.id}>
                   <blockquote><Link href={`/products/${id}#note-${note.id}`} scroll={false}
                     onClick={() => openNote(note.id)}>“{note.text}”</Link></blockquote>
@@ -219,7 +224,10 @@ export default function ProductPage({ id }: { id: string }) {
                     </Link>
                     <span>{note.source === "External X" ? "External X · Mock" : note.source}</span>
                     <span>{note.relationship}</span>
+                    <ViewpointLikes count={note.likeCount} />
                   </div>
+                  {note.timestamp.startsWith(snapshot.campaignResultDate) &&
+                    <small className={styles.meta}>{snapshot.campaignResultLabel}</small>}
                 </div>
               ))}
               {!productNotes.length && <p className={styles.meta}>No viewpoints yet.</p>}
@@ -289,12 +297,13 @@ export default function ProductPage({ id }: { id: string }) {
                 ))}
               </select>
             </label>
+            <ViewpointSort value={order} onChange={setOrder} />
             <span className="muted filter-result-count">
               {visibleNotes.length} of {productNotes.length} viewpoints
             </span>
           </div>
           <div className="card-list">
-            {visibleNotes.map((note) => (
+            {sortViewpoints(visibleNotes, order).map((note) => (
               <article
                 className={`note-card${highlightedNote === note.id ? " is-target" : ""}`}
                 key={note.id}
@@ -329,6 +338,7 @@ export default function ProductPage({ id }: { id: string }) {
                     <span className="muted">Relationship</span>
                     <Badge tone="neutral">{note.relationship}</Badge>
                   </div>
+                  <ViewpointLikes count={note.likeCount} />
                 </div>
                 <p className="note-description muted">
                   {note.sourceDescription}

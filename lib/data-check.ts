@@ -273,6 +273,7 @@ export function checkData() {
   );
   assert(unique(notes.map((note) => note.id)), "unique note IDs");
   notes.forEach((note) => {
+    assert(Number.isSafeInteger(note.likeCount) && note.likeCount >= 0, `${note.id} valid like count`);
     assert(
       !!findProduct(note.product) && !!findCreator(note.author),
       `${note.id} valid note links`,
