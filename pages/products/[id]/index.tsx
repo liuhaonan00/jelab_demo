@@ -22,6 +22,7 @@ import {
   share,
   total,
   peers,
+  inBenchmark,
   snapshot,
   sortViewpoints,
   type ViewpointOrder,
@@ -258,26 +259,38 @@ export default function ProductPage({ id }: { id: string }) {
           </div>
           <aside className={layout.rail}>
             <section className={styles.section}>
-              <h2>Weekly Mindshare</h2>
+              <h2>{inBenchmark(product) ? "Weekly Mindshare" : "Weekly discussions"}</h2>
               <p className={styles.meta}>{period} · Demo data</p>
-              <div className={styles.weekTrend}>
-                <div className={styles.share}>
-                  <strong>{percentage(share(product))}</strong>
-                  <span>{product.change > 0 ? "+" : ""}{product.change} pp vs last week</span>
-                </div>
-                <figure>
-                  <Sparkline product={product} />
-                  <figcaption>Daily share · 7 days</figcaption>
-                </figure>
-              </div>
-              <p className={styles.meta}>{product.count.toLocaleString("en-US")} of {total(product).toLocaleString("en-US")} valid X discussions across the three {product.field} products.</p>
+              {inBenchmark(product) ? (
+                <>
+                  <div className={styles.weekTrend}>
+                    <div className={styles.share}>
+                      <strong>{percentage(share(product))}</strong>
+                      <span>{product.change > 0 ? "+" : ""}{product.change} pp vs last week</span>
+                    </div>
+                    <figure>
+                      <Sparkline product={product} />
+                      <figcaption>Daily share · 7 days</figcaption>
+                    </figure>
+                  </div>
+                  <p className={styles.meta}>{product.count.toLocaleString("en-US")} of {total(product).toLocaleString("en-US")} valid X discussions across the three {product.field} benchmark products.</p>
+                </>
+              ) : (
+                <>
+                  <div className={styles.share}>
+                    <strong>{product.count.toLocaleString("en-US")}</strong>
+                    <span>valid X discussions</span>
+                  </div>
+                  <p className={styles.meta}>{product.name} is outside this week’s Mindshare benchmark.</p>
+                </>
+              )}
             </section>
             <section className={styles.section}>
               <div className={styles.authors}>
                 <h3>Unique authors</h3><strong>{product.weeklyUniqueAuthors.toLocaleString("en-US")}</strong>
                 <p className={styles.meta}>Distinct X accounts discussing {product.name} this week.</p>
               </div>
-              <h3 className={styles.peerHeading}>Share in {product.field}</h3>
+              <h3 className={styles.peerHeading}>{product.field} benchmark</h3>
               <ol className={styles.peerList} aria-label={`Weekly Mindshare ranking in ${product.field}`}>
                 {fieldRanking.map((peer, index) => (
                   <li key={peer.id} aria-current={peer.id === id ? "true" : undefined}>
@@ -437,9 +450,11 @@ export default function ProductPage({ id }: { id: string }) {
         >
           <PanelHeader
             title={`${product.field} Mindshare`}
-            description={`${product.name} accounted for ${percentage(share(product))} of valid X discussions this week (${product.count.toLocaleString("en-US")} of ${total(product).toLocaleString("en-US")}).`}
+            description={inBenchmark(product)
+              ? `${product.name} accounted for ${percentage(share(product))} of benchmark discussions this week (${product.count.toLocaleString("en-US")} of ${total(product).toLocaleString("en-US")}).`
+              : `${product.name} recorded ${product.count} valid X discussions. The field benchmark below tracks three other products.`}
           />
-          <MindshareChart product={product} />
+          <MindshareChart product={inBenchmark(product) ? product : fieldRanking[0]} />
         </section>
       )}
 

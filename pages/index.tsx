@@ -2,18 +2,23 @@ import Head from "next/head";
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, ArrowUpRight, CalendarDays, ChevronDown, Star } from "lucide-react";
-import { creators, findCreator, notes, period, products, share, total, type Field } from "../lib/data";
+import { creators, findCreator, inBenchmark, notes, period, products, share, total, type Field, type Product } from "../lib/data";
 import { FieldPicker, Search } from "../components/IndexTools";
 import { Avatar, EmptyState, PageHeader, ProductMark } from "../components/UI";
 import { MindshareChart } from "../components/Charts";
 import styles from "../styles/Discover.module.css";
+
+// Benchmarked products share a denominator. Other products follow in trending order.
+function benchmarkCount(product: Product) {
+  return inBenchmark(product) ? product.count : -1;
+}
 
 export default function Discover() {
   const [field, setField] = useState<Field>("Productivity");
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("Trending");
   const group = products.filter((product) => product.field === field);
-  const byShare = [...group].sort((a, b) => share(b) - share(a));
+  const byShare = group.filter(inBenchmark).sort((a, b) => b.count - a.count);
   const visible = group
     .filter((product) =>
       `${product.name} ${product.summary}`
@@ -26,7 +31,7 @@ export default function Discover() {
         : sort === "Community picks"
           ? b.votes - a.votes
           : sort === "Mindshare"
-            ? share(b) - share(a)
+            ? benchmarkCount(b) - benchmarkCount(a) || a.rank - b.rank
             : a.rank - b.rank,
     );
   const voices = creators
@@ -63,14 +68,14 @@ export default function Discover() {
                 <li className={styles.entry} key={product.id}>
                   <Link href={`/products/${product.id}`} className={styles.product}>
                     <span className={styles.rank}>
-                      {String(sort === "Trending" ? product.rank : index + 1).padStart(2, "0")}
+                      {sort === "Mindshare" && !inBenchmark(product) ? "—" : String(sort === "Trending" ? product.rank : index + 1).padStart(2, "0")}
                     </span>
                     <ProductMark id={product.id} size={54} />
                     <div>
                       <h3>{product.name}</h3>
                       <p>{product.summary}</p>
                       <span className={styles.meta}>
-                        {sort === "Latest release" ? `Released ${product.date}` : (
+                        {sort === "Mindshare" ? (inBenchmark(product) ? `${share(product)}% of benchmark discussions` : "Outside this week’s benchmark") : sort === "Latest release" ? `Released ${product.date}` : (
                           <><Star size={13} /> {product.votes} community picks</>
                         )}
                       </span>
@@ -117,7 +122,7 @@ export default function Discover() {
               ))}
             </div>
             <p className={styles.caption}>
-              {total(byShare[0]).toLocaleString("en-US")} valid X discussions across {group.length} {field} products. {period} · Demo data.
+              {total(byShare[0]).toLocaleString("en-US")} valid X discussions across {byShare.length} benchmark products in {field}. {period} · Demo data.
             </p>
             <details className={styles.trends}>
               <summary>7-day trends <ChevronDown size={15} /></summary>

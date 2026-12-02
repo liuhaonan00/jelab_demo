@@ -1,6 +1,6 @@
 import Link from "next/link";
 import { useEffect, useRef, useState, type PointerEvent } from "react";
-import { dailyCounts, peers, period, share, type Product } from "../lib/data";
+import { dailyCounts, peers, period, share, type BenchmarkProduct } from "../lib/data";
 
 import styles from "../styles/Mindshare.module.css";
 
@@ -17,7 +17,7 @@ const compactPlot = {
 const percentage = (value: number) => `${Number(value.toFixed(1))}%`;
 const changeLabel = (value: number) => `${value > 0 ? "+" : ""}${value} pp`;
 
-function seriesFor(product: Product) {
+function seriesFor(product: BenchmarkProduct) {
   const group = peers(product);
   const counts = group.map((item) => dailyCounts(item));
   return group.map((item, index) => ({
@@ -36,7 +36,7 @@ export function MindshareChart({
   product,
   compact = false,
 }: {
-  product: Product;
+  product: BenchmarkProduct;
   compact?: boolean;
 }) {
   const [selectedDay, setSelectedDay] = useState(6);
@@ -283,7 +283,7 @@ export function MindshareChart({
 }
 
 /** A single-product preview uses the same fixed 0–100% scale, never a rescaled minimum. */
-export function Sparkline({ product }: { product: Product }) {
+export function Sparkline({ product }: { product: BenchmarkProduct }) {
   const item = seriesFor(product).find(
     (series) => series.product.id === product.id,
   )!;

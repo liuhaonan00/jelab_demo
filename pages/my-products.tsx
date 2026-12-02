@@ -5,7 +5,7 @@ import { MindshareChart } from "../components/Charts";
 import { useSession } from "../components/Session";
 import { Avatar, PageHeader, ProductMark } from "../components/UI";
 import {
-  campaignId, findCreator, getBrandProducts, money, notes, peers, period,
+  campaignId, findCreator, getBrandProducts, inBenchmark, money, notes, peers, period,
   plans, previousShare, share, snapshot, total, type Product,
 } from "../lib/data";
 import layout from "../styles/Discover.module.css";
@@ -72,7 +72,7 @@ function BrandProduct({ product }: { product: Product }) {
         </section>
 
         <aside className={styles.rail}>
-          <section>
+          {inBenchmark(product) && <section>
             <header className={styles.sectionHeading}><h3>{product.field} mindshare</h3></header>
             <span className={styles.meta}>{period}</span>
             <div className={styles.figure}>
@@ -87,7 +87,7 @@ function BrandProduct({ product }: { product: Product }) {
               <MindshareChart product={product} compact />
               <Link className={styles.more} href={`${productPath}#mindshare`}>Full comparison <ArrowRight size={14} /></Link>
             </details>
-          </section>
+          </section>}
           <section className={styles.programs}>
             <h3>Product opportunities</h3>
             <p className={styles.meta}>Future demo snapshot · {dateFormat.format(new Date(snapshot.campaignResultDate))}</p>

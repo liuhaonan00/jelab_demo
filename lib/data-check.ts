@@ -2,6 +2,7 @@ import {
   allWorks,
   brands,
   campaignId,
+  contentCampaigns,
   creatorProductIds,
   creators,
   dailyCounts,
@@ -14,6 +15,7 @@ import {
   historicalCooperations,
   historicalWorks,
   illustrated,
+  inBenchmark,
   money,
   notes,
   peers,
@@ -30,7 +32,7 @@ import {
 /** Pure fixture checks. No persistence, network, live analysis or payment. */
 export function checkData() {
   let checks = 0;
-  function assert(condition: boolean, message: string): void {
+  function assert(condition: boolean, message: string): asserts condition {
     checks++;
     if (!condition) throw new Error(`Mock data check failed: ${message}`);
   }
@@ -49,6 +51,9 @@ export function checkData() {
     ["yieldscope", 400, -10],
   ];
   const creatorMetrics: [string, number, number, number, boolean][] = [
+    ["ada-brooks", 91, 3, 2, true],
+    ["nico-vale", 85, 2, 1, true],
+    ["mei-tan", 83, 0, 0, false],
     ["luna-chen", 92, 4, 2, true],
     ["evan-reed", 87, 3, 2, true],
     ["maya-stone", 81, 0, 0, false],
@@ -60,14 +65,14 @@ export function checkData() {
     ["owen-cole", 80, 2, 1, true],
   ];
   assert(
-    products.length === 9 && creators.length === 9,
-    "nine products and nine creators",
+    products.filter(inBenchmark).length === productMetrics.length,
+    "all benchmark products covered by fixed metric checks",
   );
   assert(
     unique(products.map((p) => p.id)) && unique(creators.map((c) => c.id)),
     "unique entity IDs",
   );
-  assert(fields.join(",") === "Productivity,AI,Finance", "original fields");
+  assert(fields.join(",") === "Productivity,AI,Finance", "catalog fields");
   assert(
     snapshot.isMock && snapshot.mindsharePeriod === period,
     "explicit mock snapshot",
@@ -80,7 +85,7 @@ export function checkData() {
   productMetrics.forEach(([id, count, change]) => {
     const p = findProduct(id);
     assert(
-      !!p && p.count === count && p.change === change,
+      !!p && inBenchmark(p) && p.count === count && p.change === change,
       `${id} original metrics`,
     );
     const days = dailyCounts(p);
@@ -102,12 +107,20 @@ export function checkData() {
     );
   });
   fields.forEach((field) => {
-    const group = products.filter((p) => p.field === field);
+    const catalog = products.filter((p) => p.field === field);
+    const group = catalog.filter(inBenchmark);
     assert(
-      group.length === 3 &&
-        creators.filter((c) => c.field === field).length === 3,
-      `${field} three products and creators`,
+      catalog.length === 10 && group.length === 3 &&
+        creators.filter((c) => c.field === field).length === 10,
+      `${field} ten products and ten creator profiles, three benchmark products`,
     );
+    assert(catalog.map((p) => p.rank).sort((a,b) => a-b).every((rank, i) => rank === i + 1),
+      `${field} complete trending ranks`);
+    for (const product of catalog) {
+      assert(product.weeklyUniqueAuthors > 0 && product.weeklyUniqueAuthors <= product.count,
+        `${product.id} plausible distinct authors`);
+      assert(notes.some((note) => note.product === product.id), `${product.id} linked viewpoint`);
+    }
     assert(
       close(sum(group.map(share)), 100) &&
         close(sum(group.map(previousShare)), 100),
@@ -131,6 +144,7 @@ export function checkData() {
     }
   });
   const nova = findProduct("nova-wallet");
+  assert(inBenchmark(nova), "Nova belongs to the Finance benchmark");
   assert(
     nova.count === 900 &&
       total(nova) === 2000 &&
@@ -203,6 +217,13 @@ export function checkData() {
     "stable campaign association and channel",
   );
   const approved = works.filter((w) => w.status === "Approved");
+  assert(unique([...contentCampaigns, ...plans].map((item) => item.id)), "unique opportunity routes");
+  for (const campaign of contentCampaigns) {
+    assert(!!findProduct(campaign.product) && campaign.poolUsd > 0, `${campaign.id} valid brief and pool`);
+    assert(campaign.starts <= campaign.ends && campaign.starts <= snapshot.campaignResultDate &&
+      (campaign.status === "open") === (campaign.ends >= snapshot.campaignResultDate),
+      `${campaign.id} status matches snapshot date`);
+  }
   assert(
     approved.length === 3 && sum(approved.map((w) => w.views)) === 10000,
     "three eligible submissions and 10000 views",
@@ -240,6 +261,10 @@ export function checkData() {
         c.joined === joined,
       `${id} original profile metrics`,
     );
+  });
+  creators.forEach((c) => {
+    const { id, joined } = c;
+    assert(notes.some((note) => note.author === id), `${id} linked viewpoint`);
     assert(
       getCreatorWorks(id).length === c.works &&
         getCreatorProducts(id).length === c.partners,

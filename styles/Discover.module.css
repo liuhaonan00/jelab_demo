@@ -20,7 +20,7 @@
   gap: 10px 16px;
   margin-bottom: 20px;
 }
-.toolbar :global(.field-picker) { background: none; gap: 6px; padding: 0; }
+.toolbar :global(.field-picker) { flex-wrap: wrap; background: none; gap: 6px; padding: 0; }
 .toolbar :global(.field-picker button) {
   border-radius: 0;
   height: 38px;
