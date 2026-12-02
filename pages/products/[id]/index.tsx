@@ -22,7 +22,6 @@ import {
   total,
   peers,
   inBenchmark,
-  snapshot,
   sortViewpoints,
   type ViewpointOrder,
   type Note,
@@ -42,6 +41,7 @@ import {
   PanelHeader,
   ProductMark,
   TabBar,
+  ViewpointDate,
   ViewpointLikes,
 } from "../../../components/UI";
 
@@ -176,7 +176,7 @@ export default function ProductPage({ id }: { id: string }) {
   return (
     <article ref={pageRef} className={`page-content ${layout.page} ${styles.page}`}>
       <Head><title>{product.name} · Product Discovery</title></Head>
-      <Link href="/" className="back-link">
+      <Link href={{ pathname: "/", query: { field: product.field } }} className="back-link">
         <ArrowLeft size={15} /> Product Discovery
       </Link>
       <header className={styles.header}>
@@ -237,7 +237,7 @@ export default function ProductPage({ id }: { id: string }) {
                 <div className={styles.viewpoint} key={note.id}>
                   <div className={styles.noteHeading}>
                     <h3>{note.topic}</h3>
-                    <time dateTime={note.timestamp}>{dateLabel(note.timestamp)}</time>
+                    <ViewpointDate timestamp={note.timestamp} />
                   </div>
                   <blockquote><Link href={`/products/${id}#note-${note.id}`} scroll={false}
                     onClick={() => openNote(note.id)}>“{note.text}”</Link></blockquote>
@@ -249,8 +249,6 @@ export default function ProductPage({ id }: { id: string }) {
                     <span>{note.relationship}</span>
                     <ViewpointLikes count={note.likeCount} />
                   </div>
-                  {note.timestamp.startsWith(snapshot.campaignResultDate) &&
-                    <small className={styles.meta}>Future snapshot</small>}
                 </div>
               ))}
               {!productNotes.length && <p className={styles.meta}>No viewpoints yet.</p>}
@@ -368,9 +366,7 @@ export default function ProductPage({ id }: { id: string }) {
                     <Avatar id={note.author} size={36} />
                     <strong>{findCreator(note.author).name}</strong>
                   </Link>
-                  <time className="muted" dateTime={note.timestamp}>
-                    {dateLabel(note.timestamp)}
-                  </time>
+                  <ViewpointDate timestamp={note.timestamp} />
                 </div>
                 <blockquote>“{note.text}”</blockquote>
                 <div className="note-disclosures">
@@ -495,9 +491,7 @@ export default function ProductPage({ id }: { id: string }) {
             <div className="note-meta section-gap">
               <Avatar id={reference.author} size={36} />
               <strong>{findCreator(reference.author).name}</strong>
-              <time className="muted" dateTime={reference.timestamp}>
-                {dateLabel(reference.timestamp)}
-              </time>
+              <ViewpointDate timestamp={reference.timestamp} />
             </div>
             <blockquote>“{reference.text}”</blockquote>
             <dl className="detail-facts">

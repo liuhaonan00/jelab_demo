@@ -18,7 +18,7 @@ export default function App({ Component, pageProps, router }: AppProps) {
         <link rel="icon" href="/favicon.svg" type="image/svg+xml" sizes="any" />
       </Head>
       <Shell>
-        <Component key={router.asPath.split("#")[0]} {...pageProps} />
+        <Component key={router.asPath.split(/[?#]/)[0]} {...pageProps} />
       </Shell>
     </div>
   );

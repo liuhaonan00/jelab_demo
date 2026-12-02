@@ -191,6 +191,17 @@ function WorkBadge({ work }: { work: PlatformWork }) {
   );
 }
 
+const workMedia: Record<PlatformWork["format"], string> = {
+  "YouTube tutorial": "no playable YouTube video is linked",
+  "YouTube community post": "no published YouTube post is linked",
+  article: "no published article is linked",
+};
+
+export function WorkReferenceNote({ work }: { work: PlatformWork }) {
+  const source = work.campaignId ? "campaign results snapshot" : "historical contribution record";
+  return <p className="page-footnote">Preset {work.format} · {workMedia[work.format]}. Metrics come from the {source}.</p>;
+}
+
 export function WorkRecords({
   items,
   showProduct = false,
@@ -299,6 +310,7 @@ export function WorkRecords({
               <WorkBadge work={selected} />
             </div>
             <p>{selected.description}</p>
+            <WorkReferenceNote work={selected} />
             <dl className="detail-list">
               <dt>Work ID</dt>
               <dd>{selected.id}</dd>

@@ -50,6 +50,8 @@ const identities: { id: Role; name: string; description: string }[] = [
   { id: "nova-labs", name: "Nova Labs", description: "Brand workspace" },
 ];
 const personalRoutes: Record<string, Role> = {
+  "/hub": "luna-chen",
+  "/my-products": "nova-labs",
   "/products/[id]/write": "luna-chen",
   "/opportunities/[id]/apply": "luna-chen",
 };
@@ -184,32 +186,27 @@ export function Shell({ children }: { children: ReactNode }) {
           <OpportunityLinks active={inOpportunities ? section.href : undefined}
             detail={current !== section.href} onNavigate={() => setMobileOpen(false)} />
         </nav>
-        <nav className="side-navigation" aria-label="Personal workspace">
-          <div className="sidebar-section-label">Your Workspace</div>
-          <Link
-            href="/my-products"
-            className={current === "/my-products" ? "is-active" : ""}
-            aria-current={current === "/my-products" ? "page" : undefined}
-            onClick={() => setMobileOpen(false)}
-          >
-            <Package size={19} strokeWidth={1.7} />
-            <span>My products</span>
-          </Link>
-          <Link
-            href="/hub"
-            className={current === "/hub" ? "is-active" : ""}
-            aria-current={current === "/hub" ? "page" : undefined}
-            onClick={() => setMobileOpen(false)}
-          >
-            <CircleUserRound size={19} strokeWidth={1.7} />
-            <span>My Hub</span>
-            {role === "luna-chen" && applications.length > 0 && (
-              <span className="nav-count">
-                {applications.filter((a) => a.user === role).length}
-              </span>
+        {role !== "visitor" && (
+          <nav className="side-navigation" aria-label="Personal workspace">
+            <div className="sidebar-section-label">Your Workspace</div>
+            {role === "nova-labs" ? (
+              <Link href="/my-products" className={current === "/my-products" ? "is-active" : ""}
+                aria-current={current === "/my-products" ? "page" : undefined}
+                onClick={() => setMobileOpen(false)}>
+                <Package size={19} strokeWidth={1.7} />
+                <span>My products</span>
+              </Link>
+            ) : (
+              <Link href="/hub" className={current === "/hub" ? "is-active" : ""}
+                aria-current={current === "/hub" ? "page" : undefined}
+                onClick={() => setMobileOpen(false)}>
+                <CircleUserRound size={19} strokeWidth={1.7} />
+                <span>My Hub</span>
+                {applications.length > 0 && <span className="nav-count">{applications.length}</span>}
+              </Link>
             )}
-          </Link>
-        </nav>
+          </nav>
+        )}
         <div className="sidebar-bottom">
           <div className="demo-workspace">
             <FlaskConical size={18} strokeWidth={1.7} />

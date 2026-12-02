@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { ArrowRight, CalendarDays, LockKeyhole } from "lucide-react";
+import { ArrowRight, CalendarDays } from "lucide-react";
 import styles from "../styles/MyProducts.module.css";
 import hub from "../styles/Hub.module.css";
 import layout from "../styles/Discover.module.css";
@@ -26,21 +26,7 @@ import {
 } from "../lib/data";
 
 export default function Hub() {
-  const { role, applications, switchRole } = useSession();
-  if (role !== "luna-chen") {
-    return (
-      <div className={`page-content ${layout.page}`}>
-        <PageHeader title="My Hub" />
-        <section className={`panel ${styles.accessNotice}`}>
-          <h2><LockKeyhole size={18} aria-hidden="true" />Creator workspace</h2>
-          <p>Switch to Luna Chen to view her applications, contributions and partnerships.</p>
-          <button type="button" className="btn btn-primary" onClick={() => switchRole("luna-chen")}>
-            Switch to Luna Chen <ArrowRight size={15} aria-hidden="true" />
-          </button>
-        </section>
-      </div>
-    );
-  }
+  const { role, applications } = useSession();
   const ownApplications = applications.filter(
     (application) => application.user === role,
   );

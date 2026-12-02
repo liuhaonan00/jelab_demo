@@ -1072,3 +1072,5 @@ form > button[type="submit"] {
     margin-left: 0;
   }
 }
+
+.viewpoint-date { display: inline-flex; align-items: center; flex-wrap: wrap; gap: 6px; }

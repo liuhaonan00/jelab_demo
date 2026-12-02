@@ -2,8 +2,8 @@ import Head from "next/head";
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowUpRight, CalendarDays, ChevronDown } from "lucide-react";
-import { creators, findProduct, notes, type Field } from "../../lib/data";
-import { FieldPicker, Search } from "../../components/IndexTools";
+import { creators, findProduct, notes } from "../../lib/data";
+import { FieldPicker, Search, useDirectoryField } from "../../components/IndexTools";
 import { Avatar, EmptyState, InnerCircleBadge, PageHeader } from "../../components/UI";
 import layout from "../../styles/Discover.module.css";
 import styles from "../../styles/Creators.module.css";
@@ -11,7 +11,7 @@ import styles from "../../styles/Creators.module.css";
 const count = (value: number) => value.toLocaleString("en-US");
 
 export default function Creators() {
-  const [field, setField] = useState<Field>("Productivity");
+  const { field, setField } = useDirectoryField();
   const [query, setQuery] = useState("");
   const [status, setStatus] = useState("all");
   const ranked = creators

@@ -31,9 +31,11 @@ import {
   ProductMark,
   ProgressBar,
   TabBar,
+  ViewpointDate,
   ViewpointLikes,
 } from "../../components/UI";
 
+import { WorkReferenceNote } from "../../components/Programs";
 import { PlatformIcon } from "../../components/PlatformIcon";
 import { ViewpointSort } from "../../components/IndexTools";
 import layout from "../../styles/Discover.module.css";
@@ -60,14 +62,6 @@ function formatSummary(works: PlatformWork[]) {
   for (const work of works) totals.set(work.format, (totals.get(work.format) ?? 0) + 1);
   return Array.from(totals, ([format, total]) => `${total} ${format}${total === 1 ? "" : "s"}`).join(" · ");
 }
-
-const dateLabel = (timestamp: string) =>
-  new Date(timestamp).toLocaleDateString("en-US", {
-    month: "short",
-    day: "numeric",
-    year: "numeric",
-    timeZone: "UTC",
-  });
 
 export default function Profile({ id }: { id: string }) {
   const router = useRouter();
@@ -134,7 +128,7 @@ export default function Profile({ id }: { id: string }) {
   return (
     <article className={`page-content ${layout.page} ${detail.page}`}>
       <Head><title>{creator.name} · Creators</title></Head>
-      <Link className="back-link" href="/creators"><ArrowLeft size={15} /> All creators</Link>
+      <Link className="back-link" href={{ pathname: "/creators", query: { field: creator.field } }}><ArrowLeft size={15} /> All creators</Link>
       <header className={detail.header}>
         <Avatar id={id} size={60} previewName={creator.name} />
         <div>
@@ -166,13 +160,11 @@ export default function Profile({ id }: { id: string }) {
                 </div>
                 <blockquote>“{note.text}”</blockquote>
                 <div className={styles.byline}>
-                  <time dateTime={note.timestamp}>{dateLabel(note.timestamp)}</time>
+                  <ViewpointDate timestamp={note.timestamp} />
                   <span><span className="sr-only">Source: </span>{note.source}</span>
                   <span><span className="sr-only">Relationship: </span>{note.relationship}</span>
                   <ViewpointLikes count={note.likeCount} />
                 </div>
-                {note.timestamp.startsWith(snapshot.campaignResultDate) &&
-                  <small className={detail.meta}>Future snapshot</small>}
               </Link>
             ))}
             {!creatorNotes.length && <p className={styles.empty}>No product viewpoints on record.</p>}
@@ -229,6 +221,7 @@ export default function Profile({ id }: { id: string }) {
 
       <section id="platform-contributions" role="tabpanel" aria-labelledby="platform-contributions-tab"
         hidden={activeTab !== "platform-contributions"} className={styles.tabPanel}>
+        <p className={detail.meta}>External influence is shown as of Dec 1, 2026. Platform results use the Dec 31, 2026 future snapshot.</p>
         {creator.joined ? (
           <div className={layout.columns}>
             <section className={styles.section}>
@@ -331,6 +324,7 @@ export default function Profile({ id }: { id: string }) {
           <div className="reference-dialog">
             <h3>{reference.title}</h3>
             <p>{reference.description}</p>
+            <WorkReferenceNote work={reference} />
             <dl className="detail-facts">
               <div>
                 <dt>Creator</dt>

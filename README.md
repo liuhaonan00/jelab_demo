@@ -26,7 +26,7 @@ The production build generates `out/` for static hosting. Vercel can use the Nex
 ## What is new
 
 - Light canvas, deep-green brand accent, fixed sidebar, responsive mobile navigation and a shared component system.
-- Product discovery with three fields, search, four sort modes, linked creators and a compact market pulse.
+- Discovery lists ten products and ten creators in each of the three fields. Directory links carry the field, and Mindshare uses three benchmark products per field.
 - Product detail tabs for overview, source/author-filtered discussion, Mindshare and collaboration opportunities. Specific viewpoints have stable deep links that open the correct tab.
 - Creator profiles separate external field influence from platform works, partner products and delivery records. No combined contribution score.
 - Comparable Mindshare charts: three products on one 0–100% axis, fixed dates, keyboard/touch date selection and previous-week comparison.
@@ -44,7 +44,7 @@ The production build generates `out/` for static hosting. Vercel can use the Nex
 
 ## Demo boundaries
 
-The only writable business state is Luna’s in-memory Nova ambassador application, deduplicated by user and plan. It is never sent, reviewed or accepted and earns no reward. My Hub is Luna-only. My products is visible to every identity. Visitors and Luna see a brand-access notice there and can switch to Nova Labs to view its workspace. Other restricted pages redirect to Discover.
+The only writable business state is Luna’s in-memory Nova ambassador application, deduplicated by user and plan. It is never sent, reviewed or accepted and earns no reward. Luna sees My Hub, Nova Labs sees My products, and visitors see neither workspace entry. Unauthorized workspace URLs and identity changes that lose access return to Discover. Switching identity on a public page preserves the current page.
 
 Viewpoint editing accepts temporary text but submission stays disabled and leaving discards it. UGC uploads, reviews, settlement and payment are not implemented. `MOCK-*` references describe fictional examples, not real social posts, videos or endorsements.
 

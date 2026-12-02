@@ -5,8 +5,19 @@ import {
   Sparkles,
   Landmark,
 } from "lucide-react";
+import { useRouter } from "next/router";
 import { fields, type Field, type ViewpointOrder } from "../lib/data";
 export const fieldIcons = { Productivity: Layers3, AI: Sparkles, Finance: Landmark };
+export function useDirectoryField() {
+  const router = useRouter();
+  const field = fields.find((item) => item === router.query.field) ?? "Productivity";
+  function setField(next: Field) {
+    void router.replace({ pathname: router.pathname, query: { ...router.query, field: next } },
+      undefined, { shallow: true, scroll: false });
+  }
+  return { field, setField };
+}
+
 export function FieldPicker({
   value,
   onChange,

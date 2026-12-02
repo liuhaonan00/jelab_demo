@@ -2,8 +2,8 @@ import Head from "next/head";
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, ArrowUpRight, CalendarDays, ChevronDown, Star } from "lucide-react";
-import { creators, findCreator, inBenchmark, notes, period, products, share, total, type Field, type Product } from "../lib/data";
-import { FieldPicker, Search } from "../components/IndexTools";
+import { creators, findCreator, inBenchmark, notes, period, products, share, total, type Product } from "../lib/data";
+import { FieldPicker, Search, useDirectoryField } from "../components/IndexTools";
 import { Avatar, EmptyState, PageHeader, ProductMark } from "../components/UI";
 import { MindshareChart } from "../components/Charts";
 import styles from "../styles/Discover.module.css";
@@ -14,7 +14,7 @@ function benchmarkCount(product: Product) {
 }
 
 export default function Discover() {
-  const [field, setField] = useState<Field>("Productivity");
+  const { field, setField } = useDirectoryField();
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState("Trending");
   const group = products.filter((product) => product.field === field);
@@ -138,7 +138,7 @@ export default function Discover() {
                 <strong>{creator.name}</strong><span>{creator.score}/100</span>
               </Link>
             ))}
-            <Link href="/creators" className={styles.more}>All creators <ArrowRight size={14} /></Link>
+            <Link href={{ pathname: "/creators", query: { field } }} className={styles.more}>All creators <ArrowRight size={14} /></Link>
           </section>
         </aside>
       </div>

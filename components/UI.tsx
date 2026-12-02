@@ -1,3 +1,4 @@
+import { snapshot } from "../lib/data";
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowUpRight, Expand, Heart, Orbit, SearchX, X, type LucideIcon } from "lucide-react";
 
@@ -68,6 +69,19 @@ export function Badge({
 }) {
   return <span className={`badge badge-${tone}`}>{children}</span>;
 }
+const viewpointDate = new Intl.DateTimeFormat("en-US", {
+  month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
+});
+
+export function ViewpointDate({ timestamp }: { timestamp: string }) {
+  return (
+    <span className="viewpoint-date">
+      <time dateTime={timestamp}>{viewpointDate.format(new Date(timestamp))}</time>
+      {timestamp.startsWith(snapshot.campaignResultDate) && <Badge tone="amber">Future snapshot</Badge>}
+    </span>
+  );
+}
+
 export function ViewpointLikes({ count }: { count: number }) {
   return (
     <small className="viewpoint-likes">

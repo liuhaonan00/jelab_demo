@@ -1,9 +1,9 @@
 import Head from "next/head";
 import Link from "next/link";
-import { ArrowRight, ArrowUpRight, ChevronDown, Gift, Handshake, LockKeyhole } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronDown, Gift, Handshake } from "lucide-react";
 import { MindshareChart } from "../components/Charts";
 import { useSession } from "../components/Session";
-import { Avatar, PageHeader, ProductMark } from "../components/UI";
+import { Avatar, PageHeader, ProductMark, ViewpointDate } from "../components/UI";
 import {
   campaignId, findCreator, getBrandProducts, inBenchmark, money, notes, peers, period,
   plans, previousShare, share, snapshot, total, type Product,
@@ -44,16 +44,13 @@ function BrandProduct({ product }: { product: Product }) {
           </header>
           {viewpoints.map((note) => {
             const author = findCreator(note.author);
-            const isResult = note.timestamp.startsWith(snapshot.campaignResultDate);
             return (
               <article className={styles.note} key={note.id}>
                 <div className={styles.byline}>
                   <Link href={`/creators/${author.id}`} className={styles.person}>
                     <Avatar id={author.id} size={30} />{author.name}
                   </Link>
-                  <time dateTime={note.timestamp} className={styles.meta}>
-                    {isResult && "Future snapshot · "}{dateFormat.format(new Date(note.timestamp))}
-                  </time>
+                  <ViewpointDate timestamp={note.timestamp} />
                 </div>
                 <Link className={styles.quote} href={`${productPath}#note-${note.id}`}>
                   “{note.text}” <ArrowUpRight size={14} aria-hidden="true" />
@@ -112,22 +109,12 @@ function BrandProduct({ product }: { product: Product }) {
 }
 
 export default function MyProducts() {
-  const { role, switchRole } = useSession();
+  const { role } = useSession();
   return (
     <div className={`page-content ${layout.page}`}>
       <Head><title>My products · Marketing Tools</title></Head>
       <PageHeader title="My products" />
-      {role === "nova-labs" ? (
-        getBrandProducts(role).map((product) => <BrandProduct key={product.id} product={product} />)
-      ) : (
-        <section className={`panel ${styles.accessNotice}`}>
-          <h2><LockKeyhole size={18} aria-hidden="true" />Brand accounts only</h2>
-          <p>Switch to Nova Labs to see who’s discussing its products and explore its collaborations.</p>
-          <button type="button" className="btn btn-primary" onClick={() => switchRole("nova-labs")}>
-            Switch to Nova Labs <ArrowRight size={15} aria-hidden="true" />
-          </button>
-        </section>
-      )}
+      {getBrandProducts(role).map((product) => <BrandProduct key={product.id} product={product} />)}
     </div>
   );
 }
