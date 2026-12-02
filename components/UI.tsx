@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowUpRight, Expand, Orbit, SearchX, X } from "lucide-react";
+import { ArrowUpRight, Expand, Orbit, SearchX, X, type LucideIcon } from "lucide-react";
 
 type ThumbnailProps = {
   id: string;
@@ -203,21 +203,39 @@ export function TabBar({
   onChange,
   label = "Sections",
 }: {
-  tabs: { value: string; label: string; count?: number }[];
+  tabs: { value: string; label: string; count?: number; icon?: LucideIcon }[];
   value: string;
   onChange: (value: string) => void;
   label?: string;
 }) {
   return (
     <div className="tab-bar" role="tablist" aria-label={label}>
-      {tabs.map((tab) => (
+      {tabs.map((tab, index) => (
         <button
           key={tab.value}
+          type="button"
           role="tab"
+          id={`${tab.value}-tab`}
+          aria-controls={tab.value}
+          tabIndex={value === tab.value ? 0 : -1}
+          onKeyDown={(event) => {
+            let next: number;
+            switch (event.key) {
+              case "ArrowRight": next = (index + 1) % tabs.length; break;
+              case "ArrowLeft": next = (index + tabs.length - 1) % tabs.length; break;
+              case "Home": next = 0; break;
+              case "End": next = tabs.length - 1; break;
+              default: return;
+            }
+            event.preventDefault();
+            document.getElementById(`${tabs[next].value}-tab`)?.focus();
+            onChange(tabs[next].value);
+          }}
           aria-selected={value === tab.value}
           className={value === tab.value ? "active" : ""}
           onClick={() => onChange(tab.value)}
         >
+          {tab.icon && <tab.icon size={15} strokeWidth={1.7} aria-hidden="true" />}
           {tab.label}
           {tab.count !== undefined && (
             <span className="tab-count">{tab.count}</span>

@@ -1,6 +1,6 @@
 .section { padding-block: 22px; scroll-margin-top: 90px; }
 .section + .section { border-top: 1px solid var(--line); }
-.section h2, .section > h3, .contributions > h2 { font-size: 18px; }
+.section h2 { font-size: 18px; }
 .section h2 > span, .section h3 > span {
   margin-left: 6px;
   color: var(--secondary);
@@ -29,10 +29,9 @@
 .metrics { margin: 16px 0 8px; border-top: 1px solid var(--line); }
 .metrics > div { display: flex; justify-content: space-between; gap: 8px; margin-top: 12px; font-size: 13px; }
 .metrics dd { margin: 0; font-weight: 550; font-variant-numeric: tabular-nums; }
-.contributions { margin-top: 26px; scroll-margin-top: 90px; }
-.contributions > h2 { margin-bottom: 12px; }
+.tabPanel { scroll-margin-top: 150px; }
 .work { scroll-margin-top: 90px; }
-.work h4 { margin: 8px 0 4px; }
+.workHeading { margin: 8px 0 4px; }
 .workTitle { color: var(--ink); font-weight: 550; font-size: 16px; text-align: left; }
 .workTitle svg { display: inline; color: var(--accent); vertical-align: middle; }
 .result { margin-top: 10px; font-size: 13px; }

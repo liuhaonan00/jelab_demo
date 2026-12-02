@@ -1,11 +1,13 @@
 import Head from "next/head";
 import Link from "next/link";
+import { useRouter } from "next/router";
 import { useEffect, useState } from "react";
 import {
   ArrowLeft,
   ArrowUpRight,
-  ArrowDown,
+  BriefcaseBusiness,
   Info,
+  MessageSquare,
 } from "lucide-react";
 import {
   creators,
@@ -27,6 +29,7 @@ import {
   InnerCircleBadge,
   ProductMark,
   ProgressBar,
+  TabBar,
 } from "../../components/UI";
 
 import layout from "../../styles/Discover.module.css";
@@ -42,6 +45,11 @@ export const getStaticProps = ({ params }: { params: { id: string } }) => ({
   props: { id: params.id },
 });
 
+const profileTabs = [
+  { value: "product-viewpoints", label: "Product viewpoints", icon: MessageSquare },
+  { value: "platform-contributions", label: "Platform contributions", icon: BriefcaseBusiness },
+];
+
 const count = (value: number) => value.toLocaleString("en-US");
 const dateLabel = (timestamp: string) =>
   new Date(timestamp).toLocaleDateString("en-US", {
@@ -52,6 +60,10 @@ const dateLabel = (timestamp: string) =>
   });
 
 export default function Profile({ id }: { id: string }) {
+  const router = useRouter();
+  const [fragment, setFragment] = useState("");
+  const activeTab = fragment === "platform-contributions" || fragment.startsWith("work-")
+    ? "platform-contributions" : "product-viewpoints";
   const creator = findCreator(id);
   const fieldCreators = creators.filter((other) => other.field === creator.field);
   const rank = fieldCreators.filter((other) => other.score > creator.score).length + 1;
@@ -66,10 +78,36 @@ export default function Profile({ id }: { id: string }) {
     .split("/")
     .map((value) => Number(value.trim()));
 
-  useEffect(() => setReference(null), [id]);
+  useEffect(() => {
+    function syncFragment() {
+      setFragment(window.location.hash.slice(1));
+      setReference(null);
+    }
+    syncFragment();
+    router.events.on("hashChangeComplete", syncFragment);
+    window.addEventListener("hashchange", syncFragment);
+    return () => {
+      router.events.off("hashChangeComplete", syncFragment);
+      window.removeEventListener("hashchange", syncFragment);
+    };
+  }, [id, router.events]);
+
+  useEffect(() => {
+    if (fragment.startsWith("work-")) {
+      document.getElementById(fragment)?.scrollIntoView({ block: "start", behavior: "instant" });
+    }
+  }, [fragment]);
+
+  function changeTab(value: string) {
+    if (value === activeTab) return;
+    void router.push(`${router.asPath.split("#")[0]}#${value}`, undefined, {
+      shallow: true,
+      scroll: false,
+    });
+  }
 
   return (
-    <article className={`page-content ${layout.page}`}>
+    <article className={`page-content ${layout.page} ${detail.page}`}>
       <Head><title>{creator.name} · Creators</title></Head>
       <Link className="back-link" href="/creators"><ArrowLeft size={15} /> All creators</Link>
       <header className={detail.header}>
@@ -81,64 +119,66 @@ export default function Profile({ id }: { id: string }) {
             {creator.inner && <InnerCircleBadge />}
           </div>
         </div>
-        {creator.joined && <a className="text-link" href="#platform-contributions">
-          Platform contributions <ArrowDown size={15} />
-        </a>}
       </header>
 
-      <div className={layout.columns}>
-        <section id="product-viewpoints" className={styles.section} aria-labelledby="viewpoints-title">
-          <h2 id="viewpoints-title">Product viewpoints <span>{creatorNotes.length}</span></h2>
-          {creatorNotes.map((note) => (
-            <Link className={styles.note} key={note.id}
-              href={`/products/${note.product}#note-${note.id}`} scroll={false}>
-              <div className={styles.productLine}>
-                <ProductMark id={note.product} size={30} />
-                <strong>{findProduct(note.product).name}</strong>
-                <ArrowUpRight size={15} />
-              </div>
-              <blockquote>“{note.text}”</blockquote>
-              <div className={styles.byline}>
-                <time dateTime={note.timestamp}>{dateLabel(note.timestamp)}</time>
-                <span><span className="sr-only">Source: </span>{note.source === "External X" ? "External X · Mock" : note.source}</span>
-                <span><span className="sr-only">Relationship: </span>{note.relationship}</span>
-              </div>
-              {note.timestamp.startsWith(snapshot.campaignResultDate) &&
-                <small className={detail.meta}>Future demo snapshot</small>}
-            </Link>
-          ))}
-          {!creatorNotes.length && <p className={styles.empty}>No product viewpoints on record.</p>}
-        </section>
-        <aside className={layout.rail}>
-          <section className={styles.section} aria-labelledby="influence-title">
-            <h2 id="influence-title">External influence</h2>
-            <p className={detail.meta}>Demo snapshot · Dec 1, 2026</p>
-            <h3 className={styles.scoreLabel}>Field influence</h3>
-            <div className={detail.share}><strong>{creator.score}</strong><span>/ 100</span></div>
-            <p className={detail.meta}>Ranked #{rank} of {fieldCreators.length} in {creator.field}</p>
-            <dl className={styles.metrics}>
-              <div><dt>Total followers</dt><dd>{count(creator.followers)}</dd></div>
-              <div><dt>Smart Followers</dt><dd>{count(creator.smart)}</dd></div>
-            </dl>
-            <p className={detail.meta}>Smart Followers are audience accounts relevant to {creator.field}.</p>
+      <TabBar tabs={profileTabs} value={activeTab} onChange={changeTab} label="Creator sections" />
+
+      <div id="product-viewpoints" role="tabpanel" aria-labelledby="product-viewpoints-tab"
+        hidden={activeTab !== "product-viewpoints"} className={styles.tabPanel}>
+        <div className={layout.columns}>
+          <section className={styles.section} aria-labelledby="viewpoints-title">
+            <h2 id="viewpoints-title">Viewpoints <span>{creatorNotes.length}</span></h2>
+            {creatorNotes.map((note) => (
+              <Link className={styles.note} key={note.id}
+                href={`/products/${note.product}#note-${note.id}`} scroll={false}>
+                <div className={styles.productLine}>
+                  <ProductMark id={note.product} size={30} />
+                  <strong>{findProduct(note.product).name}</strong>
+                  <ArrowUpRight size={15} />
+                </div>
+                <blockquote>“{note.text}”</blockquote>
+                <div className={styles.byline}>
+                  <time dateTime={note.timestamp}>{dateLabel(note.timestamp)}</time>
+                  <span><span className="sr-only">Source: </span>{note.source === "External X" ? "External X · Mock" : note.source}</span>
+                  <span><span className="sr-only">Relationship: </span>{note.relationship}</span>
+                </div>
+                {note.timestamp.startsWith(snapshot.campaignResultDate) &&
+                  <small className={detail.meta}>Future demo snapshot</small>}
+              </Link>
+            ))}
+            {!creatorNotes.length && <p className={styles.empty}>No product viewpoints on record.</p>}
           </section>
-        </aside>
+          <aside className={layout.rail}>
+            <section className={styles.section} aria-labelledby="influence-title">
+              <h2 id="influence-title">External influence</h2>
+              <p className={detail.meta}>Demo snapshot · Dec 1, 2026</p>
+              <h3 className={styles.scoreLabel}>Field influence</h3>
+              <div className={detail.share}><strong>{creator.score}</strong><span>/ 100</span></div>
+              <p className={detail.meta}>Ranked #{rank} of {fieldCreators.length} in {creator.field}</p>
+              <dl className={styles.metrics}>
+                <div><dt>Total followers</dt><dd>{count(creator.followers)}</dd></div>
+                <div><dt>Smart Followers</dt><dd>{count(creator.smart)}</dd></div>
+              </dl>
+              <p className={detail.meta}>Smart Followers are audience accounts relevant to {creator.field}.</p>
+            </section>
+          </aside>
+        </div>
       </div>
 
-      <section id="platform-contributions" className={styles.contributions} aria-labelledby="contribution-title">
-        <h2 id="contribution-title">Platform contributions</h2>
+      <section id="platform-contributions" role="tabpanel" aria-labelledby="platform-contributions-tab"
+        hidden={activeTab !== "platform-contributions"} className={styles.tabPanel}>
         {creator.joined ? (
           <div className={layout.columns}>
             <section className={styles.section}>
-              <h3>Qualified works <span>{qualifiedWorks.length}</span></h3>
+              <h2>Qualified works <span>{qualifiedWorks.length}</span></h2>
               {qualifiedWorks.map((work) => (
                 <article className={styles.work} key={work.id} id={`work-${work.id}`}>
                   <Link className={styles.productLine} href={`/products/${work.productId}`}>
                     <ProductMark id={work.productId} size={26} />
                     {findProduct(work.productId).name}
                   </Link>
-                  <h4><button type="button" className={styles.workTitle} onClick={() => setReference(work)}
-                    aria-haspopup="dialog">{work.title} <ArrowUpRight size={15} /></button></h4>
+                  <h3 className={styles.workHeading}><button type="button" className={styles.workTitle} onClick={() => setReference(work)}
+                    aria-haspopup="dialog">{work.title} <ArrowUpRight size={15} /></button></h3>
                   <p className={detail.meta}>
                     {work.channel} · {count(work.views)} {work.channel.includes("YouTube") ? "views" : "reads"}
                   </p>
@@ -155,7 +195,7 @@ export default function Profile({ id }: { id: string }) {
             </section>
             <aside className={layout.rail}>
               <section className={styles.section}>
-                <h3>Partner products <span>{partnerProducts.length}</span></h3>
+                <h2>Partner products <span>{partnerProducts.length}</span></h2>
                 {partnerProducts.map((product) => (
                   <Link key={product.id} className={layout.voice} href={`/products/${product.id}`}>
                     <ProductMark id={product.id} size={28} /><strong>{product.name}</strong>
@@ -165,7 +205,7 @@ export default function Profile({ id }: { id: string }) {
                 {!partnerProducts.length && <p className={styles.empty}>No product collaborations on record.</p>}
               </section>
               <section className={styles.section}>
-                <h3>Recorded tasks</h3>
+                <h2>Recorded tasks</h2>
                 {cooperations.length ? cooperations.map((record) => {
                   const plan = plans.find((item) => item.id === record.planId);
                   return (
@@ -188,7 +228,7 @@ export default function Profile({ id }: { id: string }) {
               </section>
             </aside>
           </div>
-        ) : <p className={`${detail.panel} ${detail.meta}`}>No platform collaboration on record for this external creator.</p>}
+        ) : <p className={`${detail.panel} ${detail.meta}`}>No platform collaborations on record.</p>}
       </section>
 
       <Dialog
