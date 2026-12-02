@@ -50,7 +50,6 @@ const identities: { id: Role; name: string; description: string }[] = [
 ];
 const personalRoutes: Record<string, Role> = {
   "/hub": "luna-chen",
-  "/my-products": "nova-labs",
   "/products/[id]/write": "luna-chen",
   "/opportunities/[id]/apply": "luna-chen",
 };
@@ -166,8 +165,8 @@ export function Shell({ children }: { children: ReactNode }) {
         >
           <X size={20} />
         </button>
-        <div className="sidebar-section-label">EXPLORE</div>
         <nav className="side-navigation" aria-label="Main navigation">
+          <div className="sidebar-section-label">Explore</div>
           {navigation.map((item) => (
             <Link
               key={item.href}
@@ -177,48 +176,41 @@ export function Shell({ children }: { children: ReactNode }) {
             >
               <item.icon size={19} strokeWidth={1.7} />
               <span>{item.label}</span>
-              {item.active && <span className="nav-active-dot" />}
             </Link>
           ))}
-          <div className="opportunity-nav-group" role="group" aria-labelledby="opportunity-nav-label">
-            <div id="opportunity-nav-label" className="sidebar-section-label">Opportunities</div>
-            <OpportunityLinks active={inOpportunities ? section.href : undefined}
-              detail={current !== section.href} onNavigate={() => setMobileOpen(false)} />
-          </div>
         </nav>
-        {role !== "visitor" && (
-          <>
-            <div className="sidebar-section-label workspace-label">
-              YOUR WORKSPACE
-            </div>
-            <nav className="side-navigation" aria-label="Personal workspace">
-              {role === "luna-chen" ? (
-                <Link
-                  href="/hub"
-                  className={current === "/hub" ? "is-active" : ""}
-                  aria-current={current === "/hub" ? "page" : undefined}
-                >
-                  <CircleUserRound size={19} strokeWidth={1.7} />
-                  <span>My Hub</span>
-                  {applications.length > 0 && (
-                    <span className="nav-count">
-                      {applications.filter((a) => a.user === role).length}
-                    </span>
-                  )}
-                </Link>
-              ) : (
-                <Link
-                  href="/my-products"
-                  className={current === "/my-products" ? "is-active" : ""}
-                  aria-current={current === "/my-products" ? "page" : undefined}
-                >
-                  <Package size={19} strokeWidth={1.7} />
-                  <span>My products</span>
-                </Link>
+        <nav className="side-navigation" aria-labelledby="opportunity-nav-label">
+          <div id="opportunity-nav-label" className="sidebar-section-label">Opportunities</div>
+          <OpportunityLinks active={inOpportunities ? section.href : undefined}
+            detail={current !== section.href} onNavigate={() => setMobileOpen(false)} />
+        </nav>
+        <nav className="side-navigation" aria-label="Personal workspace">
+          <div className="sidebar-section-label">Your Workspace</div>
+          <Link
+            href="/my-products"
+            className={current === "/my-products" ? "is-active" : ""}
+            aria-current={current === "/my-products" ? "page" : undefined}
+            onClick={() => setMobileOpen(false)}
+          >
+            <Package size={19} strokeWidth={1.7} />
+            <span>My products</span>
+          </Link>
+          {role === "luna-chen" && (
+            <Link
+              href="/hub"
+              className={current === "/hub" ? "is-active" : ""}
+              aria-current={current === "/hub" ? "page" : undefined}
+            >
+              <CircleUserRound size={19} strokeWidth={1.7} />
+              <span>My Hub</span>
+              {applications.length > 0 && (
+                <span className="nav-count">
+                  {applications.filter((a) => a.user === role).length}
+                </span>
               )}
-            </nav>
-          </>
-        )}
+            </Link>
+          )}
+        </nav>
         <div className="sidebar-bottom">
           <div className="demo-workspace">
             <FlaskConical size={18} strokeWidth={1.7} />

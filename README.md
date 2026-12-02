@@ -44,7 +44,7 @@ The production build generates `out/` for static hosting. Vercel can use the Nex
 
 ## Demo boundaries
 
-The only writable business state is Luna’s in-memory Nova ambassador application, deduplicated by user and plan. It is never sent, reviewed or accepted and earns no reward. My Hub is Luna-only; My products is Nova-only. Direct access to restricted pages redirects to Discover.
+The only writable business state is Luna’s in-memory Nova ambassador application, deduplicated by user and plan. It is never sent, reviewed or accepted and earns no reward. My Hub is Luna-only. My products is visible to every identity. Visitors and Luna see a brand-access notice there and can switch to Nova Labs to view its workspace. Other restricted pages redirect to Discover.
 
 Viewpoint editing accepts temporary text but submission stays disabled and leaving discards it. UGC uploads, reviews, settlement and payment are not implemented. `MOCK-*` references describe fictional examples, not real social posts, videos or endorsements.
 

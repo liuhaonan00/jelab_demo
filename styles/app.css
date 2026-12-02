@@ -14,6 +14,7 @@
   box-sizing: border-box;
 }
 html {
+  scrollbar-gutter: stable;
   scroll-behavior: smooth;
   scroll-padding-top: 96px;
 }
@@ -190,66 +191,62 @@ strong,
 .mobile-brand {
   display: none;
 }
-.sidebar-section-label {
-  padding: 0 14px;
-  margin: 0 0 12px;
-  color: #9ca5a0;
-  font-size: 10px;
-  font-weight: 600;
-  letter-spacing: 0.12em;
-}
-.workspace-label {
-  margin-top: 32px;
-}
 .side-navigation {
   display: flex;
   flex-direction: column;
-  gap: 5px;
+  gap: 4px;
+  margin-inline: -5px;
+}
+.side-navigation + .side-navigation {
+  margin-top: 24px;
+}
+.sidebar-section-label {
+  padding-inline: 10px;
+  margin-bottom: 4px;
+  color: #67766e;
+  font-size: 10px;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 .side-navigation a {
+  position: relative;
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 7px;
   min-height: 44px;
-  padding: 10px 14px;
-  color: #79827e;
+  padding: 9px 17px 9px 10px;
+  color: #66746d;
+  font-size: 13px;
   font-weight: 500;
+  white-space: nowrap;
   border-radius: 8px;
+}
+.side-navigation a svg {
+  flex: 0 0 16px;
+  width: 16px;
+  height: 16px;
 }
 .side-navigation a:hover {
   background: #f5f8f6;
   color: var(--ink);
 }
-.side-navigation a.is-active {
+.side-navigation a[aria-current] {
   background: var(--accent-soft);
   color: var(--accent);
 }
-.app-sidebar { overflow-y: auto; }
-.opportunity-nav-group {
-  display: grid;
-  gap: 3px;
-  margin-top: 17px;
-}
-.opportunity-nav-group .sidebar-section-label {
-  margin-bottom: 5px;
-  text-transform: uppercase;
-  color: #65736c;
-}
-.side-navigation .opportunity-nav-group a {
-  gap: 9px;
-  min-height: 40px;
-  padding: 8px 6px 8px 14px;
-  font-size: 13px;
-  white-space: nowrap;
-}
-.opportunity-nav-group a svg { flex-shrink: 0; }
-.nav-active-dot {
-  margin-left: auto;
+.side-navigation a[aria-current]::after {
+  content: "";
+  position: absolute;
+  right: 7px;
+  top: 50%;
+  transform: translateY(-50%);
   width: 5px;
   height: 5px;
-  background: var(--accent);
   border-radius: 50%;
+  background: #3478b6;
 }
+.app-sidebar { overflow-y: auto; }
 .nav-count {
   margin-left: auto;
   font-size: 11px;
