@@ -4,9 +4,25 @@ import {
   createContext,
   useContext,
   useEffect,
+  useRef,
   useState,
   type ReactNode,
 } from "react";
+import {
+  Compass,
+  Users,
+  BriefcaseBusiness,
+  CircleUserRound,
+  Package,
+  ArrowUpRight,
+  ChevronDown,
+  Check,
+  Menu,
+  X,
+  FlaskConical,
+  Leaf,
+} from "lucide-react";
+import { Avatar } from "./UI";
 
 export type Role = "visitor" | "luna-chen" | "nova-labs";
 export type Application = {
@@ -20,12 +36,18 @@ export type Application = {
 type Session = {
   role: Role;
   applications: Application[];
-  apply: (a: Application) => void;
+  apply: (application: Application) => void;
+  switchRole: (role: Role) => void;
 };
 const Context = createContext<Session | null>(null);
 export function useSession() {
   return useContext(Context)!;
 }
+const identities: { id: Role; name: string; description: string }[] = [
+  { id: "visitor", name: "Visitor", description: "Explore the platform" },
+  { id: "luna-chen", name: "Luna Chen", description: "Joined creator" },
+  { id: "nova-labs", name: "Nova Labs", description: "Brand workspace" },
+];
 const personalRoutes: Record<string, Role> = {
   "/hub": "luna-chen",
   "/my-products": "nova-labs",
@@ -35,96 +57,248 @@ const personalRoutes: Record<string, Role> = {
 export function Shell({ children }: { children: ReactNode }) {
   const [role, setRole] = useState<Role>("visitor");
   const [applications, setApplications] = useState<Application[]>([]);
+  const [identityOpen, setIdentityOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const identityRef = useRef<HTMLDivElement>(null);
   const router = useRouter();
-  const allowed =
-    !personalRoutes[router.pathname] ||
-    personalRoutes[router.pathname] === role;
+  const current = router.pathname;
+  const allowed = !personalRoutes[current] || personalRoutes[current] === role;
+  const identity = identities.find((item) => item.id === role)!;
   useEffect(() => {
     if (router.isReady && !allowed) void router.replace("/");
-  }, [allowed, router.isReady, router.pathname]);
-  function apply(a: Application) {
-    if (role !== "luna-chen" || a.user !== role) return;
+  }, [allowed, router.isReady, current]);
+  useEffect(() => {
+    setMobileOpen(false);
+    setIdentityOpen(false);
+  }, [router.asPath]);
+  useEffect(() => {
+    function outside(event: MouseEvent) {
+      if (!identityRef.current?.contains(event.target as Node))
+        setIdentityOpen(false);
+    }
+    function escape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        setIdentityOpen(false);
+        setMobileOpen(false);
+      }
+    }
+    document.addEventListener("mousedown", outside);
+    document.addEventListener("keydown", escape);
+    return () => {
+      document.removeEventListener("mousedown", outside);
+      document.removeEventListener("keydown", escape);
+    };
+  }, []);
+  function switchRole(next: Role) {
+    setRole(next);
+    setIdentityOpen(false);
+  }
+  function apply(application: Application) {
+    if (
+      role !== "luna-chen" ||
+      application.user !== role ||
+      !["nova-community-sprint-2w", "nova-community-1m"].includes(
+        application.plan,
+      )
+    )
+      return;
     setApplications((old) =>
-      old.some((item) => item.user === a.user && item.plan === a.plan)
+      old.some(
+        (item) =>
+          item.user === application.user && item.plan === application.plan,
+      )
         ? old
-        : [...old, a],
+        : [...old, application],
     );
   }
-  const current = router.pathname;
+  const navigation = [
+    {
+      label: "Discover",
+      href: "/",
+      icon: Compass,
+      active: current === "/" || current.startsWith("/products"),
+    },
+    {
+      label: "Creators",
+      href: "/creators",
+      icon: Users,
+      active: current.startsWith("/creators"),
+    },
+    {
+      label: "Opportunities",
+      href: "/opportunities",
+      icon: BriefcaseBusiness,
+      active: current.startsWith("/opportunities"),
+    },
+  ];
+  const title =
+    current === "/hub"
+      ? "My Hub"
+      : current === "/my-products"
+        ? "My products"
+        : navigation.find((item) => item.active)?.label || "Discover";
   return (
-    <Context.Provider value={{ role, applications, apply }}>
-      <a className="skip" href="#main">
+    <Context.Provider value={{ role, applications, apply, switchRole }}>
+      <a className="skip-link" href="#main">
         Skip to content
       </a>
-      <header className="mast">
-        <div className="mast-inner">
-          <Link className="wordmark" href="/" aria-label="JE Labs home">
-            JE<span className="brand-slash">/</span>Labs
-          </Link>
-          <nav aria-label="Main navigation">
-            {(
-              [
-                [
-                  "Discover",
-                  "/",
-                  current === "/" || current.startsWith("/products"),
-                ],
-                ["Creators", "/creators", current.startsWith("/creators")],
-                [
-                  "Opportunities",
-                  "/opportunities",
-                  current.startsWith("/opportunities"),
-                ],
-              ] as const
-            ).map(([label, href, active]) => (
-              <Link
-                key={href}
-                href={href}
-                aria-current={active ? "page" : undefined}
-              >
-                {label}
-              </Link>
-            ))}
-            {role === "luna-chen" && (
-              <Link
-                href="/hub"
-                aria-current={current === "/hub" ? "page" : undefined}
-              >
-                My Hub
-              </Link>
-            )}
-            {role === "nova-labs" && (
-              <Link
-                href="/my-products"
-                aria-current={current === "/my-products" ? "page" : undefined}
-              >
-                My products
-              </Link>
-            )}
-          </nav>
-          <label className="role">
-            <span className="avatar" aria-hidden="true">
-              {role === "visitor" ? "V" : role === "luna-chen" ? "LC" : "NL"}
-            </span>
-            <select
-              aria-label="Demo identity"
-              value={role}
-              onChange={(e) => setRole(e.target.value as Role)}
-            >
-              <option value="visitor">Visitor</option>
-              <option value="luna-chen">Luna Chen · Creator</option>
-              <option value="nova-labs">Nova Labs · Brand</option>
-            </select>
-          </label>
-        </div>
-      </header>
-      <main id="main">{allowed && children}</main>
-      <footer className="foot">
-        <Link className="wordmark" href="/">
-          JE<span className="brand-slash">/</span>Labs
+      {mobileOpen && (
+        <button
+          className="mobile-backdrop"
+          aria-label="Close navigation"
+          onClick={() => setMobileOpen(false)}
+        />
+      )}
+      <aside className={`app-sidebar ${mobileOpen ? "is-open" : ""}`}>
+        <Link href="/" className="brand-wordmark" aria-label="JE Labs home">
+          <span className="brand-symbol">
+            <Leaf size={21} strokeWidth={2} />
+          </span>
+          <span>
+            JE<span className="wordmark-slash">/</span>Labs
+          </span>
         </Link>
-        <span>Demo edition · Fictional products and data</span>
-      </footer>
+        <button
+          className="icon-button close-mobile"
+          aria-label="Close navigation"
+          onClick={() => setMobileOpen(false)}
+        >
+          <X size={20} />
+        </button>
+        <div className="sidebar-section-label">EXPLORE</div>
+        <nav className="side-navigation" aria-label="Main navigation">
+          {navigation.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              className={item.active ? "is-active" : ""}
+              aria-current={item.active ? "page" : undefined}
+            >
+              <item.icon size={19} strokeWidth={1.7} />
+              <span>{item.label}</span>
+              {item.active && <span className="nav-active-dot" />}
+            </Link>
+          ))}
+        </nav>
+        {role !== "visitor" && (
+          <>
+            <div className="sidebar-section-label workspace-label">
+              YOUR WORKSPACE
+            </div>
+            <nav className="side-navigation" aria-label="Personal workspace">
+              {role === "luna-chen" ? (
+                <Link
+                  href="/hub"
+                  className={current === "/hub" ? "is-active" : ""}
+                  aria-current={current === "/hub" ? "page" : undefined}
+                >
+                  <CircleUserRound size={19} strokeWidth={1.7} />
+                  <span>My Hub</span>
+                  {applications.length > 0 && (
+                    <span className="nav-count">
+                      {applications.filter((a) => a.user === role).length}
+                    </span>
+                  )}
+                </Link>
+              ) : (
+                <Link
+                  href="/my-products"
+                  className={current === "/my-products" ? "is-active" : ""}
+                  aria-current={current === "/my-products" ? "page" : undefined}
+                >
+                  <Package size={19} strokeWidth={1.7} />
+                  <span>My products</span>
+                </Link>
+              )}
+            </nav>
+          </>
+        )}
+        <div className="sidebar-bottom">
+          <div className="demo-workspace">
+            <FlaskConical size={18} strokeWidth={1.7} />
+            <div>
+              <strong>Demo workspace</strong>
+              <span>Built around possibility.</span>
+            </div>
+          </div>
+          <p>
+            Illustrative products &amp; data.
+            <br />
+            No real transactions.
+          </p>
+          <Link href="/opportunities" className="sidebar-bottom-link">
+            Find your next collaboration <ArrowUpRight size={14} />
+          </Link>
+        </div>
+      </aside>
+      <div className="app-frame">
+        <header className="app-topbar">
+          <div className="topbar-left">
+            <button
+              className="icon-button mobile-menu"
+              aria-label="Open navigation"
+              onClick={() => setMobileOpen(true)}
+            >
+              <Menu size={21} />
+            </button>
+            <span className="breadcrumb-root">Workspace</span>
+            <span className="breadcrumb-slash">/</span>
+            <strong>{title}</strong>
+          </div>
+          <div className="topbar-right">
+            <span className="demo-mode">
+              <span />
+              Demo mode
+            </span>
+            <div className="identity-control" ref={identityRef}>
+              <button
+                className="identity-trigger"
+                aria-expanded={identityOpen}
+                aria-haspopup="menu"
+                onClick={() => setIdentityOpen((value) => !value)}
+              >
+                <Avatar name={identity.name} size={32} />
+                <span>
+                  <strong>{identity.name}</strong>
+                  <small>{identity.description}</small>
+                </span>
+                <ChevronDown size={15} />
+              </button>
+              {identityOpen && (
+                <div
+                  className="identity-menu"
+                  role="menu"
+                  aria-label="Switch demo identity"
+                >
+                  <div className="menu-label">SWITCH DEMO IDENTITY</div>
+                  {identities.map((item) => (
+                    <button
+                      key={item.id}
+                      role="menuitem"
+                      onClick={() => switchRole(item.id)}
+                    >
+                      <Avatar name={item.name} size={34} />
+                      <span>
+                        <strong>{item.name}</strong>
+                        <small>{item.description}</small>
+                      </span>
+                      {role === item.id && <Check size={16} />}
+                    </button>
+                  ))}
+                  <p>Switch roles to explore each perspective.</p>
+                </div>
+              )}
+            </div>
+          </div>
+        </header>
+        <main id="main" className="app-main">
+          {allowed && children}
+        </main>
+        <footer className="app-footer">
+          <span>JE Labs · Product discovery, connected.</span>
+          <span>All names, scores and rewards are demo examples.</span>
+        </footer>
+      </div>
     </Context.Provider>
   );
 }

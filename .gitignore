@@ -4,3 +4,7 @@ node_modules/
 .next/
 out/
 *.tsbuildinfo
+design/reference-dashboard.png
+plan.md
+TODO.md
+app.config.ts
