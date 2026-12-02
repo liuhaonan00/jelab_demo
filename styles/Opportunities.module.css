@@ -66,6 +66,7 @@
 .allocation { border-left: 1px solid var(--line); padding-left: 24px; }
 .allocation h3 { font-size: 18px; }
 .allocation strong { display: block; margin-top: 14px; color: #86591d; font-size: 13px; }
+.allocation strong.open { color: var(--accent-dark); }
 @media (max-width: 760px) {
   .mobileLinks { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-bottom: 16px; }
   .mobileLinks a { display: flex; align-items: center; gap: 5px; padding-block: 8px; font-size: 13px; }

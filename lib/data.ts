@@ -924,3 +924,50 @@ export const snapshot = {
   campaignResultLabel: "Future simulated result · Dec 31, 2026",
   campaignPoolUsd: 1000,
 };
+
+export type ContentCampaign = {
+  id: string;
+  product: string;
+  title: string;
+  brief: string;
+  starts: string;
+  ends: string;
+  poolUsd: number;
+  status: "open" | "pending-settlement";
+};
+
+export const contentCampaigns: ContentCampaign[] = [
+  {
+    id: "orbit-weekly-planning-challenge",
+    product: "orbit",
+    title: "Weekly planning walkthrough",
+    brief: "Show how you plan a week in Orbit and carry an unfinished task into the next week in an original YouTube video.",
+    starts: "2026-12-28",
+    ends: "2027-01-10",
+    poolUsd: 600,
+    status: "open",
+  },
+  {
+    id: campaignId,
+    product: "nova-wallet",
+    title: "YouTube tutorial challenge",
+    brief: "Publish an original Nova Wallet walkthrough on YouTube.",
+    starts: snapshot.campaignStart,
+    ends: snapshot.campaignEnd,
+    poolUsd: snapshot.campaignPoolUsd,
+    status: "pending-settlement",
+  },
+];
+
+const campaignDates = new Intl.DateTimeFormat("en-US", {
+  month: "short", day: "numeric", year: "numeric", timeZone: "UTC",
+});
+export function campaignWindow(campaign: ContentCampaign) {
+  const start = new Date(campaign.starts);
+  const end = new Date(campaign.ends);
+  if (campaign.starts.slice(0, 7) === campaign.ends.slice(0, 7)) {
+    const month = start.toLocaleString("en-US", { month: "short", timeZone: "UTC" });
+    return `${month} ${start.getUTCDate()}–${end.getUTCDate()}, ${end.getUTCFullYear()}`;
+  }
+  return `${campaignDates.format(start)} – ${campaignDates.format(end)}`;
+}

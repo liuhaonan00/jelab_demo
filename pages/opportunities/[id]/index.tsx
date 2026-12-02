@@ -1,44 +1,22 @@
+import Head from "next/head";
 import Link from "next/link";
+import { ArrowLeft, ArrowRight, CalendarDays, FileText, Users } from "lucide-react";
+import { fieldIcons } from "../../../components/IndexTools";
 import { ambassadorPrograms, contentRewards } from "../../../components/OpportunityNavigation";
-import {
-  ArrowLeft,
-  ArrowRight,
-  CalendarDays,
-  Check,
-  Clock3,
-  FileText,
-  Gift,
-  Info,
-  Users,
-} from "lucide-react";
-import {
-  campaignId,
-  findProduct,
-  money,
-  plans,
-  works,
-  type Plan,
-} from "../../../lib/data";
-import {
-  CAMPAIGN_POOL,
-  isApprovedWork,
-  SnapshotNotice,
-  usePlanState,
-  WorkRecords,
-} from "../../../components/Programs";
+import { isApprovedWork, usePlanState, WorkRecords } from "../../../components/Programs";
 import { useSession } from "../../../components/Session";
+import { Badge, ProductMark, ProgressBar } from "../../../components/UI";
 import {
-  Badge,
-  PageHeader,
-  PanelHeader,
-  ProductMark,
-  ProgressBar,
-  StatTile,
-} from "../../../components/UI";
+  campaignWindow, contentCampaigns, findProduct, money, plans, snapshot, works,
+  type ContentCampaign, type Plan, type Product,
+} from "../../../lib/data";
+import layout from "../../../styles/Discover.module.css";
+import detail from "../../../styles/ProductDetail.module.css";
+import styles from "../../../styles/OpportunityDetail.module.css";
 
 export const getStaticPaths = () => ({
-  paths: [campaignId, ...plans.map((plan) => plan.id)].map((id) => ({
-    params: { id },
+  paths: [...contentCampaigns, ...plans].map((item) => ({
+    params: { id: item.id },
   })),
   fallback: false,
 });
@@ -46,359 +24,147 @@ export const getStaticProps = ({ params }: { params: { id: string } }) => ({
   props: { id: params.id },
 });
 
+function ActivityHeading({ product, title }: { product: Product; title: string }) {
+  const FieldIcon = fieldIcons[product.field];
+  return (
+    <header className={`${detail.header} ${styles.heading}`}>
+      <ProductMark id={product.id} size={60} previewName={product.name} />
+      <div>
+        <div className={detail.brandLine}>
+          <Link href={`/products/${product.id}`}>{product.name}</Link>
+          <span className={detail.category}><FieldIcon size={15} aria-hidden="true" />{product.field}</span>
+        </div>
+        <h1>{title}</h1>
+      </div>
+      <small className={styles.snapshot}>
+        <CalendarDays size={14} aria-hidden="true" />
+        Future demo snapshot · <time dateTime={snapshot.campaignResultDate}>{new Date(snapshot.campaignResultDate).toLocaleDateString("en-US", { month: "short", day: "numeric", year: "numeric", timeZone: "UTC" })}</time>
+      </small>
+    </header>
+  );
+}
+
 function PlanDetail({ plan }: { plan: Plan }) {
   const { role } = useSession();
   const { status, application, cooperation, historical } = usePlanState(plan);
   const product = findProduct(plan.product);
-  const canApply =
-    role === "luna-chen" &&
-    plan.product === "nova-wallet" &&
-    !historical &&
-    !application;
+  const canApply = role === "luna-chen" && plan.product === "nova-wallet" && !application && !historical;
   return (
     <>
-      <div className="detail-hero">
-        <ProductMark id={product.id} size={60} previewName={product.name} />
-        <div>
-          <div className="card-meta">
-            <Link className="text-link" href={"/products/" + product.id}>
-              {product.name}
-            </Link>
-            <Badge tone="purple">Ambassador</Badge>
-            <Badge>{product.field}</Badge>
-          </div>
-          <PageHeader
-            title={plan.name}
-            description="A structured community partnership with clear cycle commitments."
-          />
-        </div>
-      </div>
-      <SnapshotNotice />
-      <div className="stats-grid section-gap">
-        <StatTile
-          label="Cycle reward"
-          value={money(plan.reward)}
-          detail="Per ambassador, after cycle fulfillment"
-          icon={<Gift size={18} />}
-        />
-        <StatTile
-          label="Plan duration"
-          value={plan.duration}
-          detail="Independent commitments for this cycle"
-          icon={<CalendarDays size={18} />}
-        />
-        <StatTile
-          label="Estimated time"
-          value="2–4 h / week"
-          detail="Content, events and community support"
-          icon={<Clock3 size={18} />}
-        />
-      </div>
-      <div className="two-column section-gap">
-        <div className="section-stack">
-          <section className="panel">
-            <PanelHeader
-              title="What you’ll deliver"
-              description="The complete KPI set for this cycle. New applications are not automatically accepted."
-            />
-            <div className="task-list">
-              <div className="task-item">
-                <FileText size={20} aria-hidden="true" />
-                <div>
-                  <h3>{plan.posts} original posts</h3>
-                  <p>
-                    Create helpful product experiences, practical guides or
-                    community updates.
-                  </p>
-                </div>
-              </div>
-              <div className="task-item">
-                <CalendarDays size={20} aria-hidden="true" />
-                <div>
-                  <h3>
-                    {plan.events} community{" "}
-                    {plan.events === 1 ? "event" : "events"}
-                  </h3>
-                  <p>
-                    Host a product walkthrough, Q&amp;A or community learning
-                    session.
-                  </p>
-                </div>
-              </div>
-              <div className="task-item">
-                <Users size={20} aria-hidden="true" />
-                <div>
-                  <h3>{plan.users} eligible new users</h3>
-                  <p>
-                    Introduce new users to the product through useful,
-                    transparent outreach.
-                  </p>
-                </div>
-              </div>
-            </div>
-          </section>
-          <section className="panel">
-            <PanelHeader title="Eligibility & expectations" />
-            <ul className="check-list">
-              <li>
-                <Check size={16} aria-hidden="true" />
-                <span>
-                  Registered community contributors with relevant product
-                  interest.
-                </span>
-              </li>
-              <li>
-                <Check size={16} aria-hidden="true" />
-                <span>
-                  Ability to communicate clearly and deliver the full cycle
-                  commitments.
-                </span>
-              </li>
-              <li>
-                <Check size={16} aria-hidden="true" />
-                <span>
-                  Plan for 2–4 hours per week. KOL status and Inner Circle
-                  membership are not prerequisites.
-                </span>
-              </li>
-            </ul>
-            <p className="muted">
-              The intended program requires brand review and verification before
-              a cycle reward is payable. This demo does not perform either step.
-            </p>
-          </section>
-          {cooperation && (
-            <section className="panel">
-              <PanelHeader
-                title="Your historical cycle"
-                description="Preloaded accepted cooperation — read only, not a new application."
-                action={<Badge tone="green">Historical · accepted</Badge>}
-              />
-              <ProgressBar
-                value={cooperation.contentCompleted}
-                max={cooperation.contentTarget}
-                label="Content delivered"
-              />
-              <ProgressBar
-                value={cooperation.eventsCompleted}
-                max={cooperation.eventsTarget}
-                label="Events completed"
-              />
-              <ProgressBar
-                value={cooperation.usersCompleted}
-                max={cooperation.usersTarget}
-                label="Eligible new users"
-              />
-              <div className="reward-line">
-                <strong>{money(cooperation.rewardUsd)} cycle reward</strong>
-                <Badge tone="amber">{cooperation.rewardStatus}</Badge>
-              </div>
-              <p className="muted">
-                Not yet earned or paid. No history editing, review or settlement
-                is available.
-              </p>
+      <ActivityHeading product={product} title={plan.name} />
+      <div className={`${styles.sheet} ${styles.plan}`}>
+        <dl className={styles.terms}>
+          <div><dt>Cycle reward</dt><dd><strong>{money(plan.reward)}</strong> per ambassador</dd></div>
+          <div><dt>Plan duration</dt><dd>{plan.duration}</dd></div>
+          <div><dt>Time commitment</dt><dd>2–4 hours per week</dd></div>
+        </dl>
+        <div className={styles.columns}>
+          <div>
+            <section className={styles.section}>
+              <h2>What you’ll deliver</h2>
+              <ul className={styles.tasks}>
+                <li><FileText /><div><h3>{plan.posts} original posts</h3><p>Share product experiences, practical guides or community updates.</p></div></li>
+                <li><CalendarDays /><div><h3>{plan.events} community {plan.events === 1 ? "event" : "events"}</h3><p>Host a product walkthrough, Q&amp;A or learning session.</p></div></li>
+                <li><Users /><div><h3>{plan.users} eligible new users</h3><p>Introduce new users to {product.name} through community outreach.</p></div></li>
+              </ul>
             </section>
-          )}
-        </div>
-        <aside className="section-stack">
-          <section className="panel application-panel">
-            <PanelHeader title="Your application" />
-            {status ? (
-              <>
-                <Badge tone={historical ? "green" : "amber"}>{status}</Badge>
-                <p>
-                  {historical
-                    ? "You already have a preloaded accepted record for this plan. You cannot apply again."
-                    : "Your simulated application is saved for this session. Nothing was sent and no acceptance or reward has been granted."}
-                </p>
-                <Link className="btn btn-primary" href="/hub">
-                  View in My Hub
-                  <ArrowRight size={16} aria-hidden="true" />
-                </Link>
-              </>
-            ) : canApply ? (
-              <>
-                <p>
-                  Tell Nova Labs about yourself, why this plan fits and the time
-                  you can commit.
-                </p>
-                <Link
-                  className="btn btn-primary"
-                  href={"/opportunities/" + plan.id + "/apply"}
-                >
-                  Simulate application
-                  <ArrowRight size={16} aria-hidden="true" />
-                </Link>
-                <p className="page-footnote">
-                  Nothing is sent. Pending review is simulated, not a real
-                  recruitment status.
-                </p>
-              </>
-            ) : plan.product === "orbit" ? (
-              <>
-                <Badge>Read-only historical plan</Badge>
-                <p>
-                  This Orbit cycle is a historical sample. It is not open for
-                  new demo applications.
-                </p>
-              </>
-            ) : (
-              <>
-                <p>
-                  Switch to <strong>Luna Chen</strong> in the identity menu to
-                  try a simulated application.
-                </p>
-                <Badge>Available to Luna Chen in demo</Badge>
-              </>
+            <section className={styles.section}>
+              <h2>Eligibility &amp; reward</h2>
+              <p>Registered contributors of any membership level can participate. The brand verifies delivery of the full cycle before a reward is payable.</p>
+            </section>
+            {cooperation && (
+              <section className={styles.section}>
+                <h2>Your historical cycle</h2>
+                <ProgressBar value={cooperation.contentCompleted} max={cooperation.contentTarget} label="Content delivered" />
+                <ProgressBar value={cooperation.eventsCompleted} max={cooperation.eventsTarget} label="Events completed" />
+                <ProgressBar value={cooperation.usersCompleted} max={cooperation.usersTarget} label="Eligible new users" />
+                <p><strong>{money(cooperation.rewardUsd)} cycle reward</strong> · {cooperation.rewardStatus} · Unpaid</p>
+              </section>
             )}
-          </section>
-          <div className="notice">
-            <Info size={18} aria-hidden="true" />
-            <div>
-              <strong>Session-only simulation</strong>
-              <p>
-                Identity switching preserves applications. Refreshing clears
-                them. No real submission, automatic review or acceptance takes
-                place.
-              </p>
-            </div>
           </div>
-        </aside>
+          <aside className={styles.rail}>
+            <section className={styles.section}>
+              <h2>Your application</h2>
+              {status ? (
+                <>
+                  <Badge tone={historical ? "green" : "amber"}>{status}</Badge>
+                  <p>{historical ? "View your accepted cycle and recorded tasks in My Hub." : "Your simulated application is awaiting review for this session."}</p>
+                  <Link className="btn btn-secondary" href="/hub">View in My Hub <ArrowRight size={15} /></Link>
+                </>
+              ) : plan.product === "orbit" ? (
+                <><Badge>Historical plan</Badge><p>This completed application window is available for reference.</p></>
+              ) : canApply ? (
+                <>
+                  <p>Tell {product.brand} why this plan fits and how much time you can commit.</p>
+                  <Link className="btn btn-primary" href={`/opportunities/${plan.id}/apply`}>Simulate application <ArrowRight size={15} /></Link>
+                </>
+              ) : (
+                <p>Switch to <strong>Luna Chen</strong> in the identity menu to try a simulated application.</p>
+              )}
+              {plan.product !== "orbit" && <p className={styles.footnote}>Demo applications are kept when you switch identities and cleared on refresh. This demo does not process reviews or payouts.</p>}
+            </section>
+          </aside>
+        </div>
       </div>
     </>
   );
 }
 
-function Campaign() {
-  const approved = works.filter(isApprovedWork);
+function Campaign({ campaign }: { campaign: ContentCampaign }) {
+  const product = findProduct(campaign.product);
+  const open = campaign.status === "open";
+  const entries = works.filter((work) => work.campaignId === campaign.id);
+  const approved = entries.filter(isApprovedWork);
   const eligibleViews = approved.reduce((sum, work) => sum + work.views, 0);
-  const pending = works.filter((work) =>
-    work.status.toLowerCase().includes("pending"),
-  ).length;
-  const notApproved = works.length - approved.length - pending;
+  const pending = entries.filter((work) => work.status.toLowerCase().includes("pending")).length;
   return (
     <>
-      <div className="detail-hero">
-        <ProductMark id="nova-wallet" size={60} previewName="Nova Wallet" />
-        <div>
-          <div className="card-meta">
-            <Link className="text-link" href="/products/nova-wallet">
-              Nova Wallet
-            </Link>
-            <Badge tone="blue">Content Rewards</Badge>
-            <Badge>Finance</Badge>
+      <ActivityHeading product={product} title={campaign.title} />
+      <div className={styles.sheet}>
+        <div className={styles.columns}>
+          <div>
+            <section className={styles.section}>
+              <h2>Challenge brief</h2>
+              <p>{campaign.brief}</p>
+              <dl className={detail.facts}>
+                <div><dt>Campaign window</dt><dd>{campaignWindow(campaign)}<small className={styles.time}>00:00 on the first day through 23:59 on the last · Beijing (UTC+8)</small></dd></div>
+                <div><dt>Eligibility</dt><dd>All registered users, including creators outside the Inner Circle.</dd></div>
+              </dl>
+            </section>
           </div>
-          <PageHeader
-            title="YouTube tutorial challenge"
-            description="Original experiences and tutorials, rewarded by qualifying views."
-          />
+          <aside className={styles.rail}>
+            <section className={styles.section}>
+              <h2>Shared reward pool</h2>
+              <div className={styles.amount}>{money(campaign.poolUsd)}</div>
+              <Badge tone={open ? "green" : "amber"}>{open ? "Open" : "Closed · pending settlement"}</Badge>
+              <p>{open ? "Approved videos share the pool in proportion to qualifying views after the challenge closes." : `Each approved work’s estimate equals its qualifying views divided by ${eligibleViews.toLocaleString("en-US")}, multiplied by the shared pool.`}</p>
+              <p className={styles.footnote}>{open ? "Read-only demo brief. Results are available after the campaign window." : "Read-only estimates as of 12:00 Beijing time. All rewards are unpaid."}</p>
+            </section>
+          </aside>
         </div>
+        {!open && <section className={styles.records}>
+          <h2>Works &amp; reward estimates</h2>
+          <p>{entries.length} works · {approved.length} approved · {pending} pending · {entries.length - approved.length - pending} not approved · {eligibleViews.toLocaleString("en-US")} qualifying views</p>
+          <WorkRecords items={entries} />
+        </section>}
       </div>
-      <SnapshotNotice />
-      <div className="stats-grid section-gap">
-        <StatTile
-          label="Shared reward pool"
-          value={money(CAMPAIGN_POOL)}
-          detail="One campaign pool, not a per-person reward"
-          icon={<Gift size={18} />}
-        />
-        <StatTile
-          label="Preloaded works"
-          value={works.length}
-          detail={`${approved.length} approved · ${pending} pending · ${notApproved} not approved`}
-          icon={<FileText size={18} />}
-        />
-        <StatTile
-          label="Qualifying views"
-          value={eligibleViews.toLocaleString("en-US")}
-          detail="Only approved works enter the allocation"
-          icon={<Users size={18} />}
-        />
-      </div>
-      <div className="two-column section-gap">
-        <section className="panel">
-          <PanelHeader
-            title="Campaign rules"
-            description="Open to registered users — no KOL or Inner Circle requirement."
-          />
-          <ul className="check-list">
-            <li>
-              <Check size={16} aria-hidden="true" />
-              <span>
-                Publish an original Nova Wallet product experience or tutorial
-                on YouTube.
-              </span>
-            </li>
-            <li>
-              <Check size={16} aria-hidden="true" />
-              <span>
-                Campaign window: Dec 17, 00:00 – Dec 30, 23:59, 2026, Beijing
-                time (UTC+8).
-              </span>
-            </li>
-            <li>
-              <Check size={16} aria-hidden="true" />
-              <span>
-                Approved works share the fixed {money(CAMPAIGN_POOL)} pool in
-                proportion to qualifying views.
-              </span>
-            </li>
-          </ul>
-          <div className="notice">
-            <Info size={18} aria-hidden="true" />
-            <div>
-              <strong>Read-only, closed in the future snapshot</strong>
-              <p>
-                Snapshot taken Dec 31, 2026 at 12:00 Beijing time. No actual
-                submission, review, settlement or payment is available.
-              </p>
-            </div>
-          </div>
-        </section>
-        <section className="panel">
-          <PanelHeader title="How rewards are allocated" />
-          <div className="allocation-formula">
-            Qualifying views ÷ {eligibleViews.toLocaleString("en-US")} ×{" "}
-            {money(CAMPAIGN_POOL)}
-          </div>
-          <p>
-            Each approved work receives its proportional estimate from the{" "}
-            <strong>same shared pool</strong>. Pending and unapproved works have
-            no allocation in this snapshot.
-          </p>
-          <Badge tone="amber">Estimates only · pending settlement</Badge>
-          <p className="page-footnote">
-            Reward estimates are not earnings already received.
-          </p>
-        </section>
-      </div>
-      <section className="panel section-gap">
-        <PanelHeader
-          title="Works & reward estimates"
-          description="All five preloaded entries. Open a title for its read-only example reference; creator names link to their profiles."
-          action={
-            <Badge>
-              {approved.length} approved / {works.length} works
-            </Badge>
-          }
-        />
-        <WorkRecords items={works} />
-      </section>
     </>
   );
 }
 
 export default function Opportunity({ id }: { id: string }) {
   const plan = plans.find((item) => item.id === id);
-  const section = id === campaignId ? contentRewards : ambassadorPrograms;
+  const campaign = contentCampaigns.find((item) => item.id === id);
+  const section = campaign ? contentRewards : ambassadorPrograms;
   return (
-    <article className="page-content">
+    <article className={`page-content ${layout.page}`}>
+      <Head><title>{campaign?.title ?? plan?.name} · {section.label}</title></Head>
       <Link className="back-link" href={section.href}>
         <ArrowLeft size={16} aria-hidden="true" />
         {section.label}
       </Link>
-      {id === campaignId ? (
-        <Campaign />
+      {campaign ? (
+        <Campaign campaign={campaign} />
       ) : plan ? (
         <PlanDetail plan={plan} />
       ) : null}

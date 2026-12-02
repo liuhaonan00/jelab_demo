@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import {
   products,
+  contentCampaigns,
   findProduct,
   findCreator,
   notes,
@@ -71,8 +72,8 @@ export default function ProductPage({ id }: { id: string }) {
   const productNotes = notes.filter((note) => note.product === id);
   const authors = Array.from(new Set(productNotes.map((note) => note.author)));
   const productPlans = plans.filter((plan) => plan.product === id);
-  const opportunityCount = productPlans.length +
-    (id === "nova-wallet" ? 1 : 0);
+  const campaigns = contentCampaigns.filter((campaign) => campaign.product === id);
+  const opportunityCount = productPlans.length + campaigns.length;
   const [active, setActive] = useState("overview");
   const pageRef = useRef<HTMLElement>(null);
   const [source, setSource] = useState("all");
@@ -451,9 +452,9 @@ export default function ProductPage({ id }: { id: string }) {
           <PanelHeader title="Opportunities" action={opportunityCount > 0 && <SnapshotLabel />} />
           {opportunityCount > 0 ? (
             <>
-              {id === "nova-wallet" && <section className={styles.programGroup}>
+              {campaigns.length > 0 && <section className={styles.programGroup}>
                 <h3>Content Rewards</h3>
-                <ContentChallenge />
+                {campaigns.map((campaign) => <ContentChallenge key={campaign.id} campaign={campaign} />)}
               </section>}
               {productPlans.length > 0 && <section className={styles.programGroup}>
                 <h3>Ambassador Programs</h3>

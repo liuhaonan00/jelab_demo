@@ -1,12 +1,19 @@
 import { OpportunityDirectory } from "../../components/OpportunityDirectory";
 import { ContentChallenge } from "../../components/OpportunityListings";
 import { contentRewards } from "../../components/OpportunityNavigation";
-import { findProduct } from "../../lib/data";
+import { contentCampaigns, findProduct } from "../../lib/data";
 
 export default function ContentRewards() {
   return (
     <OpportunityDirectory section={contentRewards}>
-      {(field) => (field === "All fields" || field === findProduct("nova-wallet").field) && <ContentChallenge />}
+      {(field) => {
+        const visible = contentCampaigns.filter((campaign) =>
+          field === "All fields" || findProduct(campaign.product).field === field,
+        );
+        return visible.length > 0 && visible.map((campaign) =>
+          <ContentChallenge key={campaign.id} campaign={campaign} />,
+        );
+      }}
     </OpportunityDirectory>
   );
 }

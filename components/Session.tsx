@@ -21,7 +21,7 @@ import {
   FlaskConical,
 } from "lucide-react";
 import { ambassadorPrograms, contentRewards, OpportunityLinks } from "./OpportunityNavigation";
-import { campaignId } from "../lib/data";
+import { contentCampaigns } from "../lib/data";
 import { Avatar } from "./UI";
 import { PageContent } from "./PageContent";
 
@@ -135,7 +135,7 @@ export function Shell({ children }: { children: ReactNode }) {
     },
   ];
   const inOpportunities = current.startsWith("/opportunities");
-  const section = current === contentRewards.href || router.query.id === campaignId
+  const section = current === contentRewards.href || contentCampaigns.some((campaign) => campaign.id === router.query.id)
     ? contentRewards : ambassadorPrograms;
   const title =
     current === "/hub"

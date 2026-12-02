@@ -1,9 +1,9 @@
 import Link from "next/link";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
-import { CAMPAIGN_POOL, isApprovedWork, usePlanState } from "./Programs";
+import { isApprovedWork, usePlanState } from "./Programs";
 import { useSession } from "./Session";
 import { ProductMark } from "./UI";
-import { campaignId, findProduct, money, works, type Plan } from "../lib/data";
+import { campaignWindow, type ContentCampaign, findProduct, money, works, type Plan } from "../lib/data";
 import styles from "../styles/Opportunities.module.css";
 
 function AmbassadorRow({ plan }: { plan: Plan }) {
@@ -64,11 +64,12 @@ export function AmbassadorList({ items }: { items: Plan[] }) {
   );
 }
 
-const product = findProduct("nova-wallet");
-const approved = works.filter(isApprovedWork);
-const views = approved.reduce((sum, work) => sum + work.views, 0);
-
-export function ContentChallenge() {
+export function ContentChallenge({ campaign }: { campaign: ContentCampaign }) {
+  const product = findProduct(campaign.product);
+  const entries = works.filter((work) => work.campaignId === campaign.id);
+  const approved = entries.filter(isApprovedWork);
+  const views = approved.reduce((sum, work) => sum + work.views, 0);
+  const open = campaign.status === "open";
   return (
     <section className={styles.challenge}>
       <div>
@@ -76,21 +77,21 @@ export function ContentChallenge() {
           <ProductMark id={product.id} size={48} />
           <div>
             <span className={styles.meta}>{product.name} · {product.field}</span>
-            <h2>YouTube tutorial challenge</h2>
+            <h2>{campaign.title}</h2>
           </div>
         </div>
-        <p>Publish an original Nova Wallet walkthrough on YouTube.</p>
-        <small>Dec 17–30, 2026 · Open to all registered users</small>
-        <Link href={`/opportunities/${campaignId}`} className="btn btn-secondary">
-          View challenge results <ArrowRight size={16} />
+        <p>{campaign.brief}</p>
+        <small>{campaignWindow(campaign)} · Open to all registered users</small>
+        <Link href={`/opportunities/${campaign.id}`} className="btn btn-secondary">
+          {open ? "View challenge brief" : "View challenge results"} <ArrowRight size={16} />
         </Link>
       </div>
       <div className={styles.allocation}>
-        <h3>{money(CAMPAIGN_POOL)} shared pool</h3>
+        <h3>{money(campaign.poolUsd)} shared pool</h3>
         <p>Allocated by qualifying views across approved works.</p>
-        <small>{approved.length} of {works.length} works approved · {views.toLocaleString("en-US")} qualifying views</small>
-        <strong>Closed · pending settlement</strong>
-        <small>Estimated rewards · unpaid</small>
+        {!open && <small>{approved.length} of {entries.length} works approved · {views.toLocaleString("en-US")} qualifying views</small>}
+        <strong className={open ? styles.open : undefined}>{open ? "Open" : "Closed · pending settlement"}</strong>
+        <small>{open ? "Results after the challenge closes" : "Estimated rewards · unpaid"}</small>
       </div>
     </section>
   );
