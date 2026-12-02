@@ -182,7 +182,7 @@ export default function Discover() {
                         <p>{product.summary}</p>
                         {author && (
                           <span className="product-voice">
-                            <Avatar name={author.name} size={18} />
+                            <Avatar id={author.id} size={18} />
                             Discussed by {author.name}
                           </span>
                         )}
@@ -296,7 +296,7 @@ export default function Discover() {
                 key={creator.id}
                 className="voice-mini"
               >
-                <Avatar name={creator.name} size={38} />
+                <Avatar id={creator.id} size={38} />
                 <div>
                   <strong>{creator.name}</strong>
                   <span>

@@ -124,7 +124,7 @@ export default function Creators() {
                   {String(ranked.indexOf(creator) + 1).padStart(2, "0")}
                 </span>
                 <span className="creator-identity">
-                  <Avatar name={creator.name} size={40} />
+                  <Avatar id={creator.id} size={40} />
                   <span>
                     <strong>{creator.name}</strong>
                     <small className="muted">

@@ -253,11 +253,12 @@ export function Shell({ children }: { children: ReactNode }) {
             <div className="identity-control" ref={identityRef}>
               <button
                 className="identity-trigger"
+                aria-label={`Switch identity, currently ${identity.name}`}
                 aria-expanded={identityOpen}
                 aria-haspopup="menu"
                 onClick={() => setIdentityOpen((value) => !value)}
               >
-                <Avatar name={identity.name} size={32} />
+                <Avatar id={identity.id} size={32} />
                 <span>
                   <strong>{identity.name}</strong>
                   <small>{identity.description}</small>
@@ -277,7 +278,7 @@ export function Shell({ children }: { children: ReactNode }) {
                       role="menuitem"
                       onClick={() => switchRole(item.id)}
                     >
-                      <Avatar name={item.name} size={34} />
+                      <Avatar id={item.id} size={34} />
                       <span>
                         <strong>{item.name}</strong>
                         <small>{item.description}</small>

@@ -57,7 +57,7 @@ function PlanDetail({ plan }: { plan: Plan }) {
   return (
     <>
       <div className="detail-hero">
-        <ProductMark id={product.id} size={60} />
+        <ProductMark id={product.id} size={60} previewName={product.name} />
         <div>
           <div className="card-meta">
             <Link className="text-link" href={"/products/" + product.id}>
@@ -278,7 +278,7 @@ function Campaign() {
   return (
     <>
       <div className="detail-hero">
-        <ProductMark id="nova-wallet" size={60} />
+        <ProductMark id="nova-wallet" size={60} previewName="Nova Wallet" />
         <div>
           <div className="card-meta">
             <Link className="text-link" href="/products/nova-wallet">

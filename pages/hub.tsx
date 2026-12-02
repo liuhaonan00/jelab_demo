@@ -46,7 +46,7 @@ export default function Hub() {
         description="Your applications, contributions and community partnerships in one place."
         action={
           <Link className="btn btn-secondary" href="/creators/luna-chen">
-            <Avatar name="Luna Chen" size={24} />
+            <Avatar id="luna-chen" size={24} />
             Creator profile
             <ArrowRight size={15} aria-hidden="true" />
           </Link>

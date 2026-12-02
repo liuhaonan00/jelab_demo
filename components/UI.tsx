@@ -1,88 +1,64 @@
-import { useEffect, useRef, type ReactNode } from "react";
-import {
-  ArrowUpRight,
-  Orbit,
-  Layers3,
-  ListTodo,
-  Sparkles,
-  Bot,
-  NotebookPen,
-  Wallet,
-  CreditCard,
-  ChartNoAxesCombined,
-  X,
-  SearchX,
-  type LucideIcon,
-} from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { ArrowUpRight, Expand, SearchX, X } from "lucide-react";
 
-const marks: Record<
-  string,
-  { icon: LucideIcon; color: string; background: string }
-> = {
-  orbit: { icon: Orbit, color: "#336e53", background: "#edf4ed" },
-  flowdesk: { icon: Layers3, color: "#65558c", background: "#f0edf6" },
-  tasknest: { icon: ListTodo, color: "#ae7139", background: "#faf0e5" },
-  promptforge: { icon: Sparkles, color: "#745ab6", background: "#f1edfa" },
-  agentdock: { icon: Bot, color: "#44768b", background: "#eaf3f7" },
-  synthnote: { icon: NotebookPen, color: "#aa6578", background: "#faeef2" },
-  "nova-wallet": { icon: Wallet, color: "#28776b", background: "#e8f4ef" },
-  atlaspay: { icon: CreditCard, color: "#526daf", background: "#eef1fa" },
-  yieldscope: {
-    icon: ChartNoAxesCombined,
-    color: "#a97732",
-    background: "#fbf3e7",
-  },
-};
-export function ProductMark({
-  id,
-  size = 48,
-  className = "",
-}: {
+type ThumbnailProps = {
   id: string;
   size?: number;
   className?: string;
-}) {
-  const item = marks[id] || marks.orbit;
-  const Icon = item.icon;
+  previewName?: string;
+};
+
+function Thumbnail({
+  id,
+  group,
+  size,
+  className,
+  previewName,
+}: ThumbnailProps & { group: "people" | "products"; size: number }) {
+  const [open, setOpen] = useState(false);
+  const base = `/art/${group}/${id}`;
+  const shape = group === "people" ? "person-avatar" : "product-mark";
+  const classes = `${shape} ${className ?? ""}`;
+  const thumbnail = `${base}-thumb.webp`;
+  if (!previewName) {
+    return <img className={classes} src={thumbnail} width={size} height={size} alt="" />;
+  }
+  const label = `Enlarge ${previewName} image`;
   return (
-    <span
-      className={`product-mark ${className}`}
-      style={{
-        width: size,
-        height: size,
-        color: item.color,
-        background: item.background,
-      }}
-      aria-hidden="true"
-    >
-      <Icon size={Math.round(size * 0.46)} strokeWidth={1.65} />
-    </span>
+    <>
+      <button
+        type="button"
+        className={`${classes} image-trigger`}
+        style={{ width: size, height: size }}
+        aria-haspopup="dialog"
+        aria-label={label}
+        title={label}
+        onClick={() => setOpen(true)}
+      >
+        <img src={thumbnail} alt="" />
+        <Expand size={17} aria-hidden="true" />
+      </button>
+      <Dialog open={open} onClose={() => setOpen(false)} title={previewName}>
+        {open && (
+          <img
+            className="art-preview"
+            src={`${base}.webp`}
+            alt={`Demo illustration of ${previewName}`}
+          />
+        )}
+      </Dialog>
+    </>
   );
 }
-export function Avatar({
-  name,
-  size = 36,
-  className = "",
-}: {
-  name: string;
-  size?: number;
-  className?: string;
-}) {
-  const initials = name
-    .split(" ")
-    .map((word) => word[0])
-    .slice(0, 2)
-    .join("");
-  return (
-    <span
-      className={`person-avatar ${className}`}
-      style={{ width: size, height: size, fontSize: Math.round(size * 0.31) }}
-      aria-hidden="true"
-    >
-      {initials}
-    </span>
-  );
+
+export function ProductMark({ size = 48, ...props }: ThumbnailProps) {
+  return <Thumbnail {...props} group="products" size={size} />;
 }
+
+export function Avatar({ size = 36, ...props }: ThumbnailProps) {
+  return <Thumbnail {...props} group="people" size={size} />;
+}
+
 export function Badge({
   children,
   tone = "neutral",
@@ -264,6 +240,7 @@ export function Dialog({
     <dialog
       ref={ref}
       className="modal"
+      aria-label={title}
       onCancel={onClose}
       onClick={(event) => {
         if (event.target === ref.current) onClose();

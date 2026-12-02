@@ -43,7 +43,7 @@ export default function Write({ id }: { id: string }) {
             </label>
           </div>
           <div className="prefilled-field">
-            <Avatar name="Luna Chen" size={40} />
+            <Avatar id="luna-chen" size={40} />
             <label>
               <span className="muted">Author</span>
               <input aria-label="Author" readOnly value="Luna Chen" />

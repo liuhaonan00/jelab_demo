@@ -158,7 +158,7 @@ export default function ProductPage({ id }: { id: string }) {
       </Link>
       <header className="detail-hero">
         <div className="detail-identity">
-          <ProductMark id={id} size={64} />
+          <ProductMark id={id} size={64} previewName={product.name} />
           <div>
             <div className="detail-badges">
               <Badge tone="neutral">{product.field}</Badge>
@@ -293,7 +293,7 @@ export default function ProductPage({ id }: { id: string }) {
                     className="note-preview"
                   >
                     <div className="note-meta">
-                      <Avatar name={findCreator(note.author).name} size={32} />
+                      <Avatar id={note.author} size={32} />
                       <strong>{findCreator(note.author).name}</strong>
                       <Badge
                         tone={note.source === "External X" ? "blue" : "green"}
@@ -443,7 +443,7 @@ export default function ProductPage({ id }: { id: string }) {
                     className="note-author"
                     href={`/creators/${note.author}`}
                   >
-                    <Avatar name={findCreator(note.author).name} size={36} />
+                    <Avatar id={note.author} size={36} />
                     <strong>{findCreator(note.author).name}</strong>
                   </Link>
                   <time className="muted" dateTime={note.timestamp}>
@@ -591,7 +591,7 @@ export default function ProductPage({ id }: { id: string }) {
           <div className="reference-dialog">
             <Badge tone="blue">Read-only mock · Not a real X post</Badge>
             <div className="note-meta section-gap">
-              <Avatar name={findCreator(reference.author).name} size={36} />
+              <Avatar id={reference.author} size={36} />
               <strong>{findCreator(reference.author).name}</strong>
               <time className="muted" dateTime={reference.timestamp}>
                 {dateLabel(reference.timestamp)}

@@ -133,7 +133,7 @@ export default function MyProducts() {
                         href={`/products/${product.id}/#note-${note.id}`}
                       >
                         <div>
-                          <Avatar name={creator.name} size={32} />
+                          <Avatar id={creator.id} size={32} />
                           <strong>{creator.name}</strong>
                           <Badge
                             tone={

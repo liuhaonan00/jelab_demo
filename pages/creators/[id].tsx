@@ -77,7 +77,7 @@ export default function Profile({ id }: { id: string }) {
       </Link>
       <header className="detail-hero creator-profile-hero">
         <div className="detail-identity">
-          <Avatar name={creator.name} size={64} />
+          <Avatar id={creator.id} size={64} previewName={creator.name} />
           <div>
             <div className="detail-badges">
               <Badge tone="neutral">{creator.field}</Badge>

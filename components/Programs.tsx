@@ -246,7 +246,7 @@ export function WorkRecords({
                     className="work-author"
                     href={"/creators/" + work.authorId}
                   >
-                    <Avatar name={work.name} size={22} />
+                    <Avatar id={work.authorId} size={22} />
                     {work.name}
                     <span>· {work.channel}</span>
                   </Link>
@@ -301,7 +301,7 @@ export function WorkRecords({
         {selected && (
           <>
             <div className="work-dialog-meta">
-              <Avatar name={selected.name} />
+              <Avatar id={selected.authorId} />
               <div>
                 <Link
                   className="text-link"
