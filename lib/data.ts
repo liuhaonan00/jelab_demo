@@ -546,6 +546,7 @@ export type PlatformWork = {
   reward: number;
   status: string;
   channel: string;
+  format: "article" | "YouTube tutorial" | "YouTube community post";
   reference: string;
   description: string;
 };
@@ -562,6 +563,7 @@ export const works: PlatformWork[] = [
     reward: 500,
     status: "Approved",
     channel: "YouTube",
+    format: "YouTube tutorial",
     reference: "MOCK-VIDEO:nova-tutorial-luna",
     description:
       "Fictional tutorial comparing transfer previews and network choices. Future Dec 31 simulated result; no real video URL or payment.",
@@ -577,6 +579,7 @@ export const works: PlatformWork[] = [
     reward: 300,
     status: "Approved",
     channel: "YouTube",
+    format: "YouTube tutorial",
     reference: "MOCK-VIDEO:nova-tutorial-rina",
     description:
       "Fictional tutorial explaining the fee breakdown. Future Dec 31 simulated result; no real video URL or payment.",
@@ -592,6 +595,7 @@ export const works: PlatformWork[] = [
     reward: 200,
     status: "Approved",
     channel: "YouTube",
+    format: "YouTube tutorial",
     reference: "MOCK-VIDEO:nova-tutorial-owen",
     description:
       "Fictional comparison of two transfer routes. Future Dec 31 simulated result; no real video URL or payment.",
@@ -607,6 +611,7 @@ export const works: PlatformWork[] = [
     reward: 0,
     status: "Pending review",
     channel: "YouTube",
+    format: "YouTube tutorial",
     reference: "MOCK-VIDEO:nova-tutorial-evan",
     description:
       "Fictional setup submission awaiting review in the future Dec 31 snapshot; no real upload, video URL or payment.",
@@ -622,6 +627,7 @@ export const works: PlatformWork[] = [
     reward: 0,
     status: "Not approved",
     channel: "YouTube",
+    format: "YouTube tutorial",
     reference: "MOCK-VIDEO:nova-tutorial-iris",
     description:
       "Fictional payment walkthrough not approved in the future Dec 31 snapshot; no real upload, video URL or payment.",
@@ -647,7 +653,7 @@ function historicalWork(
   productId: string,
   title: string,
   views: number,
-  channel: string,
+  channel: "Article" | "YouTube community",
   description: string,
 ): PlatformWork {
   return {
@@ -660,6 +666,7 @@ function historicalWork(
     reward: 0,
     status: "Approved",
     channel,
+    format: channel === "Article" ? "article" : "YouTube community post",
     reference: `MOCK-HISTORY:${id}`,
     description: `Fictional historical example: ${description} Mock metrics only; outside the current campaign pool, with no real publication or payment.`,
   };

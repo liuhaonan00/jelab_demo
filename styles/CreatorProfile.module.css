@@ -1,7 +1,7 @@
 .section { padding-block: 22px; scroll-margin-top: 90px; }
 .section + .section { border-top: 1px solid var(--line); }
 .section h2 { font-size: 18px; }
-.viewpointsHeader {
+.listHeader {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -72,6 +72,17 @@
 .result small, .empty { color: var(--secondary); font-size: 12px; }
 .empty { margin-top: 12px; }
 .tasks { display: grid; gap: 12px; margin-top: 14px; }
+.partner { display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: start; gap: 10px; padding-block: 12px; }
+.partner + .partner, .cycleReward { border-top: 1px solid var(--line); }
+.partner strong { font-size: 14px; }
+.partner small, .cycleReward { color: var(--secondary); font-size: 12px; }
+.partner strong + small { margin-left: 4px; }
+.partner p { margin-top: 3px; font-size: 13px; }
+.partner svg { margin-top: 4px; color: var(--accent); }
+.partner:hover strong { text-decoration: underline; text-underline-offset: 3px; }
+.cycleReward { padding-top: 12px; }
+.cycleReward strong { font-size: 15px; color: var(--ink); }
+.cycleReward p { margin-top: 3px; }
 @media (max-width: 600px) {
   .section { padding-block: 16px; }
   .note blockquote { font-size: 15px; }

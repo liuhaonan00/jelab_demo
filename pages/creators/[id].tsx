@@ -57,6 +57,12 @@ const profileTabs = [
 ];
 
 const count = (value: number) => value.toLocaleString("en-US");
+function formatSummary(works: PlatformWork[]) {
+  const totals = new Map<PlatformWork["format"], number>();
+  for (const work of works) totals.set(work.format, (totals.get(work.format) ?? 0) + 1);
+  return Array.from(totals, ([format, total]) => `${total} ${format}${total === 1 ? "" : "s"}`).join(" · ");
+}
+
 const dateLabel = (timestamp: string) =>
   new Date(timestamp).toLocaleDateString("en-US", {
     month: "short",
@@ -84,6 +90,9 @@ export default function Profile({ id }: { id: string }) {
   const rank = fieldCreators.filter((other) => other.score > creator.score).length + 1;
   const qualifiedWorks = getCreatorWorks(id);
   const partnerProducts = getCreatorProducts(id);
+  const [workProduct, setWorkProduct] = useState("all");
+  const workProductIds = Array.from(new Set(qualifiedWorks.map((work) => work.productId)));
+  const visibleWorks = workProduct === "all" ? qualifiedWorks : qualifiedWorks.filter((work) => work.productId === workProduct);
   const [order, setOrder] = useState<ViewpointOrder>("latest");
   const creatorNotes = sortViewpoints(notes.filter((note) => note.author === id), order);
   const cooperations = historicalCooperations.filter(
@@ -96,7 +105,9 @@ export default function Profile({ id }: { id: string }) {
 
   useEffect(() => {
     function syncFragment() {
-      setFragment(window.location.hash.slice(1));
+      const hash = window.location.hash.slice(1);
+      if (hash.startsWith("work-")) setWorkProduct("all");
+      setFragment(hash);
       setReference(null);
     }
     syncFragment();
@@ -143,7 +154,7 @@ export default function Profile({ id }: { id: string }) {
         hidden={activeTab !== "product-viewpoints"} className={styles.tabPanel}>
         <div className={layout.columns}>
           <section className={styles.section} aria-labelledby="viewpoints-title">
-            <div className={styles.viewpointsHeader}>
+            <div className={styles.listHeader}>
               <h2 id="viewpoints-title">Viewpoints <span>{creatorNotes.length}</span></h2>
               <ViewpointSort value={order} onChange={setOrder} />
             </div>
@@ -223,8 +234,24 @@ export default function Profile({ id }: { id: string }) {
         {creator.joined ? (
           <div className={layout.columns}>
             <section className={styles.section}>
-              <h2>Qualified works <span>{qualifiedWorks.length}</span></h2>
-              {qualifiedWorks.map((work) => (
+              <div className={styles.listHeader}>
+                <h2>Qualified works <span aria-live="polite">
+                  {workProduct === "all" ? qualifiedWorks.length : `${visibleWorks.length} of ${qualifiedWorks.length}`}
+                </span></h2>
+                {workProductIds.length > 1 && (
+                  <label className="filter-label">
+                    Product
+                    <select className="filter-select" value={workProduct}
+                      onChange={(event) => setWorkProduct(event.target.value)}>
+                      <option value="all">All products</option>
+                      {workProductIds.map((productId) => (
+                        <option key={productId} value={productId}>{findProduct(productId).name}</option>
+                      ))}
+                    </select>
+                  </label>
+                )}
+              </div>
+              {visibleWorks.map((work) => (
                 <article className={styles.work} key={work.id} id={`work-${work.id}`}>
                   <Link className={styles.productLine} href={`/products/${work.productId}`}>
                     <ProductMark id={work.productId} size={26} />
@@ -233,7 +260,7 @@ export default function Profile({ id }: { id: string }) {
                   <h3 className={styles.workHeading}><button type="button" className={styles.workTitle} onClick={() => setReference(work)}
                     aria-haspopup="dialog">{work.title} <ArrowUpRight size={15} /></button></h3>
                   <p className={detail.meta}>
-                    {work.channel} · {count(work.views)} {work.channel.includes("YouTube") ? "views" : "reads"}
+                    {work.format === "article" ? "Article" : work.format} · {count(work.views)} {work.format === "article" ? "reads" : "views"}
                   </p>
                   {work.campaignId ? (
                     <div className={styles.result}>
@@ -249,28 +276,41 @@ export default function Profile({ id }: { id: string }) {
             <aside className={layout.rail}>
               <section className={styles.section}>
                 <h2>Partner products <span>{partnerProducts.length}</span></h2>
-                {partnerProducts.map((product) => (
-                  <Link key={product.id} className={layout.voice} href={`/products/${product.id}`}>
-                    <ProductMark id={product.id} size={28} /><strong>{product.name}</strong>
-                    <span>{product.field}</span><ArrowUpRight size={14} />
-                  </Link>
-                ))}
+                {partnerProducts.map((product) => {
+                  const works = qualifiedWorks.filter((work) => work.productId === product.id);
+                  return (
+                    <Link key={product.id} className={styles.partner} href={`/products/${product.id}`}>
+                      <ProductMark id={product.id} size={32} />
+                      <div>
+                        <strong>{product.name}</strong> <small>{product.field}</small>
+                        <p>{works.length} qualified {works.length === 1 ? "work" : "works"}</p>
+                        {works.length > 0 && <small>{formatSummary(works)}</small>}
+                      </div>
+                      <ArrowUpRight size={14} aria-hidden="true" />
+                    </Link>
+                  );
+                })}
                 {!partnerProducts.length && <p className={styles.empty}>No product collaborations on record.</p>}
               </section>
               <section className={styles.section}>
-                <h2>Recorded tasks</h2>
+                <h2>Task progress</h2>
                 {cooperations.length ? cooperations.map((record) => {
                   const plan = plans.find((item) => item.id === record.planId);
                   return (
                     <div className={styles.tasks} key={record.id}>
-                      <Link className="text-link" href={`/opportunities/${record.planId}`}>
-                        {plan?.name || findProduct(record.productId).name} <ArrowUpRight size={14} />
-                      </Link>
-                      <p className={detail.meta}>Historical · Accepted · {plan?.duration}</p>
+                      <div>
+                        <Link className="text-link" href={`/opportunities/${record.planId}`}>
+                          {findProduct(record.productId).name} · {plan?.name ?? "Community plan"} <ArrowUpRight size={14} />
+                        </Link>
+                        <p className={detail.meta}>{plan?.duration} · Historical · {record.status}</p>
+                      </div>
                       <ProgressBar label="Content delivered" value={record.contentCompleted} max={record.contentTarget} />
                       <ProgressBar label="Community events" value={record.eventsCompleted} max={record.eventsTarget} />
                       <ProgressBar label="Valid new users" value={record.usersCompleted} max={record.usersTarget} />
-                      <p className={detail.meta}>{money(record.rewardUsd)} per ambassador for the full cycle · {record.rewardStatus} · Unpaid</p>
+                      <div className={styles.cycleReward}>
+                        <strong>{money(record.rewardUsd)}</strong> per ambassador for the full cycle
+                        <p>{record.rewardStatus} · Unpaid</p>
+                      </div>
                     </div>
                   );
                 }) : taskNumbers.length === 2 && taskNumbers.every(Number.isFinite) ? (
