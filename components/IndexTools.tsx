@@ -6,7 +6,7 @@ import {
   Landmark,
 } from "lucide-react";
 import { fields, type Field, type ViewpointOrder } from "../lib/data";
-const icons = { Productivity: Layers3, AI: Sparkles, Finance: Landmark };
+export const fieldIcons = { Productivity: Layers3, AI: Sparkles, Finance: Landmark };
 export function FieldPicker({
   value,
   onChange,
@@ -19,7 +19,7 @@ export function FieldPicker({
   return (
     <div className="field-picker" role="group" aria-label={label}>
       {fields.map((field) => {
-        const Icon = icons[field];
+        const Icon = fieldIcons[field];
         return (
           <button
             key={field}

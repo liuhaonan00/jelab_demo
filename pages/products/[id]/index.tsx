@@ -1,7 +1,7 @@
 import Head from "next/head";
 import Link from "next/link";
 import { useRouter } from "next/router";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import {
   ArrowLeft,
   ArrowRight,
@@ -27,12 +27,12 @@ import {
   type Note,
 } from "../../../lib/data";
 import { useSession } from "../../../components/Session";
-import { ViewpointSort } from "../../../components/IndexTools";
+import { fieldIcons, ViewpointSort } from "../../../components/IndexTools";
 import { AmbassadorList, ContentChallenge } from "../../../components/OpportunityListings";
 import { SnapshotLabel } from "../../../components/Programs";
 import layout from "../../../styles/Discover.module.css";
 import styles from "../../../styles/ProductDetail.module.css";
-import { MindshareChart } from "../../../components/Charts";
+import { MindshareChart, Sparkline } from "../../../components/Charts";
 import {
   Avatar,
   Badge,
@@ -64,6 +64,8 @@ const dateLabel = (timestamp: string) =>
 
 export default function ProductPage({ id }: { id: string }) {
   const product = findProduct(id);
+  const FieldIcon = fieldIcons[product.field];
+  const fieldRanking = peers(product).sort((a, b) => b.count - a.count);
   const { role } = useSession();
   const router = useRouter();
   const productNotes = notes.filter((note) => note.product === id);
@@ -72,6 +74,7 @@ export default function ProductPage({ id }: { id: string }) {
   const opportunityCount = productPlans.length +
     (id === "nova-wallet" ? 1 : 0);
   const [active, setActive] = useState("overview");
+  const pageRef = useRef<HTMLElement>(null);
   const [source, setSource] = useState("all");
   const [author, setAuthor] = useState("all");
   const [order, setOrder] = useState<ViewpointOrder>("latest");
@@ -100,7 +103,9 @@ export default function ProductPage({ id }: { id: string }) {
             : null,
         );
       } else {
-        setActive(sections.includes(hash) ? hash : "overview");
+        // A tab selection shares the view without targeting a scroll anchor.
+        const section = hash.startsWith("tab=") ? hash.slice(4) : hash;
+        setActive(sections.includes(section) ? section : "overview");
         setPendingNote(null);
         setHighlightedNote(null);
       }
@@ -132,11 +137,20 @@ export default function ProductPage({ id }: { id: string }) {
     return () => window.cancelAnimationFrame(frame);
   }, [active, pendingNote, source, author, id]);
 
-  function changeTab(value: string) {
+  function changeTab(value: string, inPlace = false) {
+    if (inPlace && value === active) return;
+    const page = pageRef.current;
+    if (page) {
+      // Keep the current viewport reachable when a shorter panel replaces a long one.
+      page.style.minHeight = inPlace && window.scrollY > 0
+        ? `calc(100dvh - ${page.getBoundingClientRect().top}px)`
+        : "";
+    }
     setActive(value);
     setPendingNote(null);
     setHighlightedNote(null);
-    void router.replace(`/products/${id}#${value}`, undefined, {
+    const fragment = inPlace ? `tab=${value}` : value;
+    void router.replace(`/products/${id}#${fragment}`, undefined, {
       shallow: true,
       scroll: false,
     });
@@ -159,7 +173,7 @@ export default function ProductPage({ id }: { id: string }) {
     ) : undefined;
 
   return (
-    <article className={`page-content ${layout.page} ${styles.page}`}>
+    <article ref={pageRef} className={`page-content ${layout.page} ${styles.page}`}>
       <Head><title>{product.name} · Product Discovery</title></Head>
       <Link href="/" className="back-link">
         <ArrowLeft size={15} /> Product Discovery
@@ -167,7 +181,10 @@ export default function ProductPage({ id }: { id: string }) {
       <header className={styles.header}>
         <ProductMark id={id} size={60} previewName={product.name} />
         <div>
-          <p className={styles.meta}>{product.brand} · {product.field}</p>
+          <div className={styles.brandLine}>
+            <span>{product.brand}</span>
+            <span className={styles.category}><FieldIcon size={15} strokeWidth={1.7} aria-hidden="true" />{product.field}</span>
+          </div>
           <h1>{product.name}</h1>
           <p>{product.summary}</p>
         </div>
@@ -189,14 +206,14 @@ export default function ProductPage({ id }: { id: string }) {
           },
         ]}
         value={active}
-        onChange={changeTab}
+        onChange={(value) => changeTab(value, true)}
         label="Product sections"
       />
 
       {active === "overview" && (
         <section
           id="overview"
-          className={layout.columns}
+          className={`${layout.columns} ${styles.overview}`}
           aria-label="Product overview"
         >
           <div>
@@ -206,16 +223,21 @@ export default function ProductPage({ id }: { id: string }) {
                 <div><dt>Features</dt><dd>{product.features.join(" · ")}</dd></div>
                 <div><dt>Released</dt><dd>{dateLabel(`${product.date}T00:00:00Z`)}</dd></div>
                 <div><dt>Demo website</dt><dd>{id}.example <small>(fictional)</small></dd></div>
+                <div><dt>Community picks</dt><dd className={styles.picks}><Star size={14} aria-hidden="true" />{product.votes.toLocaleString("en-US")}</dd></div>
               </dl>
             </section>
             <section className={styles.section}>
-              <PanelHeader title="Viewpoints" action={
+              <PanelHeader title="Top viewpoints" action={
                 productNotes.length > 0 && <button className="text-link" onClick={() => changeTab("discussion")}>
-                  All discussion <ArrowRight size={15} />
+                  {productNotes.length === 1 ? "View discussion" : `View all ${productNotes.length} viewpoints`} <ArrowRight size={15} />
                 </button>
               } />
-              {sortViewpoints(productNotes).slice(0, 2).map((note) => (
+              {sortViewpoints(productNotes, "likes").slice(0, 3).map((note) => (
                 <div className={styles.viewpoint} key={note.id}>
+                  <div className={styles.noteHeading}>
+                    <h3>{note.topic}</h3>
+                    <time dateTime={note.timestamp}>{dateLabel(note.timestamp)}</time>
+                  </div>
                   <blockquote><Link href={`/products/${id}#note-${note.id}`} scroll={false}
                     onClick={() => openNote(note.id)}>“{note.text}”</Link></blockquote>
                   <div className={layout.byline}>
@@ -227,7 +249,7 @@ export default function ProductPage({ id }: { id: string }) {
                     <ViewpointLikes count={note.likeCount} />
                   </div>
                   {note.timestamp.startsWith(snapshot.campaignResultDate) &&
-                    <small className={styles.meta}>{snapshot.campaignResultLabel}</small>}
+                    <small className={styles.meta}>Future demo snapshot</small>}
                 </div>
               ))}
               {!productNotes.length && <p className={styles.meta}>No viewpoints yet.</p>}
@@ -236,24 +258,39 @@ export default function ProductPage({ id }: { id: string }) {
           <aside className={layout.rail}>
             <section className={styles.section}>
               <h2>Weekly Mindshare</h2>
-              <p className={styles.meta}>{period}</p>
-              <div className={styles.share}>
-                <strong>{percentage(share(product))}</strong>
-                <span>{product.change > 0 ? "+" : ""}{product.change} pp vs last week</span>
+              <p className={styles.meta}>{period} · Demo data</p>
+              <div className={styles.weekTrend}>
+                <div className={styles.share}>
+                  <strong>{percentage(share(product))}</strong>
+                  <span>{product.change > 0 ? "+" : ""}{product.change} pp vs last week</span>
+                </div>
+                <figure>
+                  <Sparkline product={product} />
+                  <figcaption>Daily share · 7 days</figcaption>
+                </figure>
               </div>
               <p className={styles.meta}>{product.count.toLocaleString("en-US")} of {total(product).toLocaleString("en-US")} valid X discussions across the three {product.field} products.</p>
-              <h3 className={styles.peerHeading}>Also in {product.field}</h3>
-              {peers(product).filter((peer) => peer.id !== id).map((peer) => (
-                <Link key={peer.id} className={layout.voice} href={`/products/${peer.id}`}>
-                  <ProductMark id={peer.id} size={28} /><strong>{peer.name}</strong>
-                  <span>{percentage(share(peer))}</span><ArrowUpRight size={14} />
-                </Link>
-              ))}
+            </section>
+            <section className={styles.section}>
+              <div className={styles.authors}>
+                <h3>Unique authors</h3><strong>{product.weeklyUniqueAuthors.toLocaleString("en-US")}</strong>
+                <p className={styles.meta}>Distinct X accounts discussing {product.name} this week.</p>
+              </div>
+              <h3 className={styles.peerHeading}>Share in {product.field}</h3>
+              <ol className={styles.peerList} aria-label={`Weekly Mindshare ranking in ${product.field}`}>
+                {fieldRanking.map((peer, index) => (
+                  <li key={peer.id} aria-current={peer.id === id ? "true" : undefined}>
+                    <span className={styles.position}>#{index + 1}</span>
+                    {peer.id === id ? <strong>{peer.name}</strong> : <Link href={`/products/${peer.id}`}>{peer.name}</Link>}
+                    <span className={styles.track} aria-hidden="true"><span style={{ width: percentage(share(peer)) }} /></span>
+                    <span>{percentage(share(peer))}</span>
+                  </li>
+                ))}
+              </ol>
               <button className={layout.more} onClick={() => changeTab("mindshare")}>
                 Compare trends <ArrowRight size={15} />
               </button>
             </section>
-            <div className={styles.picks}><Star size={15} />{product.votes.toLocaleString("en-US")} community picks</div>
           </aside>
         </section>
       )}
@@ -394,12 +431,12 @@ export default function ProductPage({ id }: { id: string }) {
       {active === "mindshare" && (
         <section
           id="mindshare"
-          className={styles.panel}
+          className={`${styles.panel} ${styles.mindshare}`}
           aria-label="Product Mindshare"
         >
           <PanelHeader
             title={`${product.field} Mindshare`}
-            description={`Weekly share · ${product.count.toLocaleString("en-US")} of ${total(product).toLocaleString("en-US")} valid X discussions · ${percentage(share(product))}`}
+            description={`${product.name} accounted for ${percentage(share(product))} of valid X discussions this week (${product.count.toLocaleString("en-US")} of ${total(product).toLocaleString("en-US")}).`}
           />
           <MindshareChart product={product} />
         </section>

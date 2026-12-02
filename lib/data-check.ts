@@ -85,6 +85,10 @@ export function checkData() {
     );
     const days = dailyCounts(p);
     assert(
+      Number.isInteger(p.weeklyUniqueAuthors) && p.weeklyUniqueAuthors > 0 && p.weeklyUniqueAuthors <= p.count,
+      `${id} distinct weekly accounts fit within valid discussion count`,
+    );
+    assert(
       days.length === 7 && days.every((n) => Number.isInteger(n) && n >= 0),
       `${id} seven nonnegative daily counts`,
     );

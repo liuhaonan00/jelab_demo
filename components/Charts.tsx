@@ -1,10 +1,12 @@
 import Link from "next/link";
-import { useState, type PointerEvent } from "react";
+import { useEffect, useRef, useState, type PointerEvent } from "react";
 import { dailyCounts, peers, period, share, type Product } from "../lib/data";
+
+import styles from "../styles/Mindshare.module.css";
 
 const colors = ["#285f4c", "#7583b8", "#bd8748"];
 const dates = [24, 25, 26, 27, 28, 29, 30];
-const plot = {
+const compactPlot = {
   width: 640,
   height: 266,
   left: 48,
@@ -12,8 +14,6 @@ const plot = {
   top: 18,
   bottom: 38,
 };
-const plotWidth = plot.width - plot.left - plot.right;
-const plotHeight = plot.height - plot.top - plot.bottom;
 const percentage = (value: number) => `${Number(value.toFixed(1))}%`;
 const changeLabel = (value: number) => `${value > 0 ? "+" : ""}${value} pp`;
 
@@ -31,10 +31,6 @@ function seriesFor(product: Product) {
   }));
 }
 
-const xFor = (day: number) =>
-  plot.left + (day * plotWidth) / (dates.length - 1);
-const yFor = (value: number) => plot.top + ((100 - value) * plotHeight) / 100;
-
 /** All peers use the same fixed dates and 0–100% scale, including compact mode. */
 export function MindshareChart({
   product,
@@ -45,6 +41,29 @@ export function MindshareChart({
 }) {
   const [selectedDay, setSelectedDay] = useState(6);
   const series = seriesFor(product);
+
+  const svgRef = useRef<SVGSVGElement>(null);
+  const [width, setWidth] = useState(compactPlot.width);
+  useEffect(() => {
+    if (compact || !svgRef.current) return;
+    const observer = new ResizeObserver(([entry]) => {
+      if (entry.contentRect.width > 0) setWidth(entry.contentRect.width);
+    });
+    observer.observe(svgRef.current);
+    return () => observer.disconnect();
+  }, [compact]);
+
+  // Center each point over its date button after the 32px axis gutter.
+  const halfDay = (width - 32) / (2 * dates.length);
+  const plot = compact ? compactPlot : {
+    width, height: Math.min(224, Math.max(160, width * 0.36)),
+    left: 32 + halfDay, right: halfDay, top: 12, bottom: 8,
+  };
+  const plotWidth = plot.width - plot.left - plot.right;
+  const plotHeight = plot.height - plot.top - plot.bottom;
+  const xFor = (day: number) =>
+    plot.left + (day * plotWidth) / (dates.length - 1);
+  const yFor = (value: number) => plot.top + ((100 - value) * plotHeight) / 100;
 
   function selectDate(event: PointerEvent<SVGSVGElement>) {
     const bounds = event.currentTarget.getBoundingClientRect();
@@ -58,7 +77,7 @@ export function MindshareChart({
 
   return (
     <figure
-      className={`mindshare-chart${compact ? " mindshare-chart-compact" : ""}`}
+      className={`mindshare-chart${compact ? " mindshare-chart-compact" : " " + styles.detail}`}
     >
       <figcaption className="chart-heading">
         <span>Daily discussion share</span>
@@ -85,6 +104,7 @@ export function MindshareChart({
         ))}
       </div>
       <svg
+        ref={svgRef}
         className="mindshare-svg"
         viewBox={`0 0 ${plot.width} ${plot.height}`}
         role="img"
@@ -104,15 +124,15 @@ export function MindshareChart({
         {[0, 25, 50, 75, 100].map((value) => (
           <g key={value} className="chart-grid">
             <line
-              x1={plot.left}
-              x2={plot.width - plot.right}
+              x1={compact ? plot.left : 32}
+              x2={compact ? plot.width - plot.right : width}
               y1={yFor(value)}
               y2={yFor(value)}
               stroke="#e5eae7"
               strokeWidth="1"
             />
             <text
-              x={plot.left - 10}
+              x={compact ? plot.left - 10 : 28}
               y={yFor(value) + 4}
               textAnchor="end"
               fill="#75827b"
@@ -122,7 +142,7 @@ export function MindshareChart({
             </text>
           </g>
         ))}
-        {dates.map((date, day) => (
+        {compact && dates.map((date, day) => (
           <text
             key={date}
             x={xFor(day)}
@@ -181,7 +201,7 @@ export function MindshareChart({
             className={day === selectedDay ? "active" : ""}
             onClick={() => setSelectedDay(day)}
           >
-            {compact ? date : `Nov ${date}`}
+            {date}
           </button>
         ))}
       </div>
@@ -209,9 +229,7 @@ export function MindshareChart({
       {!compact && (
         <div className="table-scroll">
           <table className="data-table mindshare-comparison">
-            <caption className="sr-only">
-              Weekly Mindshare comparison: this week versus November 17–23, 2026
-            </caption>
+            <caption>Weekly comparison</caption>
             <thead>
               <tr>
                 <th scope="col">Product</th>
@@ -219,11 +237,12 @@ export function MindshareChart({
                 <th scope="col">Last week</th>
                 <th scope="col">Change</th>
                 <th scope="col">Discussions</th>
+                <th scope="col">Unique authors</th>
               </tr>
             </thead>
             <tbody>
               {series.map((item) => (
-                <tr key={item.product.id}>
+                <tr key={item.product.id} className={item.product.id === product.id ? styles.current : undefined}>
                   <th scope="row">
                     <Link href={`/products/${item.product.id}`}>
                       {item.product.name}
@@ -245,6 +264,7 @@ export function MindshareChart({
                     {changeLabel(item.product.change)}
                   </td>
                   <td>{item.product.count.toLocaleString("en-US")}</td>
+                  <td>{item.product.weeklyUniqueAuthors.toLocaleString("en-US")}</td>
                 </tr>
               ))}
             </tbody>

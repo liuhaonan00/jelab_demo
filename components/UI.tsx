@@ -238,7 +238,7 @@ export function TabBar({
               default: return;
             }
             event.preventDefault();
-            document.getElementById(`${tabs[next].value}-tab`)?.focus();
+            document.getElementById(`${tabs[next].value}-tab`)?.focus({ preventScroll: true });
             onChange(tabs[next].value);
           }}
           aria-selected={value === tab.value}

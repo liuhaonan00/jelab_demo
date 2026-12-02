@@ -7,6 +7,7 @@ export type Product = {
   summary: string;
   brand: string;
   count: number;
+  weeklyUniqueAuthors: number;
   change: number;
   votes: number;
   date: string;
@@ -20,6 +21,7 @@ function product(
   summary: string,
   brand: string,
   count: number,
+  weeklyUniqueAuthors: number,
   change: number,
   votes: number,
   date: string,
@@ -33,6 +35,7 @@ function product(
     summary,
     brand,
     count,
+    weeklyUniqueAuthors,
     change,
     votes,
     date,
@@ -48,6 +51,7 @@ export const products = [
     "A week planner that keeps project notes beside the work.",
     "Orbit Studio",
     400,
+    268,
     5,
     184,
     "2026-10-21",
@@ -61,6 +65,7 @@ export const products = [
     "A shared inbox for the decisions behind each handoff.",
     "FlowDesk",
     350,
+    221,
     -5,
     207,
     "2026-11-19",
@@ -74,6 +79,7 @@ export const products = [
     "A quiet task list for small teams with overlapping deadlines.",
     "TaskNest",
     250,
+    176,
     0,
     156,
     "2026-11-03",
@@ -87,6 +93,7 @@ export const products = [
     "A workbench for comparing prompt revisions side by side.",
     "PromptForge",
     1000,
+    643,
     10,
     240,
     "2026-10-18",
@@ -100,6 +107,7 @@ export const products = [
     "A shared workspace for watching agent runs and handoffs.",
     "AgentDock",
     600,
+    413,
     -5,
     285,
     "2026-11-20",
@@ -113,6 +121,7 @@ export const products = [
     "A research notebook that keeps source passages in view.",
     "SynthNote",
     400,
+    279,
     -5,
     155,
     "2026-11-06",
@@ -126,6 +135,7 @@ export const products = [
     "A digital wallet for transfers and everyday payments.",
     "Nova Labs",
     900,
+    586,
     5,
     328,
     "2026-10-27",
@@ -139,6 +149,7 @@ export const products = [
     "A payment desk for tracking invoices across currencies.",
     "AtlasPay",
     700,
+    472,
     5,
     346,
     "2026-11-23",
@@ -152,6 +163,7 @@ export const products = [
     "A research index for comparing yield sources and schedules.",
     "YieldScope",
     400,
+    254,
     -10,
     169,
     "2026-11-08",
