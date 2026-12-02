@@ -1,0 +1,59 @@
+.sheet {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 2fr)) minmax(256px, 3fr);
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+}
+.summary {
+  display: grid;
+  grid-column: 1 / -1;
+  grid-template-columns: subgrid;
+  margin: 0;
+  padding-block: 16px;
+  border-bottom: 1px solid var(--line);
+}
+.summary > div, .main, .rail { min-width: 0; padding-inline: var(--inset); }
+.summary > div + div, .rail { border-left: 1px solid var(--line); }
+.summary dt, .note, .date, .products small, .cycleReward, .recordHeading p { font-size: 12px; color: var(--secondary); }
+.summary dd { margin: 3px 0 0; font-size: 23px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.summary small { font-size: 12px; color: var(--secondary); font-weight: 450; }
+.main { grid-column: span 3; }
+.section { padding-block: 20px; }
+.section + .section { border-top: 1px solid var(--line); }
+.section h2 { font-size: 18px; margin-bottom: 12px; }
+.date { display: flex; align-items: center; flex-wrap: wrap; gap: 5px; margin: -6px 0 14px; }
+.note { margin-top: 8px; line-height: 1.6; }
+.main :global(.data-table) { min-width: 565px; }
+.main :global(.data-table th) { font-size: 12px; letter-spacing: normal; color: var(--secondary); }
+.main :global(.data-table td), .main :global(.data-table th) { padding: 10px 6px; }
+.main :global(.data-table :is(td, th):first-child) { padding-left: 0; }
+.main :global(.work-title) { font-size: 13px; font-weight: 550; }
+.main :global(.table-product), .rail :global(.progress-label) { font-size: 12px; }
+.main :global(.work-author), .main :global(.table-detail) { font-size: 11px; color: var(--secondary); }
+.products { display: flex; flex-wrap: wrap; gap: 10px 24px; list-style: none; padding: 0; margin: 0; }
+.products a, .recordHeading { display: flex; gap: 9px; align-items: center; }
+.products a { padding-block: 4px; }
+.products strong, .products small { display: block; }
+.products svg { color: var(--accent); }
+.products a:hover strong { text-decoration: underline; }
+.application, .history { overflow-wrap: anywhere; }
+.application, .history + .history { margin-top: 12px; }
+.application + .application { padding-top: 12px; border-top: 1px solid var(--line); }
+.application :global(.application-details) { margin-top: 8px; padding-top: 8px; }
+.application summary { color: var(--accent-dark); font-size: 12px; }
+.recordHeading a { font-size: 14px; font-weight: 550; }
+.cycleReward { padding-top: 12px; border-top: 1px solid var(--line); }
+.cycleReward strong { color: var(--ink); font-size: 14px; }
+@media (max-width: 1050px) {
+  .sheet { display: block; }
+  .summary { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .rail { border-left: 0; border-top: 1px solid var(--line); }
+}
+@media (max-width: 600px) {
+  .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 12px; }
+  .summary > div { display: flex; flex-direction: column; justify-content: space-between; }
+  .summary > div:nth-child(odd) { border-left: 0; }
+  .summary dd { font-size: 20px; }
+  .section { padding-block: 16px; }
+}

@@ -50,7 +50,6 @@ const identities: { id: Role; name: string; description: string }[] = [
   { id: "nova-labs", name: "Nova Labs", description: "Brand workspace" },
 ];
 const personalRoutes: Record<string, Role> = {
-  "/hub": "luna-chen",
   "/products/[id]/write": "luna-chen",
   "/opportunities/[id]/apply": "luna-chen",
 };
@@ -196,21 +195,20 @@ export function Shell({ children }: { children: ReactNode }) {
             <Package size={19} strokeWidth={1.7} />
             <span>My products</span>
           </Link>
-          {role === "luna-chen" && (
-            <Link
-              href="/hub"
-              className={current === "/hub" ? "is-active" : ""}
-              aria-current={current === "/hub" ? "page" : undefined}
-            >
-              <CircleUserRound size={19} strokeWidth={1.7} />
-              <span>My Hub</span>
-              {applications.length > 0 && (
-                <span className="nav-count">
-                  {applications.filter((a) => a.user === role).length}
-                </span>
-              )}
-            </Link>
-          )}
+          <Link
+            href="/hub"
+            className={current === "/hub" ? "is-active" : ""}
+            aria-current={current === "/hub" ? "page" : undefined}
+            onClick={() => setMobileOpen(false)}
+          >
+            <CircleUserRound size={19} strokeWidth={1.7} />
+            <span>My Hub</span>
+            {role === "luna-chen" && applications.length > 0 && (
+              <span className="nav-count">
+                {applications.filter((a) => a.user === role).length}
+              </span>
+            )}
+          </Link>
         </nav>
         <div className="sidebar-bottom">
           <div className="demo-workspace">
