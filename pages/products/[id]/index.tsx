@@ -572,8 +572,8 @@ export default function ProductPage({ id }: { id: string }) {
               title="No preset opportunities"
               description="This demo product has a basic profile without a collaboration sample."
               action={
-                <Link className="btn btn-secondary" href="/opportunities">
-                  Explore opportunities
+                <Link className="btn btn-secondary" href="/opportunities/ambassador-programs">
+                  Explore ambassador programs
                   <ArrowRight size={15} />
                 </Link>
               }

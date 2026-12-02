@@ -11,7 +11,6 @@ import {
 import {
   Compass,
   Users,
-  BriefcaseBusiness,
   CircleUserRound,
   Package,
   ArrowUpRight,
@@ -21,6 +20,8 @@ import {
   X,
   FlaskConical,
 } from "lucide-react";
+import { ambassadorPrograms, contentRewards, OpportunityLinks } from "./OpportunityNavigation";
+import { campaignId } from "../lib/data";
 import { Avatar } from "./UI";
 
 export type Role = "visitor" | "luna-chen" | "nova-labs";
@@ -132,19 +133,16 @@ export function Shell({ children }: { children: ReactNode }) {
       icon: Users,
       active: current.startsWith("/creators"),
     },
-    {
-      label: "Opportunities",
-      href: "/opportunities",
-      icon: BriefcaseBusiness,
-      active: current.startsWith("/opportunities"),
-    },
   ];
+  const inOpportunities = current.startsWith("/opportunities");
+  const section = current === contentRewards.href || router.query.id === campaignId
+    ? contentRewards : ambassadorPrograms;
   const title =
     current === "/hub"
       ? "My Hub"
       : current === "/my-products"
         ? "My products"
-        : navigation.find((item) => item.active)?.label || "Discover";
+        : inOpportunities ? section.label : navigation.find((item) => item.active)?.label || "Discover";
   return (
     <Context.Provider value={{ role, applications, apply, switchRole }}>
       <a className="skip-link" href="#main">
@@ -182,6 +180,11 @@ export function Shell({ children }: { children: ReactNode }) {
               {item.active && <span className="nav-active-dot" />}
             </Link>
           ))}
+          <div className="opportunity-nav-group" role="group" aria-labelledby="opportunity-nav-label">
+            <div id="opportunity-nav-label" className="sidebar-section-label">Opportunities</div>
+            <OpportunityLinks active={inOpportunities ? section.href : undefined}
+              detail={current !== section.href} onNavigate={() => setMobileOpen(false)} />
+          </div>
         </nav>
         {role !== "visitor" && (
           <>
@@ -229,8 +232,8 @@ export function Shell({ children }: { children: ReactNode }) {
             <br />
             No real transactions.
           </p>
-          <Link href="/opportunities" className="sidebar-bottom-link">
-            Find your next collaboration <ArrowUpRight size={14} />
+          <Link href={ambassadorPrograms.href} className="sidebar-bottom-link">
+            Explore ambassador programs <ArrowUpRight size={14} />
           </Link>
         </div>
       </aside>

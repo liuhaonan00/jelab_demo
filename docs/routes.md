@@ -1,6 +1,6 @@
 # Static route inventory
 
-The validated production build exports 38 application pages. Identity-restricted pages render through the same frontend Shell and redirect visitors to Discover. The two application paths are Nova-only fixtures; there is no Orbit application page.
+The validated production build exports 40 application pages. Identity-restricted pages render through the same frontend Shell and redirect visitors to Discover. The two application paths are Nova-only fixtures; there is no Orbit application page.
 
 | Route |
 |---|
@@ -17,7 +17,9 @@ The validated production build exports 38 application pages. Identity-restricted
 | `/creators/zoe-kim` |
 | `/hub` |
 | `/my-products` |
-| `/opportunities` |
+| `/opportunities` (redirects to Ambassador Programs) |
+| `/opportunities/ambassador-programs` |
+| `/opportunities/content-rewards` |
 | `/opportunities/nova-community-1m` |
 | `/opportunities/nova-community-1m/apply` |
 | `/opportunities/nova-community-sprint-2w` |

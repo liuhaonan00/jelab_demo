@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { ambassadorPrograms, contentRewards } from "../../../components/OpportunityNavigation";
 import {
   ArrowLeft,
   ArrowRight,
@@ -389,11 +390,12 @@ function Campaign() {
 
 export default function Opportunity({ id }: { id: string }) {
   const plan = plans.find((item) => item.id === id);
+  const section = id === campaignId ? contentRewards : ambassadorPrograms;
   return (
     <article className="page-content">
-      <Link className="back-link" href="/opportunities">
+      <Link className="back-link" href={section.href}>
         <ArrowLeft size={16} aria-hidden="true" />
-        All opportunities
+        {section.label}
       </Link>
       {id === campaignId ? (
         <Campaign />
