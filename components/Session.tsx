@@ -56,7 +56,7 @@ const personalRoutes: Record<string, Role> = {
 function BrandLink({ onClick }: { onClick?: () => void }) {
   return (
     <Link href="/" className="brand-wordmark" aria-label="Marketing Tools Demo home" onClick={onClick}>
-      <img src="/clover.png" width={30} height={30} alt="" />
+      <img src="/favicon.svg" width={30} height={30} alt="" />
       <span>Marketing Tools <small>Demo</small></span>
     </Link>
   );

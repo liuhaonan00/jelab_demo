@@ -1,1 +1,11 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="17" fill="#27756b"/><path d="M44 17c-14-1-26 5-26 17 0 7 4 11 11 11 12 0 16-14 15-28Z" fill="none" stroke="#fff" stroke-width="3"/><path d="m18 47 23-25M27 37v-9M27 37h9" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96" viewBox="54 54 292 292">
+  <defs>
+    <path id="leaf" d="M194 193C163 187 119 178 101 162C82 146 80 125 89 109C99 92 118 87 138 94C144 73 157 61 176 60C201 59 218 78 218 102C219 129 207 164 199 190Q198 194 194 193Z"/>
+  </defs>
+  <use href="#leaf" fill="#04f2b4"/>
+  <g fill="#10b982">
+    <use href="#leaf" transform="rotate(90 200 200)"/>
+    <use href="#leaf" transform="rotate(180 200 200)"/>
+    <use href="#leaf" transform="rotate(270 200 200)"/>
+  </g>
+</svg>
