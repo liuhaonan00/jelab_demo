@@ -163,30 +163,36 @@ strong,
   flex-direction: column;
 }
 .brand-wordmark {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 0 10px;
-  font-size: 23px;
+  gap: 8px;
+  font-size: 15px;
   font-weight: 650;
-  letter-spacing: -0.07em;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
+  white-space: nowrap;
 }
-.brand-symbol {
-  width: 34px;
-  height: 34px;
-  border-radius: 10px;
-  background: var(--accent);
-  color: white;
-  display: grid;
-  place-items: center;
-}
-.wordmark-slash {
+.brand-wordmark small {
   color: var(--accent);
-  margin: 0 1px;
+  font-size: inherit;
+  font-weight: 500;
+}
+.sidebar-brand {
+  padding-inline: 10px;
+  margin-bottom: 36px;
+}
+.sidebar-brand small {
+  display: block;
+  font-size: 12px;
+  margin-top: 2px;
+  letter-spacing: 0;
+}
+.mobile-brand {
+  display: none;
 }
 .sidebar-section-label {
   padding: 0 14px;
-  margin: 52px 0 12px;
+  margin: 0 0 12px;
   color: #9ca5a0;
   font-size: 10px;
   font-weight: 600;
@@ -306,19 +312,6 @@ strong,
 }
 .topbar-right {
   gap: 24px;
-}
-.demo-mode {
-  font-size: 11px;
-  color: #8b9690;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-.demo-mode > span {
-  background: #76aa95;
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
 }
 .identity-control {
   position: relative;
@@ -1527,6 +1520,26 @@ strong,
     transform: translateX(-100%);
     transition: transform 0.2s;
   }
+  .mobile-brand {
+    display: flex;
+  }
+  .sidebar-brand {
+    padding-right: 36px;
+  }
+  .brand-wordmark {
+    font-size: 13px;
+    gap: 6px;
+  }
+  .brand-wordmark small {
+    display: block;
+    margin-top: 2px;
+    font-size: 11px;
+    letter-spacing: 0;
+  }
+  .brand-wordmark img {
+    width: 26px;
+    height: 26px;
+  }
   .app-sidebar.is-open {
     transform: translateX(0);
   }
@@ -1559,7 +1572,7 @@ strong,
   }
   .breadcrumb-root,
   .breadcrumb-slash,
-  .demo-mode {
+  .topbar-left > strong {
     display: none;
   }
   .topbar-right {
@@ -1820,6 +1833,13 @@ strong,
   }
 }
 @media (max-width: 380px) {
+  .app-topbar {
+    padding-inline: 8px;
+  }
+  .topbar-left,
+  .topbar-right {
+    gap: 4px;
+  }
   .featured-product {
     grid-template-columns: minmax(0, 1fr) 97px;
     padding: 18px;

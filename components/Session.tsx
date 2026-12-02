@@ -20,7 +20,6 @@ import {
   Menu,
   X,
   FlaskConical,
-  Leaf,
 } from "lucide-react";
 import { Avatar } from "./UI";
 
@@ -54,6 +53,15 @@ const personalRoutes: Record<string, Role> = {
   "/products/[id]/write": "luna-chen",
   "/opportunities/[id]/apply": "luna-chen",
 };
+function BrandLink({ onClick }: { onClick?: () => void }) {
+  return (
+    <Link href="/" className="brand-wordmark" aria-label="Marketing Tools Demo home" onClick={onClick}>
+      <img src="/clover.png" width={30} height={30} alt="" />
+      <span>Marketing Tools <small>Demo</small></span>
+    </Link>
+  );
+}
+
 export function Shell({ children }: { children: ReactNode }) {
   const [role, setRole] = useState<Role>("visitor");
   const [applications, setApplications] = useState<Application[]>([]);
@@ -150,14 +158,9 @@ export function Shell({ children }: { children: ReactNode }) {
         />
       )}
       <aside className={`app-sidebar ${mobileOpen ? "is-open" : ""}`}>
-        <Link href="/" className="brand-wordmark" aria-label="JE Labs home">
-          <span className="brand-symbol">
-            <Leaf size={21} strokeWidth={2} />
-          </span>
-          <span>
-            JE<span className="wordmark-slash">/</span>Labs
-          </span>
-        </Link>
+        <div className="sidebar-brand">
+          <BrandLink onClick={() => setMobileOpen(false)} />
+        </div>
         <button
           className="icon-button close-mobile"
           aria-label="Close navigation"
@@ -234,6 +237,12 @@ export function Shell({ children }: { children: ReactNode }) {
       <div className="app-frame">
         <header className="app-topbar">
           <div className="topbar-left">
+            <div className="mobile-brand"><BrandLink /></div>
+            <span className="breadcrumb-root">Workspace</span>
+            <span className="breadcrumb-slash">/</span>
+            <strong>{title}</strong>
+          </div>
+          <div className="topbar-right">
             <button
               className="icon-button mobile-menu"
               aria-label="Open navigation"
@@ -241,15 +250,6 @@ export function Shell({ children }: { children: ReactNode }) {
             >
               <Menu size={21} />
             </button>
-            <span className="breadcrumb-root">Workspace</span>
-            <span className="breadcrumb-slash">/</span>
-            <strong>{title}</strong>
-          </div>
-          <div className="topbar-right">
-            <span className="demo-mode">
-              <span />
-              Demo mode
-            </span>
             <div className="identity-control" ref={identityRef}>
               <button
                 className="identity-trigger"
@@ -295,7 +295,7 @@ export function Shell({ children }: { children: ReactNode }) {
           {allowed && children}
         </main>
         <footer className="app-footer">
-          <span>JE Labs · Product discovery, connected.</span>
+          <span>Marketing Tools Demo · Product discovery, connected.</span>
           <span>All names, scores and rewards are demo examples.</span>
         </footer>
       </div>

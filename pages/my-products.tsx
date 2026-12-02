@@ -31,7 +31,7 @@ export default function MyProducts() {
   return (
     <div className="page-content">
       <Head>
-        <title>My products · JE Labs</title>
+        <title>My products · Marketing Tools Demo</title>
       </Head>
       <PageHeader
         title="My products"

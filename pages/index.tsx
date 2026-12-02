@@ -58,7 +58,7 @@ export default function Discover() {
   return (
     <div className="page-content">
       <Head>
-        <title>Discover · JE Labs</title>
+        <title>Discover · Marketing Tools Demo</title>
       </Head>
       <PageHeader
         title="Discover"
